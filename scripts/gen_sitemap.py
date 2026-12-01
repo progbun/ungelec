@@ -3,7 +3,7 @@ root = pathlib.Path(__file__).resolve().parent.parent
 skip = {"404.html", "merci.html"}
 pages = []
 for p in sorted(root.glob("*.html")):
-    if p.name in skip:
+    if p.name in skip or p.name.startswith("google"):
         continue
     pages.append(p.name)
 
