@@ -92,6 +92,19 @@ with sync_playwright() as pw:
                         assert "150 € TTC" in page.locator("#budget-result").inner_text()
                         assert "Le total reste à établir" in page.locator("#budget-result").inner_text()
                     if name=="outils.html":
+                        assert page.locator("#ev-model optgroup option").count()==46
+                        page.locator("#ev-model-search").fill("tesla model 3")
+                        assert "8 références" in page.locator("#ev-model-count").inner_text()
+                        page.locator("#ev-model-search").fill("")
+                        page.locator("#ev-model").select_option("tesla-3")
+                        assert page.locator("#ev-cons").input_value()=="13"
+                        page.locator("#ev-model").select_option("toyota-prius-phev")
+                        assert page.locator("#ev-type").input_value()=="phev"
+                        assert page.locator("#ev-cons").input_value()==""
+                        assert page.locator("#ev-cons").is_visible()
+                        page.locator("#ev-model").select_option("")
+                        page.locator("#ev-type").select_option("bev")
+                        page.locator("#ev-advanced").evaluate("(el) => el.open=false")
                         page.locator('#project-form input[value="Éclairage et confort du logement"]').check()
                         page.locator('#project-form input[value="Budget énergie du foyer et des véhicules"]').check()
                         page.locator("#project-stage").select_option(label="Je compare des solutions")
