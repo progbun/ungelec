@@ -24,6 +24,9 @@ var travel=Number(d);
 br.textContent="À partir de "+(labor+travel)+" € TTC hors matériel (main-d’œuvre "+labor+" € + déplacement "+travel+" €). "+(keys.length>1?"Une seule visite estimée pour "+keys.length+" prestations. ":"")+"Montant indicatif à confirmer au devis.";
 bc.href="index.html?"+params.toString()+"#devis";
 }
+var budgetRequested=new URLSearchParams(location.search).getAll("besoin").filter(knownService).slice(0,selects.length);
+budgetRequested.forEach(function(key,i){if(Array.from(selects[i].options).some(function(o){return o.value===key;}))selects[i].value=key;});
+if(budgetRequested.length>1){var extras=budget.querySelector("details");if(extras)extras.open=true;}
 budget.addEventListener("submit",function(e){e.preventDefault();updateBudget();});selects.forEach(function(el){el.addEventListener("change",updateBudget);});bd.addEventListener("change",updateBudget);updateBudget();}
 var form=document.getElementById("form-devis");if(!form)return;
 var service=form.elements.service,message=form.elements.message,guide=document.getElementById("service-guidance");
