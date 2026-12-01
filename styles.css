@@ -486,3 +486,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 
 /* Parcours projet */
 .project-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.5rem;border:1px solid var(--line);border-radius:.65rem;padding:1rem;min-width:0}.project-options legend{font-weight:700}.estimator .project-options label{display:flex;align-items:center;gap:.65rem;min-height:44px;padding:.4rem;border-radius:.4rem;font-weight:500;cursor:pointer}.project-options input[type=checkbox]{flex-shrink:0;min-width:1.2rem;min-height:1.2rem;accent-color:var(--accent)}.project-summary{white-space:pre-line}.project-options label:focus-within{outline:2px solid var(--accent)}
+
+/* Parcours commercial simplifié */
+.service-action{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-decoration:underline;text-underline-offset:.2em;color:var(--ink)}.project-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:.75rem;margin:1.2rem 0}.project-steps>div{border:1px solid var(--line);border-radius:.65rem;background:var(--card);padding:.8rem;min-width:0}.project-steps p{margin:.3rem 0 0}.service-action:focus-visible{outline:2px solid var(--accent);outline-offset:3px}#comparatif-prises{margin-top:1.5rem}#ev-contact:not([hidden]){margin-top:.65rem}
