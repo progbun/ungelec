@@ -380,6 +380,20 @@ var vehicle=byId("ev-model"),source=byId("ev-source");
 extraVehicles.push.apply(extraVehicles,[{"id":"renault-megane","make":"Renault","label":"Nouvelle Mégane E-Tech — gamme 2026","cons":16.2,"capacity":null,"net":null,"url":"https://www.renault.fr/vehicules-electriques/nouvelle-megane.html","details":"Renault — Nouvelle Mégane E-Tech — gamme 2026 : 16,2 kWh/100 km (valeur haute de la plage publiée par le constructeur). Vérifier la version exacte ; capacité utile non documentée dans cette référence."},{"id":"renault-scenic","make":"Renault","label":"Scenic E-Tech — gamme 2026","cons":17,"capacity":null,"net":null,"url":"https://www.renault.fr/vehicules-electriques/scenic-e-tech-electrique/pre-configurateur.html","details":"Renault — Scenic E-Tech — gamme 2026 : 17 kWh/100 km (valeur haute de la plage publiée par le constructeur). Vérifier la version exacte ; capacité utile non documentée dans cette référence."},{"id":"bmw-ix1","make":"BMW","label":"iX1 eDrive20","cons":16.1,"capacity":null,"net":null,"url":"https://www.bmw.fr/fr/tous-les-modeles/bmw-i/ix1/bmw-ix1-caracteristiques-techniques.html","details":"BMW — iX1 eDrive20 : 16,1 kWh/100 km (valeur haute de la plage publiée par le constructeur). Vérifier la version exacte ; capacité utile non documentée dans cette référence."},{"id":"bmw-ix3","make":"BMW","label":"iX3 50 xDrive","cons":17,"capacity":null,"net":null,"url":"https://www.bmw.fr/fr/electric-cars.html","details":"BMW — iX3 50 xDrive : 17 kWh/100 km (valeur haute de la plage publiée par le constructeur). Vérifier la version exacte ; capacité utile non documentée dans cette référence."},{"id":"bmw-ix45","make":"BMW","label":"iX xDrive45","cons":21.9,"capacity":null,"net":null,"url":"https://www.bmw.fr/fr/tous-les-modeles/bmw-i/ix/bmw-ix-caracteristiques-techniques.html","details":"BMW — iX xDrive45 : 21,9 kWh/100 km (valeur haute de la plage publiée par le constructeur). Vérifier la version exacte ; capacité utile non documentée dans cette référence."},{"id":"bmw-ix60","make":"BMW","label":"iX xDrive60","cons":22,"capacity":null,"net":null,"url":"https://www.bmw.fr/fr/tous-les-modeles/bmw-i/ix/bmw-ix-caracteristiques-techniques.html","details":"BMW — iX xDrive60 : 22 kWh/100 km (valeur haute de la plage publiée par le constructeur). Vérifier la version exacte ; capacité utile non documentée dans cette référence."},{"id":"bmw-ix2","make":"BMW","label":"iX2 xDrive30","cons":16.6,"capacity":null,"net":null,"url":"https://www.bmw.fr/fr/voiture-electrique/voitures-occasion.html","details":"BMW — iX2 xDrive30 : 16,6 kWh/100 km (valeur haute de la plage publiée par le constructeur). Vérifier la version exacte ; capacité utile non documentée dans cette référence."},{"id":"toyota-prius-phev","make":"Toyota","label":"Prius hybride rechargeable (2023–2025)","kind":"phev","cons":null,"capacity":13.6,"net":null,"url":"https://media.toyota.fr/download/50148568-ee5a-4a96-beef-cc59c6abe2ac/rp2023-88fichetechniquenouvelleprius.pdf","details":"Batterie annoncée 13,6 kWh ; consommation en mode électrique à relever sur votre véhicule. La consommation mixte pondérée n'est pas assimilée à la consommation électrique réelle."},{"id":"vw-golf-ehybrid","make":"Volkswagen","label":"Golf eHybrid 1.5 — hybride rechargeable","kind":"phev","cons":null,"capacity":null,"net":null,"url":"https://media.volkswagen.fr/le-nombre-de-vehicules-livres-par-volkswagen-group-reste-stable-en-2025/?lang=fr","details":"Consommation pondérée en cycle mixte publiée ; saisir votre consommation électrique réelle, sans confondre les deux."}]);
 extraVehicles.forEach(function(row){vehicles[row.id]=row;var group=Array.from(vehicle.querySelectorAll("optgroup")).find(function(g){return g.label===row.make;});if(!group){group=document.createElement("optgroup");group.label=row.make;vehicle.append(group);}var opt=document.createElement("option");opt.value=row.id;opt.textContent=row.label;group.append(opt);});
 
+var evIndex=window.UNG_EV_INDEX;
+if(evIndex&&Array.isArray(evIndex.rows)){
+var brandNames={bmw:"BMW",byd:"BYD",mg:"MG",gwm:"GWM",ds_automobiles:"DS Automobiles",citroen:"Citroën",skoda:"Škoda",mercedes_benz:"Mercedes-Benz",nio:"NIO",xpeng:"XPENG",mini:"MINI",rolls_royce:"Rolls-Royce"};
+function humanize(value){return value.split("_").map(function(word){return word.charAt(0).toUpperCase()+word.slice(1);}).join(" ");}
+var groups=new Map();
+Array.from(vehicle.querySelectorAll("optgroup")).forEach(function(g){groups.set(g.label,g);});
+evIndex.rows.forEach(function(row){
+var brand=brandNames[row[0]]||humanize(row[0]),model=humanize(row[1]),year=row[2],variant=row[3],label=model+" — "+year+(variant===row[1]?"":" — "+humanize(variant))+" (données à compléter)";
+var id="idx-"+row.join("-"),group=groups.get(brand);
+if(!group){group=document.createElement("optgroup");group.label=brand;vehicle.append(group);groups.set(brand,group);}
+var opt=document.createElement("option");opt.value=id;opt.textContent=label;group.append(opt);
+vehicles[id]={cons:null,capacity:null,net:null,indexOnly:true,url:"https://github.com/open-ev-data/open-ev-data-dataset/blob/"+evIndex.source+"/src/"+row[0]+"/"+row[1]+"/"+year+"/"+variant+".json",details:"Identité issue de l’index OpenEV Data (CDLA-Permissive-2.0), caractéristiques non vérifiées ici. Confirmez le type de véhicule, la version exacte, sa commercialisation locale et renseignez votre consommation électrique."};
+});
+}
 var vehicleSearch=byId("ev-model-search"),vehicleCount=byId("ev-model-count");
 function filterVehicles(){
 var tokens=norm(vehicleSearch.value).split(/\s+/).filter(Boolean),count=0;
@@ -398,7 +412,7 @@ if(!selected){source.textContent="Consommation indicative : 18 kWh/100 km. Vous 
 byId("ev-cons").value=selected.cons===null?"":selected.cons;byId("ev-basis").value=(selected.cons===null||vehicle.value==="renault-zoe52")?"vehicle":"meter";if(selected.cons===null)byId("ev-advanced").open=true;byId("ev-battery").value=selected.net===null?"":selected.net;
 source.append(document.createTextNode(selected.details+" "));
 if(selected.net===null)source.append(document.createTextNode("Capacité utile à confirmer avant calcul en pourcentage. "));
-var link=document.createElement("a");link.href=selected.url;link.textContent="Source constructeur";link.target="_blank";link.rel="noopener noreferrer";source.append(link);
+var link=document.createElement("a");link.href=selected.url;link.textContent=selected.indexOnly?"Fiche source OpenEV Data":"Source constructeur";link.target="_blank";link.rel="noopener noreferrer";source.append(link);
 byId("ev-result").textContent="Véhicule sélectionné : vérifiez les données puis calculez.";byId("ev-choice").textContent="Véhicule modifié : relancez le calcul.";
 });
 function readVehicle(){
@@ -429,8 +443,8 @@ function showChoice(v){byId("ev-choice").textContent=rechargeComparison(v.billed
 bind("energy-form","ev-result",function(){var v=readVehicle();showChoice(v);return describeVehicle(v);});
 byId("energy-form").addEventListener("input",function(){byId("ev-choice").textContent="Données modifiées : relancez le calcul.";});
 var household=[],editing=-1,add=byId("ev-add"),cancel=byId("ev-cancel"),clear=byId("ev-clear"),list=byId("ev-household-list"),total=byId("ev-household-total"),energyForm=byId("energy-form");
-byId("ev-type").addEventListener("change",function(){if(vehicle.value&&(vehicles[vehicle.value].kind||"bev")!==this.value){vehicle.value="";vehicle.dispatchEvent(new Event("change"));}});
-vehicle.addEventListener("change",function(){if(vehicle.value)byId("ev-type").value=vehicles[vehicle.value].kind||"bev";});
+byId("ev-type").addEventListener("change",function(){if(vehicle.value&&!vehicles[vehicle.value].indexOnly&&(vehicles[vehicle.value].kind||"bev")!==this.value){vehicle.value="";vehicle.dispatchEvent(new Event("change"));}});
+vehicle.addEventListener("change",function(){if(vehicle.value&&!vehicles[vehicle.value].indexOnly)byId("ev-type").value=vehicles[vehicle.value].kind||"bev";});
 function resetEditing(){editing=-1;cancel.hidden=true;add.textContent="Ajouter au bilan du foyer";add.disabled=household.length>=10;}
 function renderHousehold(){
 list.replaceChildren();
