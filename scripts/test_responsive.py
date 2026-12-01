@@ -92,10 +92,15 @@ with sync_playwright() as pw:
                         assert "150 € TTC" in page.locator("#budget-result").inner_text()
                         assert "Le total reste à établir" in page.locator("#budget-result").inner_text()
                     if name=="outils.html":
-                        assert page.locator("#ev-model optgroup option").count()==46
+                        assert page.locator("#ev-model optgroup option").count()==1235
                         page.locator("#ev-model-search").fill("tesla model 3")
-                        assert "8 références" in page.locator("#ev-model-count").inner_text()
+                        assert "14 références" in page.locator("#ev-model-count").inner_text()
                         page.locator("#ev-model-search").fill("")
+                        page.locator("#ev-model").select_option("idx-audi-a6_e_tron-2024-a6_e_tron")
+                        assert page.locator("#ev-cons").input_value()==""
+                        assert "Fiche source OpenEV Data" in page.locator("#ev-source").inner_text()
+                        page.locator("#ev-type").select_option("phev")
+                        assert page.locator("#ev-model").input_value()=="idx-audi-a6_e_tron-2024-a6_e_tron"
                         page.locator("#ev-model").select_option("tesla-3")
                         assert page.locator("#ev-cons").input_value()=="13"
                         page.locator("#ev-model").select_option("toyota-prius-phev")
