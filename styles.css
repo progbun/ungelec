@@ -483,3 +483,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 
 /* Résultat prioritaire de comparaison énergétique */
 .recharge-verdict{border:2px solid var(--accent);border-left-width:5px;margin-top:.5rem}.recharge-verdict+.estimate-result{font-size:.98rem;font-weight:500}
+
+/* Parcours projet */
+.project-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.5rem;border:1px solid var(--line);border-radius:.65rem;padding:1rem;min-width:0}.project-options legend{font-weight:700}.estimator .project-options label{display:flex;align-items:center;gap:.65rem;min-height:44px;padding:.4rem;border-radius:.4rem;font-weight:500;cursor:pointer}.project-options input[type=checkbox]{flex-shrink:0;min-width:1.2rem;min-height:1.2rem;accent-color:var(--accent)}.project-summary{white-space:pre-line}.project-options label:focus-within{outline:2px solid var(--accent)}
