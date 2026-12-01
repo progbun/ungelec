@@ -122,6 +122,16 @@ with sync_playwright() as pw:
                         assert page.locator("[name=creneau]").input_value()=="15/01/2027 matin"
 
                     if name=="index.html":
+                        assert page.get_by_role("link",name="Outils",exact=True).count()==0
+                        assert page.locator('.service-action[href="tarifs.html?besoin=tv#estimation"]').count()==1
+                        page.locator('.service-action[href="tarifs.html?besoin=tv#estimation"]').click()
+                        page.wait_for_url("**/tarifs.html?besoin=tv#estimation")
+                        assert page.locator("#budget-service").input_value()=="tv"
+                        page.locator("#budget-distance").select_option("30")
+                        assert "160 € TTC" in page.locator("#budget-result").inner_text()
+                        page.locator("#budget-contact").click()
+                        page.wait_for_url("**/index.html?besoin=tv#devis")
+                        assert "Fixation TV" in page.locator("[name=message]").input_value()
                         page.locator("[name=service]").select_option("Fixation TV")
                         assert "taille de la TV" in page.locator("#service-guidance").inner_text()
                         page.locator("#form-submit").click()
