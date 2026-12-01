@@ -468,3 +468,12 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 
 /* V3.2 — estimation et formulaire */
 .estimator{margin-bottom:1.5rem}.estimator h2{margin-top:0}.estimator form{display:grid;gap:1rem}.estimator label{display:grid;gap:.4rem;font-weight:600;min-width:0}.estimator select{width:100%;min-width:0;max-width:100%;min-height:44px;font:inherit;font-size:16px;padding:.6rem;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}.estimate-result{padding:1rem;border-left:4px solid var(--accent);background:var(--bg-muted);font-size:1.08rem;font-weight:700;color:var(--ink)}.estimator .btn{justify-self:start}.form__hint[aria-live]{padding:.7rem;border-radius:8px;background:var(--bg-muted);font-size:.95rem;line-height:1.5}@media(max-width:640px){.estimator .btn{justify-self:stretch}.estimator .form__grid{grid-template-columns:1fr}}
+
+/* Estimateur multiprestations */
+.budget-extras{border:1px solid var(--line);border-radius:.65rem;padding:.8rem;background:var(--card)}.budget-extras summary{cursor:pointer;font-weight:700;min-height:44px;display:list-item;padding:.45rem 0}.budget-extras[open] summary{margin-bottom:.7rem}.budget-extras .note{margin-bottom:0}.budget-extras summary:focus-visible,.estimator select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+/* Outils et simulateurs */
+.estimator input[type=number],.estimator input[type=search],.estimator input[type=date]{width:100%;min-width:0;max-width:100%;min-height:44px;font:inherit;font-size:16px;padding:.6rem;box-sizing:border-box;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}.estimator input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.estimator [hidden]{display:none!important}.estimator{scroll-margin-top:6rem}.estimator .price-list a{text-decoration:underline}.estimator .price-list li{grid-template-columns:1fr}.section>.container>nav.hero__actions{margin-bottom:1.5rem}
+
+/* Bilan du foyer */
+.household-list{list-style:none;padding:0;display:grid;gap:.75rem}.household-list li{padding:.75rem;border:1px solid var(--line);border-radius:.65rem;overflow-wrap:anywhere;min-width:0}.household-list p{margin:.4rem 0}.household-list .hero__actions{margin:.5rem 0 0}.household-list button{font:inherit}.estimator .hero__actions{flex-wrap:wrap}.estimator #ev-clear{margin-top:.75rem}

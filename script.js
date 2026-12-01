@@ -7,14 +7,34 @@ var themeBtn=document.getElementById("themeToggle");function syncTheme(){if(them
 if(themeBtn)themeBtn.addEventListener("click",function(){var dark=document.documentElement.dataset.theme!=="dark";if(dark)document.documentElement.dataset.theme="dark";else delete document.documentElement.dataset.theme;try{localStorage.setItem("ungelec-theme",dark?"dark":"light");}catch(e){}syncTheme();});
 var catalog={"tv":{"label":"Fixation TV","price":130,"service":"Fixation TV"},"tv-cables":{"label":"TV et rangement des câbles","price":170,"service":"Fixation TV"},"meuble":{"label":"Montage meuble simple","price":100,"service":"Montage meuble / placard"},"etagere":{"label":"Étagère / tringle / miroir / cadre","price":85,"service":"Autre / plusieurs besoins"},"prise":{"label":"Remplacement prise ou interrupteur","price":110,"service":"Prises, interrupteurs, éclairage"},"luminaire":{"label":"Plafonnier / applique, point existant","price":115,"service":"Prises, interrupteurs, éclairage"},"diagnostic":{"label":"Dépannage / diagnostic électrique","price":135,"service":"Dépannage électrique"}};
 var budget=document.getElementById("budget-form");
-if(budget){var bs=document.getElementById("budget-service"),bd=document.getElementById("budget-distance"),br=document.getElementById("budget-result"),bc=document.getElementById("budget-contact");
-function updateBudget(){var item=Object.hasOwn(catalog,bs.value)?catalog[bs.value]:null,d=bd.value;bc.href="index.html#devis";if(!item||!d){br.textContent="Sélectionnez une prestation et une distance.";return;}if(d==="quote"){br.textContent="Distance à confirmer : demandez un devis personnalisé.";bc.href="index.html?besoin="+encodeURIComponent(bs.value)+"#devis";return;}if(!["0","30","45","60"].includes(d))return;var labor=item.price,travel=Number(d);br.textContent="À partir de "+(labor+travel)+" € TTC hors matériel (main-d’œuvre "+labor+" € + déplacement "+travel+" €). Montant indicatif à confirmer au devis.";bc.href="index.html?besoin="+encodeURIComponent(bs.value)+"#devis";}
-budget.addEventListener("submit",function(e){e.preventDefault();updateBudget();});bs.addEventListener("change",updateBudget);bd.addEventListener("change",updateBudget);updateBudget();}
+function knownService(key){return typeof key==="string"&&Object.hasOwn(catalog,key);}
+if(budget){
+var bs=document.getElementById("budget-service"),bd=document.getElementById("budget-distance"),br=document.getElementById("budget-result"),bc=document.getElementById("budget-contact");
+var selects=[bs,document.getElementById("budget-service-2"),document.getElementById("budget-service-3")].filter(Boolean);
+function updateBudget(){
+var keys=selects.map(function(el){return el.value;}).filter(knownService),d=bd.value;
+bc.href="index.html#devis";
+if(!keys.length||!d){br.textContent="Sélectionnez une prestation et une distance.";return;}
+var labor=keys.reduce(function(sum,key){return sum+catalog[key].price;},0);
+var params=new URLSearchParams();keys.forEach(function(key){params.append("besoin",key);});
+if(d==="quote"){br.textContent="Distance à confirmer : demandez un devis personnalisé. Main-d’œuvre indicative : "+labor+" € TTC hors matériel.";bc.href="index.html?"+params.toString()+"#devis";return;}
+if(!["0","30","45","60"].includes(d)){br.textContent="Sélectionnez une distance valide.";return;}
+var travel=Number(d);
+br.textContent="À partir de "+(labor+travel)+" € TTC hors matériel (main-d’œuvre "+labor+" € + déplacement "+travel+" €). "+(keys.length>1?"Une seule visite estimée pour "+keys.length+" prestations. ":"")+"Montant indicatif à confirmer au devis.";
+bc.href="index.html?"+params.toString()+"#devis";
+}
+budget.addEventListener("submit",function(e){e.preventDefault();updateBudget();});selects.forEach(function(el){el.addEventListener("change",updateBudget);});bd.addEventListener("change",updateBudget);updateBudget();}
 var form=document.getElementById("form-devis");if(!form)return;
 var service=form.elements.service,message=form.elements.message,guide=document.getElementById("service-guidance");
 var prompts={"Tableau électrique / mise en conformité":"Précisez le type de logement, l’objectif du projet et le nombre approximatif de pièces.","Prises, interrupteurs, éclairage":"Indiquez le nombre de points concernés, la pièce et le résultat souhaité.","Circuit spécialisé (four, plaque, ballon…)":"Indiquez l’équipement concerné, son emplacement et le besoin.","Dépannage électrique":"Décrivez les symptômes observés, les pièces concernées et depuis quand le problème existe.","Domotique / vidéosurveillance":"Indiquez le nombre d’équipements, les références si connues et l’objectif.","Fixation TV":"Précisez la taille de la TV, le support disponible et le type de mur si connu.","Montage meuble / placard":"Précisez le type et le nombre de meubles et si le matériel est déjà disponible.","Entretien, dépannage sanitaire & robinetterie":"Indiquez l’équipement concerné, les symptômes et le résultat attendu.","Autre / plusieurs besoins":"Listez les prestations souhaitées et vos priorités."};
 function updateGuidance(){if(guide)guide.textContent=prompts[service.value]||"Décrivez le besoin et le résultat souhaité.";}
-if(service){var requested=new URLSearchParams(location.search).get("besoin");if(requested&&Object.hasOwn(catalog,requested)){var selected=catalog[requested];if([...service.options].some(o=>o.value===selected.service))service.value=selected.service;if(message&&!message.value)message.value="Demande concernant : "+selected.label+". ";}service.addEventListener("change",updateGuidance);updateGuidance();}
+if(service){var requested=new URLSearchParams(location.search).getAll("besoin").filter(knownService).slice(0,3);if(requested.length){var selected=requested.map(function(key){return catalog[key];});var category=selected.length===1?selected[0].service:"Autre / plusieurs besoins";if([...service.options].some(function(o){return o.value===category;}))service.value=category;if(message&&!message.value)message.value="Demande concernant : "+selected.map(function(item){return item.label;}).join(" ; ")+". ";}service.addEventListener("change",updateGuidance);updateGuidance();}
+var appointmentParams=new URLSearchParams(location.search),requestedDate=appointmentParams.get("rdv")||"",requestedSlot=appointmentParams.get("creneau")||"";
+if(form.elements.creneau&&!form.elements.creneau.value){
+var dateText=/^\d{4}-\d{2}-\d{2}$/.test(requestedDate)?requestedDate.split("-").reverse().join("/"):"";
+var slotText=requestedSlot==="matin"?"matin":requestedSlot==="apres-midi"?"après-midi":"";
+if(dateText||slotText)form.elements.creneau.value=[dateText,slotText].filter(Boolean).join(" ");
+}
 var cfg=window.UNG_CONFIG||{},status=document.getElementById("form-status"),submit=document.getElementById("form-submit"),fallback=document.getElementById("form-fallback");
 var production=location.protocol==="https:"&&["ungelec.fr","www.ungelec.fr"].includes(location.hostname),busy=false;
 function setStatus(msg,error){if(status){status.hidden=false;status.textContent=msg;status.classList.toggle("is-error",!!error);}}
