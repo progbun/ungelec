@@ -105,6 +105,19 @@ with sync_playwright() as pw:
                         assert "70,35 €" in page.locator("#ev-household-total").inner_text()
                         page.get_by_role("button",name="Retirer le véhicule 1").click()
                         assert "23,76 €" in page.locator("#ev-household-total").inner_text()
+                        page.locator("#home-contract").fill("9")
+                        page.locator("#home-supply").select_option("tri")
+                        page.locator("#home-peak").fill("7")
+                        page.locator("#home-hours-a").fill("8")
+                        page.locator("#home-kwh-a").fill("4")
+                        page.locator("#home-hours-b").fill("4")
+                        page.locator("#home-kwh-b").fill("8")
+                        page.locator("#home-energy-form button[type=submit]").click()
+                        result = page.locator("#home-energy-result").inner_text()
+                        assert "9 kVA, triphasée" in result
+                        assert "0,5 kW moyens" in result and "2 kW moyens" in result
+                        assert "période A" in result and "Bilan véhicules saisi" in result
+                        assert "à faire déterminer par un professionnel qualifié" in result
                         page.locator("#ev-clear").click()
                         assert "Aucun véhicule ajouté" in page.locator("#ev-household-total").inner_text()
                         page.locator("#ev-km").fill("50")
