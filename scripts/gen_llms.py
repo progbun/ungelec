@@ -18,12 +18,13 @@ def strip_tags(s):
     return s
 
 for p in sorted(root.glob("*.html")):
-    if p.name in skip:
+    if p.name in skip or p.name.startswith("google"):
         continue
     raw = p.read_text(encoding="utf-8")
     m = re.search(r"<title>(.*?)</title>", raw, re.S|re.I)
     title = html.unescape(m.group(1).strip()) if m else p.name
-    text = strip_tags(raw)
+    main = re.search(r"<main\b[^>]*>(.*?)</main>", raw, re.S|re.I)
+    text = strip_tags(main.group(1) if main else raw)
     out.append(f"## {title}")
     out.append(f"URL : https://ungelec.fr/{'' if p.name=='index.html' else p.name}")
     out.append("")

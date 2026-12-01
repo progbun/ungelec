@@ -268,7 +268,7 @@
       </div>
     </section>
 
-    <section class="section quick-start"><div class="container"><header class="section__head"><h2>Quel est votre besoin ?</h2></header><div class="services"><a class="service quick-link" href="#electricite"><h3>Électricité</h3><p>Rénovation, tableau, éclairage et dépannage.</p></a><a class="service quick-link" href="#services"><h3>Petits travaux</h3><p>Montage, fixations et aménagement.</p></a><a class="service quick-link" href="tarifs.html"><h3>Estimer mon budget</h3><p>Tarifs et déplacement.</p></a></div></div></section><section class="section section--muted" id="qui">
+    <section class="section quick-start"><div class="container"><header class="section__head"><h2>Quel est votre besoin ?</h2></header><div class="services"><a class="service quick-link" href="#electricite"><h3>Électricité</h3><p>Rénovation, tableau, éclairage et dépannage.</p></a><a class="service quick-link" href="#services"><h3>Petits travaux</h3><p>Montage, fixations et aménagement.</p></a><a class="service quick-link" href="tarifs.html#estimation"><h3>Estimer mon budget</h3><p>Tarifs et déplacement.</p></a></div></div></section><section class="section section--muted" id="qui">
       <div class="container who">
         <img src="logo.svg" alt="UNGÉLEC" class="who__logo" width="90" height="100">
         <div>
@@ -331,7 +331,7 @@
       </div>
     </section>
 
-    <section class="section section--muted" id="tarifs"><div class="container"><header class="section__head"><h2>Des prix clairs, sans surprise</h2><p>Un devis écrit détaille la main-d'œuvre, le matériel et les frais de déplacement avant votre accord.</p></header><div class="rate-summary"><article class="panel"><h3>Électricité</h3><p class="rate-value">70 € <small>/ heure</small></p></article><article class="panel"><h3>Multi-services</h3><p class="rate-value">50 € <small>/ heure</small></p></article><article class="panel"><h3>Minimum d'intervention</h3><p class="rate-value">110 €</p></article></div><p class="note">Prix TTC de main-d'œuvre selon le barème. Les fournitures et déplacements éventuels sont précisés au devis. Les forfaits et conditions figurent sur la page dédiée.</p><div class="hero__actions"><a class="btn btn--primary" href="tarifs.html">Consulter le barème complet</a><a class="btn btn--ghost" href="#devis">Demander un devis</a></div></div></section>
+    <section class="section section--muted" id="tarifs"><div class="container"><header class="section__head"><h2>Des prix clairs, sans surprise</h2><p>Un devis écrit détaille la main-d'œuvre, le matériel et les frais de déplacement avant votre accord.</p></header><div class="rate-summary"><article class="panel"><h3>Électricité</h3><p class="rate-value">70 € <small>/ heure</small></p></article><article class="panel"><h3>Multi-services</h3><p class="rate-value">50 € <small>/ heure</small></p></article><article class="panel"><h3>Minimum d'intervention</h3><p class="rate-value">110 €</p></article></div><p class="note">Prix TTC de main-d'œuvre selon le barème. Les fournitures et déplacements éventuels sont précisés au devis. Les forfaits et conditions figurent sur la page dédiée.</p><div class="hero__actions"><a class="btn btn--primary" href="tarifs.html">Consulter le barème complet</a><a class="btn btn--ghost" href="tarifs.html#estimation">Estimer mon budget</a><a class="btn btn--ghost" href="#devis">Demander un devis</a></div></div></section>
 
     <section class="section section--muted" id="conformite">
       <div class="container split">
@@ -462,8 +462,8 @@
               <option>Autre / plusieurs besoins</option>
             </select>
           </label>
-          <label>Description du besoin *
-            <textarea name="message" rows="5" required maxlength="4000" placeholder="Ex. remplacement tableau, suspension TV, remplacement prises, caméra…"></textarea>
+          <p id="service-guidance" class="form__hint" aria-live="polite">Indiquez le type de logement, le nombre d’équipements concernés et vos disponibilités.</p><label>Description du besoin *
+            <textarea name="message" aria-describedby="service-guidance" rows="5" required maxlength="4000" placeholder="Ex. remplacement tableau, suspension TV, remplacement prises, caméra…"></textarea>
           </label>
           <div class="form__grid">
             <label>Créneau souhaité<input type="text" name="creneau" placeholder="ex. samedi matin, en semaine" maxlength="120"></label>

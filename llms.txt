@@ -41,7 +41,7 @@ et communes proches.
 - Taux horaire électricité : 70 €/h
 - Taux horaire multi-services : 50 €/h
 - Minimum d'intervention : 110 € ; postes inférieurs soumis au minimum si commandés seuls.
-- Déplacement : offert jusqu'à 10 km, puis 30 € (10–20 km), 45 € (20–30 km), 60 € (30–50 km) ; au-delà de 50 km sur devis
+- Déplacement : offert jusqu'à 10 km, puis 30 € (plus de 10 à 20 km), 45 € (plus de 20 à 30 km), 60 € (plus de 30 à 50 km) ; au-delà de 50 km sur devis
 - Dépannage / diagnostic : 135 €
 - Remplacement prise ou interrupteur : à partir de 110 €
 - Nouvelle prise en saillie : 150 €
@@ -68,7 +68,7 @@ et communes proches.
 ## Pages du site
 
 - Accueil : /
-- Tarifs : /tarifs.html
+- Tarifs et estimation indicative : /tarifs.html et /tarifs.html#estimation
 - Conseils : /conseils.html
 - Conseil — prix tableau électrique : /conseil-prix-tableau-electrique.html
 - Conseil — mise aux normes : /conseil-mise-aux-normes.html
@@ -78,7 +78,8 @@ et communes proches.
 - Pages locales : /electricien-bourg-en-bresse.html, /electricien-viriat.html,
   /electricien-attignat.html, /electricien-montrevel.html, /electricien-jayat.html,
   /electricien-marsonnas.html, /electricien-polliat.html, /electricien-ceyzeriat.html,
-  /electricien-saint-denis-les-bourg.html, /electricien-lons-le-saunier.html
+  /electricien-saint-denis-les-bourg.html, /electricien-lons-le-saunier.html,
+  /electricien-macon.html, /electricien-oyonnax.html, /electricien-amberieu.html, /electricien-villefranche.html
 
 ## Contact
 

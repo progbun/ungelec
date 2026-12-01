@@ -55,7 +55,20 @@ with sync_playwright() as pw:
                         assert menu.get_attribute("aria-expanded")=="true"
                         page.keyboard.press("Escape")
                         assert menu.get_attribute("aria-expanded")=="false"
+                    if name=="tarifs.html":
+                        page.locator("#budget-service").select_option("etagere")
+                        page.locator("#budget-distance").select_option("30")
+                        assert "140 €" in page.locator("#budget-result").inner_text()
+                        page.locator("#budget-service").select_option("tv")
+                        assert "160 €" in page.locator("#budget-result").inner_text()
+                        page.locator("#budget-distance").select_option("0")
+                        assert "130 €" in page.locator("#budget-result").inner_text()
+                        page.locator("#budget-distance").select_option("quote")
+                        assert "Distance à confirmer" in page.locator("#budget-result").inner_text()
+                        assert "besoin=tv" in page.locator("#budget-contact").get_attribute("href")
                     if name=="index.html":
+                        page.locator("[name=service]").select_option("Fixation TV")
+                        assert "taille de la TV" in page.locator("#service-guidance").inner_text()
                         page.locator("#form-submit").click()
                         assert not page.locator("#form-devis").evaluate("e=>e.checkValidity()")
                         page.locator("[name=name]").fill("TEST FICTIF")

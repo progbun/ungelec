@@ -18,3 +18,10 @@ Sources : https://entreprendre.service-public.gouv.fr/vosdroits/F33338 ; https:/
 - NO-GO inchangé : justificatifs, conditions tarifaires, conformité des contenus sur toutes les pages, vérification du domaine et réception réelle, validation du propriétaire.
 
 Références : https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000033959889 ; https://entreprendre.service-public.gouv.fr/vosdroits/F37351 ; https://www.cnil.fr/fr/exemples-de-formulaire-de-collecte-de-donnees-caractere-personnel
+
+## V3.2 — conversion et estimation
+- Estimateur pour sept prestations simples, minimum de 110 € et déplacement selon barème inchangé. Pas de calcul au-delà de 50 km ni de collecte. Prix et règles restent à confirmer par le propriétaire.
+- Formulaire : aide contextuelle et préremplissage du besoin depuis l'estimateur, sans donnée personnelle dans l'URL.
+- Génération du texte IA à partir du contenu principal, sans répéter navigation/pied de page ; liste des 14 communes complétée. Fichier llms-full.txt généré dans les preuves CI puis par le workflow existant à la publication, pas de garantie de visibilité.
+- Nouveaux tests navigateur : estimation 140/160/130 €, distance hors barème, changement d'aide. Le résultat du nouveau commit doit être vérifié.
+- Galerie réelle : en attente de photos autorisées ; aucune réalisation ni qualification inventée. Automatisation devis : pas de transmission à un nouvel outil sans validation du traitement des données. Mesures Lighthouse, tests de réception réels et vérifications réglementaires restent nécessaires.
