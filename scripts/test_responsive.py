@@ -90,12 +90,23 @@ with sync_playwright() as pw:
                         page.locator("#ev-basis").select_option("meter")
                         page.locator("#energy-form button").click()
                         assert "39,6 € par mois" in page.locator("#ev-result").inner_text()
+                        page.locator("#ev-model").select_option("r5-40")
+                        assert page.locator("#ev-cons").input_value()=="14.6"
+                        assert page.locator("#ev-basis").input_value()=="meter"
+                        assert "Source constructeur" in page.locator("#ev-source").inner_text()
+                        page.locator("#ev-model").select_option("spring-275")
+                        assert page.locator("#ev-battery").input_value()=="27.5"
                         page.locator("#light-form button").click()
                         assert "Économie estimée" in page.locator("#light-result").inner_text()
                         for d,expected in [("0","offert"),("10","offert"),("10.1","30 €"),("20.1","45 €"),("30.1","60 €"),("50.1","sur devis")]:
                             page.locator("#travel-km").fill(d)
                             page.locator("#travel-form button").click()
                             assert expected in page.locator("#travel-result").inner_text()
+                        page.locator("#appointment-date").fill("2027-01-15")
+                        page.locator("#appointment-slot").select_option("matin")
+                        page.locator("#appointment-form button").click()
+                        page.wait_for_url("**/index.html?**")
+                        assert page.locator("[name=creneau]").input_value()=="15/01/2027 matin"
                     if name=="index.html":
                         page.locator("[name=service]").select_option("Fixation TV")
                         assert "taille de la TV" in page.locator("#service-guidance").inner_text()
