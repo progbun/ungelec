@@ -13,6 +13,23 @@ var norm=function(value){return value.normalize("NFD").replace(/[\u0300-\u036f]/
 var search=byId("service-search"),items=Array.from(byId("service-list").children);
 function filter(){var tokens=norm(search.value).split(/\s+/).filter(Boolean);var count=0;items.forEach(function(item){var hay=norm(item.textContent+" "+item.dataset.tags);item.hidden=!tokens.every(function(token){return hay.includes(token);});if(!item.hidden)count++;});byId("service-count").textContent=count+" résultat"+(count===1?"":"s");}
 search.addEventListener("input",filter);filter();
+var vehicles={
+"r5-40":{cons:14.6,capacity:40,net:null,url:"https://www.renault.fr/faq-vehicules/r5-e-tech-electrique/consommation-energie.html",details:"Renault : 14,2 à 14,6 kWh/100 km WLTP ; batterie annoncée 40 kWh. Valeur haute retenue."},
+"r5-52":{cons:14,capacity:52,net:null,url:"https://www.renault.fr/faq-vehicules/r5-e-tech-electrique/consommation-energie.html",details:"Renault : 14 kWh/100 km WLTP ; batterie annoncée 52 kWh."},
+"e208-51":{cons:14,capacity:51,net:null,url:"https://www.peugeot.fr/guide-and-advice/going-electric/autonomy/which-electric-car-has-the-longest-range-in-2026.html",details:"Peugeot : référence indicative de 14 kWh/100 km et batterie 51 kWh dans son guide 2026 ; vérifier la version."},
+"spring-275":{cons:12.7,capacity:27.5,net:27.5,url:"https://www.dacia.fr/faq-vehicules/spring/consommation.html",details:"Dacia : 12,7 kWh/100 km WLTP selon version ; batterie utilisable 27,5 kWh (FAQ constructeur)."}
+};
+var vehicle=byId("ev-model"),source=byId("ev-source");
+vehicle.addEventListener("change",function(){
+var selected=Object.hasOwn(vehicles,vehicle.value)?vehicles[vehicle.value]:null;
+source.replaceChildren();
+if(!selected){source.textContent="Saisie manuelle : vérifiez la fiche de votre véhicule.";byId("ev-cons").value="";byId("ev-battery").value="";return;}
+byId("ev-cons").value=selected.cons;byId("ev-basis").value="meter";byId("ev-battery").value=selected.net===null?"":selected.net;
+source.append(document.createTextNode(selected.details+" "));
+if(selected.net===null)source.append(document.createTextNode("Capacité utile à confirmer avant calcul en pourcentage. "));
+var link=document.createElement("a");link.href=selected.url;link.textContent="Source constructeur";link.target="_blank";link.rel="noopener noreferrer";source.append(link);
+byId("ev-result").textContent="Véhicule sélectionné : vérifiez les données puis calculez.";
+});
 bind("energy-form","ev-result",function(){
 var km=number("ev-km"),cons=number("ev-cons"),price=number("ev-price"),days=number("ev-days"),battery=number("ev-battery"),meter=byId("ev-basis").value==="meter";
 var daily=km*cons/100, billed=meter?daily:daily/.85, monthly=billed*days;
