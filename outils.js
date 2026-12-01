@@ -10,6 +10,14 @@ form.addEventListener("invalid",function(event){var panel=event.target.closest("
 form.addEventListener("submit",function(event){event.preventDefault();if(!form.reportValidity())return;try{result.textContent=calculate();}catch(e){result.textContent="Vérifiez les données saisies."; }});
 form.addEventListener("input",function(){result.textContent="Données modifiées : relancez le calcul.";});
 }
+var projectForm=byId("project-form"),projectResult=byId("project-result"),projectActions=byId("project-actions"),projectStatus=byId("project-status"),projectSummary="";
+function invalidateProject(){projectSummary="";projectActions.hidden=true;projectResult.textContent="Choisissez vos besoins puis créez votre récapitulatif.";projectStatus.textContent="";}
+projectForm.addEventListener("change",invalidateProject);
+projectForm.addEventListener("submit",function(event){event.preventDefault();var needs=Array.from(projectForm.querySelectorAll('input[name="project-service"]:checked')).map(function(el){return el.value;});if(!needs.length){invalidateProject();projectResult.textContent="Sélectionnez au moins un besoin.";return;}
+projectSummary=["Mon projet UNGÉLEC — préparation sans engagement","Besoins : "+needs.join(" ; "),"Étape : "+byId("project-stage").value,"Calendrier souhaité : "+byId("project-time").value,"Priorité : "+byId("project-priority").value].join("\n");
+projectResult.textContent=projectSummary;projectActions.hidden=false;projectStatus.textContent="";});
+byId("project-download").addEventListener("click",function(){if(!projectSummary)return;var url=URL.createObjectURL(new Blob([projectSummary+"\nCe document n'est pas un devis ni un contrat.\n"],{type:"text/plain;charset=utf-8"}));var a=document.createElement("a");a.href=url;a.download="mon-projet-ungelec.txt";document.body.append(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url);},1000);});
+byId("project-transfer").addEventListener("click",function(){if(!projectSummary)return;try{sessionStorage.setItem("ungelec-project-transfer",projectSummary);location.href="index.html#devis";}catch(e){projectStatus.textContent="Le transfert est indisponible. Vous pouvez conserver votre récapitulatif et ouvrir le formulaire de devis.";}});
 var norm=function(value){return value.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();};
 var search=byId("service-search"),items=Array.from(byId("service-list").children);
 function filter(){var tokens=norm(search.value).split(/\s+/).filter(Boolean);var count=0;items.forEach(function(item){var hay=norm(item.textContent+" "+item.dataset.tags);item.hidden=!tokens.every(function(token){return hay.includes(token);});if(!item.hidden)count++;});byId("service-count").textContent=count+" résultat"+(count===1?"":"s");}
