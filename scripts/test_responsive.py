@@ -161,6 +161,24 @@ with sync_playwright() as pw:
                         page.locator("#appointment-form button").click()
                         page.wait_for_url("**/index.html?**")
                         assert page.locator("[name=creneau]").input_value()=="15/01/2027 matin"
+                        page.goto(origin + "/outils.html#projet")
+                        page.locator("#project-form button[type=submit]").click()
+                        assert "Sélectionnez au moins un besoin" in page.locator("#project-result").inner_text()
+                        page.locator('input[name="project-service"]').nth(1).check()
+                        page.locator('input[name="project-service"]').nth(2).check()
+                        page.locator("#project-priority").select_option(label="Maîtriser le budget")
+                        page.locator("#project-form button[type=submit]").click()
+                        assert "Fixation TV" in page.locator("#project-result").inner_text()
+                        assert "Montage et rangement" in page.locator("#project-result").inner_text()
+                        assert page.locator("#project-actions").is_visible()
+                        with page.expect_download() as downloaded:
+                            page.locator("#project-download").click()
+                        assert downloaded.value.suggested_filename=="mon-projet-ungelec.txt"
+                        page.locator("#project-transfer").click()
+                        page.wait_for_url("**/index.html#devis")
+                        assert "Maîtriser le budget" in page.locator("[name=message]").input_value()
+                        assert page.evaluate("sessionStorage.getItem('ungelec-project-transfer')") is None
+
                     if name=="index.html":
                         page.locator("[name=service]").select_option("Fixation TV")
                         assert "taille de la TV" in page.locator("#service-guidance").inner_text()
