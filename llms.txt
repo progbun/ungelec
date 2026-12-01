@@ -40,7 +40,7 @@ et communes proches.
 
 - Taux horaire électricité : 70 €/h
 - Taux horaire multi-services : 50 €/h
-- Minimum d'intervention : 110 €
+- Minimum d'intervention : 110 € ; postes inférieurs soumis au minimum si commandés seuls.
 - Déplacement : offert jusqu'à 10 km, puis 30 € (10–20 km), 45 € (20–30 km), 60 € (30–50 km) ; au-delà de 50 km sur devis
 - Dépannage / diagnostic : 135 €
 - Remplacement prise ou interrupteur : à partir de 110 €
@@ -83,7 +83,7 @@ et communes proches.
 ## Contact
 
 - Devis gratuit
-- Réponse sous 24 h ouvrées
+- Réponse selon disponibilité
 - Téléphone : 06 81 92 40 29
 - E-mail : contact@ungelec.fr
 - WhatsApp : https://wa.me/33681924029
