@@ -81,6 +81,21 @@ with sync_playwright() as pw:
                         page.locator("#budget-service-2").select_option("")
                         page.locator("#budget-service-3").select_option("")
                         assert "160 € TTC" in page.locator("#budget-result").inner_text()
+                    if name=="outils.html":
+                        page.locator("#service-search").fill("television")
+                        assert page.locator("#service-list li:visible").count()==1
+                        assert "Fixation TV" in page.locator("#service-list li:visible").inner_text()
+                        page.locator("#energy-form button").click()
+                        assert "46,59 € par mois" in page.locator("#ev-result").inner_text()
+                        page.locator("#ev-basis").select_option("meter")
+                        page.locator("#energy-form button").click()
+                        assert "39,6 € par mois" in page.locator("#ev-result").inner_text()
+                        page.locator("#light-form button").click()
+                        assert "Économie estimée" in page.locator("#light-result").inner_text()
+                        for d,expected in [("0","offert"),("10","offert"),("10.1","30 €"),("20.1","45 €"),("30.1","60 €"),("50.1","sur devis")]:
+                            page.locator("#travel-km").fill(d)
+                            page.locator("#travel-form button").click()
+                            assert expected in page.locator("#travel-result").inner_text()
                     if name=="index.html":
                         page.locator("[name=service]").select_option("Fixation TV")
                         assert "taille de la TV" in page.locator("#service-guidance").inner_text()
