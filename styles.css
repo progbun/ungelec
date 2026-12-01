@@ -480,3 +480,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 
 /* Parcours simple : réglages facultatifs repliables */
 .estimator details .form__grid{margin-top:.65rem}.estimator details p:last-child{margin-bottom:0}.estimator details summary{overflow-wrap:anywhere}.estimator .budget-extras{margin:.5rem 0}.estimator .budget-extras[open]{padding-bottom:1rem}
+
+/* Résultat prioritaire de comparaison énergétique */
+.recharge-verdict{border:2px solid var(--accent);border-left-width:5px;margin-top:.5rem}.recharge-verdict+.estimate-result{font-size:.98rem;font-weight:500}
