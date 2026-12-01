@@ -1,0 +1,28 @@
+name: UNGELEC V3 - validation navigateur
+on:
+  push:
+    branches: [refonte-v3-validation-20261201]
+permissions:
+  contents: read
+jobs:
+  responsive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install browser test dependencies
+        run: |
+          python -m pip install playwright==1.56.0
+          python -m playwright install --with-deps chromium
+      - name: Test all local pages and responsive layouts
+        run: python scripts/test_responsive.py
+      - name: Upload validation evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: validation-v3-responsive
+          path: validation-results/
+          retention-days: 7

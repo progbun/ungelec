@@ -1,0 +1,78 @@
+"""Validation navigateur en local, sans envoi de devis ni accès aux tiers."""
+from pathlib import Path
+from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+from functools import partial
+from threading import Thread
+from playwright.sync_api import sync_playwright
+import json, sys
+root = Path(__file__).resolve().parents[1]
+out = root / "validation-results"
+out.mkdir(exist_ok=True)
+server = ThreadingHTTPServer(("127.0.0.1", 0), partial(SimpleHTTPRequestHandler, directory=str(root)))
+Thread(target=server.serve_forever, daemon=True).start()
+origin = f"http://127.0.0.1:{server.server_port}"
+pages = sorted(p.name for p in root.glob("*.html") if p.name != "google774b4583880205f7.html")
+sizes = [(320, 700), (390, 844), (768, 1024), (1024, 768), (1440, 900)]
+errors, results = [], []
+with sync_playwright() as pw:
+    browser = pw.chromium.launch(headless=True)
+    for width, height in sizes:
+        for theme in ("light", "dark"):
+            context = browser.new_context(viewport={"width": width, "height": height}, color_scheme=theme, device_scale_factor=1)
+            context.route("**/*", lambda route: route.continue_() if route.request.url.startswith(origin + "/") else route.abort())
+            context.add_init_script(f"localStorage.setItem('ungelec-theme', '{theme}')")
+            page = context.new_page()
+            for name in pages:
+                js = []
+                callback = lambda exc: js.append(str(exc))
+                page.on("pageerror", callback)
+                key = f"{name}/{width}/{theme}"
+                try:
+                    res = page.goto(origin + "/" + name, wait_until="load")
+                    assert res and res.ok, "HTTP local"
+                    metrics = page.evaluate("""() => {
+                      const root=document.documentElement;
+                      const visible=e=>{const r=e.getBoundingClientRect(),s=getComputedStyle(e);return r.width>0&&r.height>0&&s.display!=='none'&&s.visibility!=='hidden'};
+                      const ids=[...document.querySelectorAll('[id]')].map(e=>e.id);
+                      return {width:root.clientWidth,scroll:root.scrollWidth,duplicates:ids.filter((id,i)=>ids.indexOf(id)!==i),bars:[...document.querySelectorAll('.mobile-bar,.mobile-contact')].filter(visible).length,brokenImages:[...document.images].filter(e=>e.complete&&!e.naturalWidth).map(e=>e.getAttribute('src'))};
+                    }""")
+                    results.append({"page":name,"width":width,"theme":theme,**metrics})
+                    if metrics["scroll"] > metrics["width"] + 1: errors.append(key + ": horizontal overflow " + str(metrics))
+                    if metrics["duplicates"]: errors.append(key + ": duplicate ids")
+                    if metrics["bars"] > 1: errors.append(key + ": overlapping mobile bars")
+                    if metrics["brokenImages"]: errors.append(key + ": broken local image")
+                    if name in ("index.html","tarifs.html","electricien-bourg-en-bresse.html","mentions-legales.html") and width in (390,768,1440):
+                        page.screenshot(path=str(out / f"{name[:-5]}-{width}-{theme}.png"),full_page=True,animations="disabled")
+                    toggle=page.locator("#themeToggle")
+                    if toggle.count():
+                        toggle.click()
+                        expect_dark = theme=="light"
+                        assert page.evaluate("document.documentElement.dataset.theme==='dark'")==expect_dark, "theme toggle"
+                        toggle.click()
+                    menu=page.locator("#navToggle")
+                    if menu.count() and menu.is_visible():
+                        menu.click()
+                        assert menu.get_attribute("aria-expanded")=="true"
+                        page.keyboard.press("Escape")
+                        assert menu.get_attribute("aria-expanded")=="false"
+                    if name=="index.html":
+                        page.locator("#form-submit").click()
+                        assert not page.locator("#form-devis").evaluate("e=>e.checkValidity()")
+                        page.locator("[name=name]").fill("TEST FICTIF")
+                        page.locator("[name=phone]").fill("0100000000")
+                        page.locator("[name=commune]").fill("Commune fictive")
+                        page.locator("[name=message]").fill("Simulation uniquement.")
+                        page.locator("#form-submit").click()
+                        assert "aucune donnée envoyée" in page.locator("#form-status").inner_text()
+                    if js: errors.append(key + ": JS " + "; ".join(js))
+                except Exception as exc:
+                    errors.append(key + ": " + str(exc))
+                finally:
+                    page.remove_listener("pageerror", callback)
+            context.close()
+    browser.close()
+server.shutdown()
+report={"cases":len(results),"pages":len(pages),"viewports":sizes,"errors":errors,"results":results}
+(out / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+print(json.dumps({"cases":len(results),"pages":len(pages),"errors":errors},ensure_ascii=False))
+sys.exit(1 if errors else 0)
