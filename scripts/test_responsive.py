@@ -92,22 +92,6 @@ with sync_playwright() as pw:
                         assert "150 € TTC" in page.locator("#budget-result").inner_text()
                         assert "Le total reste à établir" in page.locator("#budget-result").inner_text()
                     if name=="outils.html":
-                        page.locator('#project-form input[value="Éclairage et confort du logement"]').check()
-                        page.locator('#project-form input[value="Recharge de mes véhicules"]').check()
-                        page.locator("#project-stage").select_option(label="Je compare des solutions")
-                        page.locator("#project-priority").select_option(label="Maîtriser le budget")
-                        page.locator("#project-form button[type=submit]").click()
-                        assert page.locator("#project-recommendations").is_visible()
-                        assert page.locator('#project-recommendation-links a[href="#eclairage"]').count()==1
-                        assert page.locator('#project-recommendation-links a[href="#energie"]').count()==1
-                        assert page.locator('#project-recommendation-links a[href="tarifs.html#estimation"]').count()==1
-                        page.locator("#project-stage").select_option(label="Mon projet est défini")
-                        assert not page.locator("#project-recommendations").is_visible()
-                        page.locator("#project-form button[type=submit]").click()
-                        assert page.locator('#project-recommendation-links a[href="#rendez-vous"]').count()==1
-                        page.locator("#service-search").fill("television")
-                        assert page.locator("#service-list li:visible").count()==1
-                        assert "Fixation TV" in page.locator("#service-list li:visible").inner_text()
                         assert page.locator("#comparatif-prises").is_visible()
                         assert "risque d’échauffement" in page.locator("#comparatif-prises").inner_text()
                         assert "ne le supprime pas" in page.locator("#comparatif-prises").inner_text()
@@ -130,34 +114,12 @@ with sync_playwright() as pw:
                         page.locator("#energy-form button[type=submit]").click()
                         assert "Étude personnalisée nécessaire" in page.locator("#ev-choice").inner_text()
                         assert page.locator("#logement").count()==0
-                        page.locator("#light-form button").click()
-                        assert "Économie estimée" in page.locator("#light-result").inner_text()
-                        for d,expected in [("0","offert"),("10","offert"),("10.1","30 €"),("20.1","45 €"),("30.1","60 €"),("50.1","sur devis")]:
-                            page.locator("#travel-km").fill(d)
-                            page.locator("#travel-form button").click()
-                            assert expected in page.locator("#travel-result").inner_text()
-                        page.locator("#appointment-date").fill("2027-01-15")
-                        page.locator("#appointment-slot").select_option("matin")
-                        page.locator("#appointment-form button").click()
-                        page.wait_for_url("**/index.html?**")
+                        assert page.locator("#light-form, #travel-form, #appointment-form, #project-form, #service-search").count()==0
+                        page.locator("#ev-contact").click()
+                        page.wait_for_url("**/index.html?besoin=recharge#devis")
+                        assert "Étude des besoins de recharge automobile" in page.locator("[name=message]").input_value()
+                        page.locator("[name=creneau]").fill("15/01/2027 matin")
                         assert page.locator("[name=creneau]").input_value()=="15/01/2027 matin"
-                        page.goto(origin + "/outils.html#projet")
-                        page.locator("#project-form button[type=submit]").click()
-                        assert "Sélectionnez au moins un besoin" in page.locator("#project-result").inner_text()
-                        page.locator('input[name="project-service"]').nth(1).check()
-                        page.locator('input[name="project-service"]').nth(2).check()
-                        page.locator("#project-priority").select_option(label="Maîtriser le budget")
-                        page.locator("#project-form button[type=submit]").click()
-                        assert "Fixation TV" in page.locator("#project-result").inner_text()
-                        assert "Montage et rangement" in page.locator("#project-result").inner_text()
-                        assert page.locator("#project-actions").is_visible()
-                        with page.expect_download() as downloaded:
-                            page.locator("#project-download").click()
-                        assert downloaded.value.suggested_filename=="mon-projet-ungelec.txt"
-                        page.locator("#project-transfer").click()
-                        page.wait_for_url("**/index.html#devis")
-                        assert "Maîtriser le budget" in page.locator("[name=message]").input_value()
-                        assert page.evaluate("sessionStorage.getItem('ungelec-project-transfer')") is None
 
                     if name=="index.html":
                         page.locator("[name=service]").select_option("Fixation TV")
