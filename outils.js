@@ -30,13 +30,44 @@ if(selected.net===null)source.append(document.createTextNode("Capacité utile à
 var link=document.createElement("a");link.href=selected.url;link.textContent="Source constructeur";link.target="_blank";link.rel="noopener noreferrer";source.append(link);
 byId("ev-result").textContent="Véhicule sélectionné : vérifiez les données puis calculez.";
 });
-bind("energy-form","ev-result",function(){
+function readVehicle(){
 var km=number("ev-km"),cons=number("ev-cons"),price=number("ev-price"),days=number("ev-days"),battery=number("ev-battery"),meter=byId("ev-basis").value==="meter";
-var daily=km*cons/100, billed=meter?daily:daily/.85, monthly=billed*days;
-var text="Énergie facturée estimée : "+format.format(billed)+" kWh/jour, "+format.format(monthly)+" kWh/mois. Budget : "+money(billed*price)+" par jour et "+money(monthly*price)+" par mois.";
-if(Number.isFinite(battery)){var usable=meter?daily*.85:daily;text+=" Énergie utilisée en équivalent de capacité utile : "+format.format(usable/battery*100)+" % par jour (hypothèse, pas un état de charge).";}
+var daily=km*cons/100,billed=meter?daily:daily/.85,monthly=billed*days,kind=byId("ev-type").value;
+var option=vehicle.options[vehicle.selectedIndex],name=vehicle.value?(option.parentElement.label+" "+option.textContent):(kind==="phev"?"Hybride rechargeable (saisie manuelle)":"Électrique (saisie manuelle)");
+return {km:km,cons:cons,price:price,days:days,battery:Number.isFinite(battery)?battery:null,meter:meter,kind:kind,model:vehicle.value,name:name,billed:billed,monthly:monthly,cost:monthly*price};
+}
+function describeVehicle(v){
+var text="Énergie facturée estimée : "+format.format(v.billed)+" kWh/jour, "+format.format(v.monthly)+" kWh/mois. Budget : "+money(v.billed*v.price)+" par jour et "+money(v.cost)+" par mois.";
+if(v.battery!==null){var usable=v.meter?v.km*v.cons/100*.85:v.km*v.cons/100;text+=" Énergie utilisée en équivalent de capacité utile : "+format.format(usable/v.battery*100)+" % par jour (hypothèse, pas un état de charge).";}
 return text;
+}
+bind("energy-form","ev-result",function(){return describeVehicle(readVehicle());});
+var household=[],editing=-1,add=byId("ev-add"),cancel=byId("ev-cancel"),clear=byId("ev-clear"),list=byId("ev-household-list"),total=byId("ev-household-total"),energyForm=byId("energy-form");
+byId("ev-type").addEventListener("change",function(){if(this.value==="phev"&&vehicle.value){vehicle.value="";vehicle.dispatchEvent(new Event("change"));}});
+vehicle.addEventListener("change",function(){if(vehicle.value)byId("ev-type").value="bev";});
+function resetEditing(){editing=-1;cancel.hidden=true;add.textContent="Ajouter au bilan du foyer";add.disabled=household.length>=10;}
+function renderHousehold(){
+list.replaceChildren();
+var kwh=0,cost=0;
+household.forEach(function(v,i){
+kwh+=v.monthly;cost+=v.cost;
+var li=document.createElement("li"),name=document.createElement("strong"),detail=document.createElement("p"),actions=document.createElement("div");
+name.textContent="Véhicule "+(i+1)+" — "+v.name;
+detail.textContent=v.km+" km électriques/jour · "+v.days+" jours/mois · "+format.format(v.monthly)+" kWh/mois · "+money(v.cost)+"/mois";
+actions.className="hero__actions";
+var edit=document.createElement("button");edit.type="button";edit.className="btn btn--ghost";edit.textContent="Modifier";edit.setAttribute("aria-label","Modifier le véhicule "+(i+1));edit.addEventListener("click",function(){
+editing=i;vehicle.value=v.model;vehicle.dispatchEvent(new Event("change"));byId("ev-type").value=v.kind;byId("ev-km").value=v.km;byId("ev-cons").value=v.cons;byId("ev-price").value=v.price;byId("ev-days").value=v.days;byId("ev-battery").value=v.battery===null?"":v.battery;byId("ev-basis").value=v.meter?"meter":"vehicle";byId("ev-result").textContent=describeVehicle(v);add.disabled=false;add.textContent="Enregistrer la modification";cancel.hidden=false;vehicle.focus();
 });
+var remove=document.createElement("button");remove.type="button";remove.className="btn btn--ghost";remove.textContent="Retirer";remove.setAttribute("aria-label","Retirer le véhicule "+(i+1));remove.addEventListener("click",function(){household.splice(i,1);resetEditing();renderHousehold();add.focus();});
+actions.append(edit,remove);li.append(name,detail,actions);list.append(li);
+});
+total.textContent=household.length?household.length+" véhicule"+(household.length===1?"":"s")+" — total mensuel : "+format.format(kwh)+" kWh et "+money(cost)+". Moyenne par jour calendaire sur 30 jours : "+format.format(kwh/30)+" kWh.":"Aucun véhicule ajouté.";
+clear.hidden=!household.length;add.disabled=editing<0&&household.length>=10;
+}
+add.addEventListener("click",function(){if(!energyForm.reportValidity())return;if(editing<0&&household.length>=10)return;var v=readVehicle();if(editing>=0){household[editing]=v;}else{household.push(v);}byId("ev-result").textContent=describeVehicle(v);resetEditing();renderHousehold();});
+cancel.addEventListener("click",function(){resetEditing();byId("ev-result").textContent="Modification annulée ; les véhicules enregistrés n'ont pas changé.";add.focus();});
+clear.addEventListener("click",function(){household=[];resetEditing();renderHousehold();add.focus();});
+renderHousehold();
 bind("light-form","light-result",function(){
 var n=number("light-count"),hours=number("light-hours"),price=number("light-price"),before=n*number("light-old")*hours*365/1000,after=n*number("light-new")*hours*365/1000,diff=before-after;
 return "Consommation annuelle : "+format.format(before)+" kWh avant, "+format.format(after)+" kWh après. "+(diff>=0?"Économie estimée : "+format.format(diff)+" kWh, soit "+money(diff*price)+" par an.":"Surcoût estimé : "+format.format(-diff)+" kWh, soit "+money(-diff*price)+" par an.");
