@@ -92,6 +92,19 @@ with sync_playwright() as pw:
                         assert "150 € TTC" in page.locator("#budget-result").inner_text()
                         assert "Le total reste à établir" in page.locator("#budget-result").inner_text()
                     if name=="outils.html":
+                        page.locator('#project-form input[value="Éclairage et confort du logement"]').check()
+                        page.locator('#project-form input[value="Budget énergie du foyer et des véhicules"]').check()
+                        page.locator("#project-stage").select_option(label="Je compare des solutions")
+                        page.locator("#project-priority").select_option(label="Maîtriser le budget")
+                        page.locator("#project-form button[type=submit]").click()
+                        assert page.locator("#project-recommendations").is_visible()
+                        assert page.locator('#project-recommendation-links a[href="#eclairage"]').count()==1
+                        assert page.locator('#project-recommendation-links a[href="#logement"]').count()==1
+                        assert page.locator('#project-recommendation-links a[href="tarifs.html#estimation"]').count()==1
+                        page.locator("#project-stage").select_option(label="Mon projet est défini")
+                        assert not page.locator("#project-recommendations").is_visible()
+                        page.locator("#project-form button[type=submit]").click()
+                        assert page.locator('#project-recommendation-links a[href="#rendez-vous"]').count()==1
                         page.locator("#service-search").fill("television")
                         assert page.locator("#service-list li:visible").count()==1
                         assert "Fixation TV" in page.locator("#service-list li:visible").inner_text()
