@@ -62,12 +62,34 @@ var remove=document.createElement("button");remove.type="button";remove.classNam
 actions.append(edit,remove);li.append(name,detail,actions);list.append(li);
 });
 total.textContent=household.length?household.length+" véhicule"+(household.length===1?"":"s")+" — total mensuel : "+format.format(kwh)+" kWh et "+money(cost)+". Moyenne par jour calendaire sur 30 jours : "+format.format(kwh/30)+" kWh.":"Aucun véhicule ajouté.";
-clear.hidden=!household.length;add.disabled=editing<0&&household.length>=10;
+clear.hidden=!household.length;add.disabled=editing<0&&household.length>=10;var homeResult=byId("home-energy-result");if(homeResult)homeResult.textContent="Bilan véhicules actualisé : renseignez ou comparez de nouveau vos relevés.";
 }
 add.addEventListener("click",function(){if(!energyForm.reportValidity())return;if(editing<0&&household.length>=10)return;var v=readVehicle();if(editing>=0){household[editing]=v;}else{household.push(v);}byId("ev-result").textContent=describeVehicle(v);resetEditing();renderHousehold();});
 cancel.addEventListener("click",function(){resetEditing();byId("ev-result").textContent="Modification annulée ; les véhicules enregistrés n'ont pas changé.";add.focus();});
 clear.addEventListener("click",function(){household=[];resetEditing();renderHousehold();add.focus();});
 renderHousehold();
+bind("home-energy-form","home-energy-result",function(){
+var contract=number("home-contract"),peak=number("home-peak"),supply=byId("home-supply").value;
+var supplyLabels={mono:"monophasée",tri:"triphasée",unknown:"type non renseigné"};
+var lines=["Abonnement déclaré : "+format.format(contract)+" kVA, "+supplyLabels[supply]+"."];
+if(Number.isFinite(peak))lines.push("Puissance apparente maximale quotidienne déclarée : "+format.format(peak)+" kVA.");
+var observations=[];
+["a","b"].forEach(function(key){
+var hours=number("home-hours-"+key),energy=number("home-kwh-"+key),label=byId("home-period-"+key).value;
+if(!Number.isFinite(hours)&&!Number.isFinite(energy))return;
+if(!Number.isFinite(hours)||!Number.isFinite(energy)||hours<=0){lines.push("Période "+key.toUpperCase()+" : renseignez la durée et les kWh.");return;}
+var avg=energy/hours;observations.push({key:key,label:label,avg:avg});
+lines.push("Période "+key.toUpperCase()+" ("+label+") : "+format.format(energy)+" kWh sur "+format.format(hours)+" h, soit "+format.format(avg)+" kW moyens observés.");
+});
+if(observations.length===2){
+var first=observations[0],second=observations[1];
+if(first.avg===second.avg)lines.push("Les deux moyennes observées sont identiques.");
+else lines.push("La période "+(first.avg<second.avg?"A":"B")+" présente la moyenne observée la plus faible.");
+}
+if(household.length){var monthly=household.reduce(function(sum,v){return sum+v.monthly;},0);lines.push("Bilan véhicules saisi : "+format.format(monthly)+" kWh/mois estimés, distinct des relevés du logement. Ne pas additionner si ces relevés incluent déjà la recharge.");}
+lines.push("Marge de puissance utilisable : à faire déterminer par un professionnel qualifié ; les moyennes et les kVA souscrits ne permettent pas de la déduire.");
+return lines.join(" ");
+});
 bind("light-form","light-result",function(){
 var n=number("light-count"),hours=number("light-hours"),price=number("light-price"),before=n*number("light-old")*hours*365/1000,after=n*number("light-new")*hours*365/1000,diff=before-after;
 return "Consommation annuelle : "+format.format(before)+" kWh avant, "+format.format(after)+" kWh après. "+(diff>=0?"Économie estimée : "+format.format(diff)+" kWh, soit "+money(diff*price)+" par an.":"Surcoût estimé : "+format.format(-diff)+" kWh, soit "+money(-diff*price)+" par an.");
