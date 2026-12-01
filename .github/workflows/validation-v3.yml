@@ -21,6 +21,7 @@ jobs:
         run: |
           python scripts/build_preview.py
           python scripts/gen_llms.py
+          python scripts/check_prices.py
           mkdir -p validation-results
           cp llms-full.txt validation-results/llms-full.txt
       - name: Test all local pages and responsive layouts
