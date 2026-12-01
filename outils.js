@@ -41,5 +41,7 @@ bind("light-form","light-result",function(){
 var n=number("light-count"),hours=number("light-hours"),price=number("light-price"),before=n*number("light-old")*hours*365/1000,after=n*number("light-new")*hours*365/1000,diff=before-after;
 return "Consommation annuelle : "+format.format(before)+" kWh avant, "+format.format(after)+" kWh après. "+(diff>=0?"Économie estimée : "+format.format(diff)+" kWh, soit "+money(diff*price)+" par an.":"Surcoût estimé : "+format.format(-diff)+" kWh, soit "+money(-diff*price)+" par an.");
 });
+var appointment=byId("appointment-form");
+appointment.addEventListener("submit",function(event){event.preventDefault();if(!appointment.reportValidity())return;var params=new URLSearchParams(),date=byId("appointment-date").value,slot=byId("appointment-slot").value;if(date)params.set("rdv",date);if(["matin","apres-midi"].includes(slot))params.set("creneau",slot);location.href="index.html"+(params.toString()?"?"+params.toString():"")+"#devis";});
 bind("travel-form","travel-result",function(){var d=number("travel-km");return d<=10?"Déplacement offert selon le barème.":d<=20?"Déplacement indicatif : 30 €.":d<=30?"Déplacement indicatif : 45 €.":d<=50?"Déplacement indicatif : 60 €.":"Au-delà de 50 km : sur devis.";});
 })();
