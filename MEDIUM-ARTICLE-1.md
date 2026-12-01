@@ -36,19 +36,19 @@ Les prix sont « à partir de », hors matériel. Chaque chantier fait l'objet d
 
 ## Le déplacement : comment ça marche
 
-Le déplacement est calculé depuis Malafretaz (01340), aller/retour :
+Barème de déplacement depuis Malafretaz (01340) ; distance et mode de calcul confirmés au devis :
 
 - 0 à 10 km : offert
-- 10 à 20 km : 30 €
-- 20 à 30 km : 45 €
-- 30 à 50 km : 60 €
+- Plus de 10 à 20 km : 30 €
+- Plus de 20 à 30 km : 45 €
+- Plus de 30 à 50 km : 60 €
 - Au-delà de 50 km : sur devis
 
 ## Comment obtenir un devis
 
 1. **Décrire le besoin** : par formulaire, WhatsApp ou appel, avec photos si possible.
 2. **Recevoir un devis clair** : main-d'œuvre, fournitures et déplacement détaillés.
-3. **Acompte de 30 %** : obligatoire avant le démarrage du chantier. Le devis est valable 30 jours.
+3. **Acompte de 30 %** : prévu au devis, sous réserve des règles applicables. Le devis est valable 30 jours.
 4. **Intervention** : travail soigné, essais et explications, puis solde à la fin des travaux.
 
 ## Zone d'intervention
