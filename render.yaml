@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: ungelec-v3-apercu
+    runtime: static
+    branch: refonte-v3-validation-20261201
+    buildCommand: python3 scripts/build_preview.py
+    staticPublishPath: ./preview-dist
+    autoDeployTrigger: off
+    headers:
+      - path: /*
+        name: X-Robots-Tag
+        value: "noindex, nofollow, noarchive"
+      - path: /*
+        name: Referrer-Policy
+        value: no-referrer
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
