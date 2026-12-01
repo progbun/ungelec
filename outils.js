@@ -44,7 +44,341 @@ var vehicles={
 "e208-51":{cons:14,capacity:51,net:null,url:"https://www.peugeot.fr/guide-and-advice/going-electric/autonomy/which-electric-car-has-the-longest-range-in-2026.html",details:"Peugeot : référence indicative de 14 kWh/100 km et batterie 51 kWh dans son guide 2026 ; vérifier la version."},
 "spring-275":{cons:12.7,capacity:27.5,net:27.5,url:"https://www.dacia.fr/faq-vehicules/spring/consommation.html",details:"Dacia : 12,7 kWh/100 km WLTP selon version ; batterie utilisable 27,5 kWh (FAQ constructeur)."}
 };
+var extraVehicles=[
+  {
+    "id": "tesla-s19",
+    "make": "Tesla",
+    "label": "Model S — jantes 19 pouces",
+    "cons": 14.8,
+    "capacity": null,
+    "net": null,
+    "url": "https://www.tesla.com/fr_fr/support/power-consumption",
+    "details": "Tesla — Model S — jantes 19 pouces : 14,8 kWh/100 km WLTP annoncé. Capacité utile non documentée dans cette source."
+  },
+  {
+    "id": "tesla-s21",
+    "make": "Tesla",
+    "label": "Model S — jantes 21 pouces",
+    "cons": 16.8,
+    "capacity": null,
+    "net": null,
+    "url": "https://www.tesla.com/fr_fr/support/power-consumption",
+    "details": "Tesla — Model S — jantes 21 pouces : 16,8 kWh/100 km WLTP annoncé. Capacité utile non documentée dans cette source."
+  },
+  {
+    "id": "tesla-splaid",
+    "make": "Tesla",
+    "label": "Model S Plaid",
+    "cons": 18,
+    "capacity": null,
+    "net": null,
+    "url": "https://www.tesla.com/fr_fr/support/power-consumption",
+    "details": "Tesla — Model S Plaid : 18 kWh/100 km WLTP annoncé. Capacité utile non documentée dans cette source."
+  },
+  {
+    "id": "tesla-s22",
+    "make": "Tesla",
+    "label": "Model S (2022–2025)",
+    "cons": 17.5,
+    "capacity": null,
+    "net": null,
+    "url": "https://www.tesla.com/fr_fr/support/power-consumption",
+    "details": "Tesla — Model S (2022–2025) : 17,5 kWh/100 km WLTP annoncé. Capacité utile non documentée dans cette source."
+  },
+  {
+    "id": "tesla-sp22",
+    "make": "Tesla",
+    "label": "Model S Plaid (2022–2025)",
+    "cons": 18.7,
+    "capacity": null,
+    "net": null,
+    "url": "https://www.tesla.com/fr_fr/support/power-consumption",
+    "details": "Tesla — Model S Plaid (2022–2025) : 18,7 kWh/100 km WLTP annoncé. Capacité utile non documentée dans cette source."
+  },
+  {
+    "id": "tesla-x",
+    "make": "Tesla",
+    "label": "Model X",
+    "cons": 18.3,
+    "capacity": null,
+    "net": null,
+    "url": "https://www.tesla.com/fr_fr/support/power-consumption",
+    "details": "Tesla — Model X : 18,3 kWh/100 km WLTP annoncé. Capacité utile non documentée dans cette source."
+  },
+  {
+    "id": "tesla-xp",
+    "make": "Tesla",
+    "label": "Model X Plaid",
+    "cons": 19.3,
+    "capacity": null,
+    "net": null,
+    "url": "https://www.tesla.com/fr_fr/support/power-consumption",
+    "details": "Tesla — Model X Plaid : 19,3 kWh/100 km WLTP annoncé. Capacité utile non documentée dans cette source."
+  },
+  {
+    "id": "tesla-x22",
+    "make": "Tesla",
+    "label": "Model X (2022–2025)",
+    "cons": 19.1,
+    "capacity": null,
+    "net": null,
+    "url": "https://www.tesla.com/fr_fr/support/power-consumption",
+    "details": "Tesla — Model X (2022–2025) : 19,1 kWh/100 km WLTP annoncé. Capacité utile non documentée dans cette source."
+  },
+  {
+    "id": "tesla-xp22",
+    "make": "Tesla",
+    "label": "Model X Plaid (2022–2025)",
+    "cons": 20.8,
+    "capacity": null,
+    "net": null,
+    "url": "https://www.tesla.com/fr_fr/support/power-consumption",
+    "details": "Tesla — Model X Plaid (2022–2025) : 20,8 kWh/100 km WLTP annoncé. Capacité utile non documentée dans cette source."
+  },
+  {
+    "id": "tesla-3",
+    "make": "Tesla",
+    "label": "Model 3 Propulsion",
+    "cons": 13,
+    "capacity": null,
+    "net": null,
+    "url": "https://www.tesla.com/fr_fr/support/power-consumption",
+    "details": "Tesla — Model 3 Propulsion : 13 kWh/100 km WLTP annoncé. Capacité utile non documentée dans cette source."
+  },
+  {
+    "id": "tesla-3lr",
+    "make": "Tesla",
+    "label": "Model 3 Premium Grande Autonomie — intégrale",
+    "cons": 14.3,
+    "capacity": null,
+    "net": null,
+    "url": "https://www.tesla.com/fr_fr/support/power-consumption",
+    "details": "Tesla — Model 3 Premium Grande Autonomie — intégrale : 14,3 kWh/100 km WLTP annoncé. Capacité utile non documentée dans cette source."
+  },
+  {
+    "id": "tesla-3lrp",
+    "make": "Tesla",
+    "label": "Model 3 Premium Grande Autonomie — propulsion",
+    "cons": 13.6,
+    "capacity": null,
+    "net": null,
+    "url": "https://www.tesla.com/fr_fr/support/power-consumption",
+    "details": "Tesla — Model 3 Premium Grande Autonomie — propulsion : 13,6 kWh/100 km WLTP annoncé. Capacité utile non documentée dans cette source."
+  },
+  {
+    "id": "tesla-3p",
+    "make": "Tesla",
+    "label": "Model 3 Performance — intégrale",
+    "cons": 16.5,
+    "capacity": null,
+    "net": null,
+    "url": "https://www.tesla.com/fr_fr/support/power-consumption",
+    "details": "Tesla — Model 3 Performance — intégrale : 16,5 kWh/100 km WLTP annoncé. Capacité utile non documentée dans cette source."
+  },
+  {
+    "id": "tesla-3prem",
+    "make": "Tesla",
+    "label": "Model 3 Premium Propulsion",
+    "cons": 13.8,
+    "capacity": null,
+    "net": null,
+    "url": "https://www.tesla.com/fr_fr/support/power-consumption",
+    "details": "Tesla — Model 3 Premium Propulsion : 13,8 kWh/100 km WLTP annoncé. Capacité utile non documentée dans cette source."
+  },
+  {
+    "id": "tesla-3p18",
+    "make": "Tesla",
+    "label": "Model 3 Performance (2018–2023)",
+    "cons": 16.5,
+    "capacity": null,
+    "net": null,
+    "url": "https://www.tesla.com/fr_fr/support/power-consumption",
+    "details": "Tesla — Model 3 Performance (2018–2023) : 16,5 kWh/100 km WLTP annoncé. Capacité utile non documentée dans cette source."
+  },
+  {
+    "id": "tesla-3r17",
+    "make": "Tesla",
+    "label": "Model 3 Propulsion (2017–2023)",
+    "cons": 14.4,
+    "capacity": null,
+    "net": null,
+    "url": "https://www.tesla.com/fr_fr/support/power-consumption",
+    "details": "Tesla — Model 3 Propulsion (2017–2023) : 14,4 kWh/100 km WLTP annoncé. Capacité utile non documentée dans cette source."
+  },
+  {
+    "id": "tesla-3lr17",
+    "make": "Tesla",
+    "label": "Model 3 Grande Autonomie (2017–2023)",
+    "cons": 14.7,
+    "capacity": null,
+    "net": null,
+    "url": "https://www.tesla.com/fr_fr/support/power-consumption",
+    "details": "Tesla — Model 3 Grande Autonomie (2017–2023) : 14,7 kWh/100 km WLTP annoncé. Capacité utile non documentée dans cette source."
+  },
+  {
+    "id": "tesla-y",
+    "make": "Tesla",
+    "label": "Model Y Propulsion",
+    "cons": 13.4,
+    "capacity": null,
+    "net": null,
+    "url": "https://www.tesla.com/fr_fr/support/power-consumption",
+    "details": "Tesla — Model Y Propulsion : 13,4 kWh/100 km WLTP annoncé. Capacité utile non documentée dans cette source."
+  },
+  {
+    "id": "tesla-ylr",
+    "make": "Tesla",
+    "label": "Model Y Grande Autonomie — propulsion",
+    "cons": 12.7,
+    "capacity": null,
+    "net": null,
+    "url": "https://www.tesla.com/fr_fr/support/power-consumption",
+    "details": "Tesla — Model Y Grande Autonomie — propulsion : 12,7 kWh/100 km WLTP annoncé. Capacité utile non documentée dans cette source."
+  },
+  {
+    "id": "tesla-ylrp",
+    "make": "Tesla",
+    "label": "Model Y Premium Grande Autonomie — propulsion",
+    "cons": 14,
+    "capacity": null,
+    "net": null,
+    "url": "https://www.tesla.com/fr_fr/support/power-consumption",
+    "details": "Tesla — Model Y Premium Grande Autonomie — propulsion : 14 kWh/100 km WLTP annoncé. Capacité utile non documentée dans cette source."
+  },
+  {
+    "id": "tesla-ylri",
+    "make": "Tesla",
+    "label": "Model Y Premium Grande Autonomie — intégrale",
+    "cons": 15.1,
+    "capacity": null,
+    "net": null,
+    "url": "https://www.tesla.com/fr_fr/support/power-consumption",
+    "details": "Tesla — Model Y Premium Grande Autonomie — intégrale : 15,1 kWh/100 km WLTP annoncé. Capacité utile non documentée dans cette source."
+  },
+  {
+    "id": "tesla-yp",
+    "make": "Tesla",
+    "label": "Model Y Performance — intégrale",
+    "cons": 16.2,
+    "capacity": null,
+    "net": null,
+    "url": "https://www.tesla.com/fr_fr/support/power-consumption",
+    "details": "Tesla — Model Y Performance — intégrale : 16,2 kWh/100 km WLTP annoncé. Capacité utile non documentée dans cette source."
+  },
+  {
+    "id": "tesla-yprem",
+    "make": "Tesla",
+    "label": "Model Y Premium Propulsion",
+    "cons": 13.9,
+    "capacity": null,
+    "net": null,
+    "url": "https://www.tesla.com/fr_fr/support/power-consumption",
+    "details": "Tesla — Model Y Premium Propulsion : 13,9 kWh/100 km WLTP annoncé. Capacité utile non documentée dans cette source."
+  },
+  {
+    "id": "tesla-y20",
+    "make": "Tesla",
+    "label": "Model Y Propulsion (2020–2024)",
+    "cons": 15.7,
+    "capacity": null,
+    "net": null,
+    "url": "https://www.tesla.com/fr_fr/support/power-consumption",
+    "details": "Tesla — Model Y Propulsion (2020–2024) : 15,7 kWh/100 km WLTP annoncé. Capacité utile non documentée dans cette source."
+  },
+  {
+    "id": "tesla-ylr20",
+    "make": "Tesla",
+    "label": "Model Y Grande Autonomie propulsion (2020–2024)",
+    "cons": 15.5,
+    "capacity": null,
+    "net": null,
+    "url": "https://www.tesla.com/fr_fr/support/power-consumption",
+    "details": "Tesla — Model Y Grande Autonomie propulsion (2020–2024) : 15,5 kWh/100 km WLTP annoncé. Capacité utile non documentée dans cette source."
+  },
+  {
+    "id": "tesla-ylri20",
+    "make": "Tesla",
+    "label": "Model Y Grande Autonomie intégrale (2020–2024)",
+    "cons": 16.9,
+    "capacity": null,
+    "net": null,
+    "url": "https://www.tesla.com/fr_fr/support/power-consumption",
+    "details": "Tesla — Model Y Grande Autonomie intégrale (2020–2024) : 16,9 kWh/100 km WLTP annoncé. Capacité utile non documentée dans cette source."
+  },
+  {
+    "id": "tesla-yp20",
+    "make": "Tesla",
+    "label": "Model Y Performance (2020–2024)",
+    "cons": 17.3,
+    "capacity": null,
+    "net": null,
+    "url": "https://www.tesla.com/fr_fr/support/power-consumption",
+    "details": "Tesla — Model Y Performance (2020–2024) : 17,3 kWh/100 km WLTP annoncé. Capacité utile non documentée dans cette source."
+  },
+  {
+    "id": "hyundai-kona48",
+    "make": "Hyundai",
+    "label": "Kona Electric 48,4 kWh",
+    "cons": 14.6,
+    "capacity": 48.4,
+    "net": null,
+    "url": "https://www.hyundai.com/fr/fr/modeles/kona-electric.html",
+    "details": "Hyundai — Kona Electric 48,4 kWh : 14,6 kWh/100 km WLTP annoncé. Batterie annoncée : 48,4 kWh ; capacité utile à confirmer."
+  },
+  {
+    "id": "hyundai-kona65",
+    "make": "Hyundai",
+    "label": "Kona Electric 65,4 kWh",
+    "cons": 14.7,
+    "capacity": 65.4,
+    "net": null,
+    "url": "https://www.hyundai.com/fr/fr/modeles/kona-electric.html",
+    "details": "Hyundai — Kona Electric 65,4 kWh : 14,7 kWh/100 km WLTP annoncé. Batterie annoncée : 65,4 kWh ; capacité utile à confirmer."
+  },
+  {
+    "id": "hyundai-kona65n",
+    "make": "Hyundai",
+    "label": "Kona Electric N Line 65,4 kWh",
+    "cons": 16.8,
+    "capacity": 65.4,
+    "net": null,
+    "url": "https://www.hyundai.com/fr/fr/modeles/kona-electric.html",
+    "details": "Hyundai — Kona Electric N Line 65,4 kWh : 16,8 kWh/100 km WLTP annoncé. Batterie annoncée : 65,4 kWh ; capacité utile à confirmer."
+  },
+  {
+    "id": "renault-zoe52",
+    "make": "Renault",
+    "label": "Zoe phase 2 — 52 kWh (2019–2024)",
+    "cons": 17.2,
+    "capacity": 52,
+    "net": null,
+    "url": "https://www.renault.fr/anciens-modeles/zoe.html",
+    "details": "Renault — Zoe phase 2 — 52 kWh (2019–2024) : 17,2 kWh/100 km moyens annoncés, protocole de consommation non précisé ; à vérifier. Batterie annoncée : 52 kWh ; capacité utile à confirmer."
+  },
+  {
+    "id": "kia-ev3",
+    "make": "Kia",
+    "label": "EV3 — gamme, version à préciser",
+    "cons": 16.2,
+    "capacity": null,
+    "net": null,
+    "url": "https://www.kia.com/fr/modeles/ev3/decouvrir/",
+    "details": "Kia — EV3 — gamme, version à préciser : 16,2 kWh/100 km (valeur haute de la gamme annoncée, version à vérifier). Capacité utile non documentée dans cette source."
+  },
+  {
+    "id": "mitsubishi-eclipse-ev",
+    "make": "Mitsubishi",
+    "label": "Nouvel Eclipse Cross 100 % électrique — gamme",
+    "cons": 17.1,
+    "capacity": null,
+    "net": null,
+    "url": "https://www.mitsubishi-motors.fr/nouvel-eclipse-cross/",
+    "details": "Mitsubishi — Nouvel Eclipse Cross 100 % électrique — gamme : 17,1 kWh/100 km (valeur haute de la gamme annoncée, version à vérifier). Capacité utile non documentée dans cette source."
+  }
+];
 var vehicle=byId("ev-model"),source=byId("ev-source");
+extraVehicles.forEach(function(row){vehicles[row.id]=row;var group=Array.from(vehicle.querySelectorAll("optgroup")).find(function(g){return g.label===row.make;});if(!group){group=document.createElement("optgroup");group.label=row.make;vehicle.append(group);}var opt=document.createElement("option");opt.value=row.id;opt.textContent=row.label;group.append(opt);});
+
 vehicle.addEventListener("change",function(){
 var selected=Object.hasOwn(vehicles,vehicle.value)?vehicles[vehicle.value]:null;
 source.replaceChildren();
