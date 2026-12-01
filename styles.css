@@ -477,3 +477,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 
 /* Bilan du foyer */
 .household-list{list-style:none;padding:0;display:grid;gap:.75rem}.household-list li{padding:.75rem;border:1px solid var(--line);border-radius:.65rem;overflow-wrap:anywhere;min-width:0}.household-list p{margin:.4rem 0}.household-list .hero__actions{margin:.5rem 0 0}.household-list button{font:inherit}.estimator .hero__actions{flex-wrap:wrap}.estimator #ev-clear{margin-top:.75rem}
+
+/* Parcours simple : réglages facultatifs repliables */
+.estimator details .form__grid{margin-top:.65rem}.estimator details p:last-child{margin-bottom:0}.estimator details summary{overflow-wrap:anywhere}.estimator .budget-extras{margin:.5rem 0}.estimator .budget-extras[open]{padding-bottom:1rem}

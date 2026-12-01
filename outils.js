@@ -6,6 +6,7 @@ var number=function(id){return byId(id).valueAsNumber;};
 var money=function(value){return format.format(value)+" €";};
 function bind(formId,resultId,calculate){
 var form=byId(formId),result=byId(resultId);
+form.addEventListener("invalid",function(event){var panel=event.target.closest("details");if(panel)panel.open=true;},true);
 form.addEventListener("submit",function(event){event.preventDefault();if(!form.reportValidity())return;try{result.textContent=calculate();}catch(e){result.textContent="Vérifiez les données saisies."; }});
 form.addEventListener("input",function(){result.textContent="Données modifiées : relancez le calcul.";});
 }
@@ -23,7 +24,7 @@ var vehicle=byId("ev-model"),source=byId("ev-source");
 vehicle.addEventListener("change",function(){
 var selected=Object.hasOwn(vehicles,vehicle.value)?vehicles[vehicle.value]:null;
 source.replaceChildren();
-if(!selected){source.textContent="Saisie manuelle : vérifiez la fiche de votre véhicule.";byId("ev-cons").value="";byId("ev-battery").value="";return;}
+if(!selected){source.textContent="Consommation indicative : 18 kWh/100 km. Vous pouvez la modifier dans les options.";byId("ev-cons").value="18";byId("ev-basis").value="vehicle";byId("ev-battery").value="";return;}
 byId("ev-cons").value=selected.cons;byId("ev-basis").value="meter";byId("ev-battery").value=selected.net===null?"":selected.net;
 source.append(document.createTextNode(selected.details+" "));
 if(selected.net===null)source.append(document.createTextNode("Capacité utile à confirmer avant calcul en pourcentage. "));
