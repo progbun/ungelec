@@ -108,6 +108,9 @@ with sync_playwright() as pw:
                         page.locator("#service-search").fill("television")
                         assert page.locator("#service-list li:visible").count()==1
                         assert "Fixation TV" in page.locator("#service-list li:visible").inner_text()
+                        assert page.locator("#comparatif-prises").is_visible()
+                        assert "risque d’échauffement" in page.locator("#comparatif-prises").inner_text()
+                        assert "ne le supprime pas" in page.locator("#comparatif-prises").inner_text()
                         assert page.locator("#energy-form select").count()==3
                         assert page.locator("#energy-form input").count()==0
                         page.locator("#energy-form button[type=submit]").click()
