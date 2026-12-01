@@ -36,6 +36,7 @@ var dateText=/^\d{4}-\d{2}-\d{2}$/.test(requestedDate)?requestedDate.split("-").
 var slotText=requestedSlot==="matin"?"matin":requestedSlot==="apres-midi"?"après-midi":"";
 if(dateText||slotText)form.elements.creneau.value=[dateText,slotText].filter(Boolean).join(" ");
 }
+try{var transferred=sessionStorage.getItem("ungelec-project-transfer");if(transferred!==null){sessionStorage.removeItem("ungelec-project-transfer");if(message&&!message.value&&transferred.startsWith("Mon projet UNGÉLEC — préparation sans engagement")&&transferred.length<=2000){message.value=transferred;if(service){service.value="Autre / plusieurs besoins";updateGuidance();}}}}catch(e){}
 var cfg=window.UNG_CONFIG||{},status=document.getElementById("form-status"),submit=document.getElementById("form-submit"),fallback=document.getElementById("form-fallback");
 var production=location.protocol==="https:"&&["ungelec.fr","www.ungelec.fr"].includes(location.hostname),busy=false;
 function setStatus(msg,error){if(status){status.hidden=false;status.textContent=msg;status.classList.toggle("is-error",!!error);}}
