@@ -471,3 +471,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 
 /* Estimateur multiprestations */
 .budget-extras{border:1px solid var(--line);border-radius:.65rem;padding:.8rem;background:var(--card)}.budget-extras summary{cursor:pointer;font-weight:700;min-height:44px;display:list-item;padding:.45rem 0}.budget-extras[open] summary{margin-bottom:.7rem}.budget-extras .note{margin-bottom:0}.budget-extras summary:focus-visible,.estimator select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+/* Outils et simulateurs */
+.estimator input[type=number],.estimator input[type=search]{width:100%;min-width:0;max-width:100%;min-height:44px;font:inherit;font-size:16px;padding:.6rem;box-sizing:border-box;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}.estimator input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.estimator [hidden]{display:none!important}.estimator{scroll-margin-top:6rem}.estimator .price-list a{text-decoration:underline}.estimator .price-list li{grid-template-columns:1fr}.section>.container>nav.hero__actions{margin-bottom:1.5rem}
