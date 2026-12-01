@@ -92,32 +92,14 @@ with sync_playwright() as pw:
                         assert "150 € TTC" in page.locator("#budget-result").inner_text()
                         assert "Le total reste à établir" in page.locator("#budget-result").inner_text()
                     if name=="outils.html":
-                        assert page.locator("#ev-model optgroup option").count()==1235
-                        page.locator("#ev-model-search").fill("tesla model 3")
-                        assert "14 références" in page.locator("#ev-model-count").inner_text()
-                        page.locator("#ev-model-search").fill("")
-                        page.locator("#ev-model").select_option("idx-audi-a6_e_tron-2024-a6_e_tron")
-                        assert page.locator("#ev-cons").input_value()==""
-                        assert "Fiche source OpenEV Data" in page.locator("#ev-source").inner_text()
-                        page.locator("#ev-type").select_option("phev")
-                        assert page.locator("#ev-model").input_value()=="idx-audi-a6_e_tron-2024-a6_e_tron"
-                        page.locator("#ev-model").select_option("tesla-3")
-                        assert page.locator("#ev-cons").input_value()=="13"
-                        page.locator("#ev-model").select_option("toyota-prius-phev")
-                        assert page.locator("#ev-type").input_value()=="phev"
-                        assert page.locator("#ev-cons").input_value()==""
-                        assert page.locator("#ev-cons").is_visible()
-                        page.locator("#ev-model").select_option("")
-                        page.locator("#ev-type").select_option("bev")
-                        page.locator("#ev-advanced").evaluate("(el) => el.open=false")
                         page.locator('#project-form input[value="Éclairage et confort du logement"]').check()
-                        page.locator('#project-form input[value="Budget énergie du foyer et des véhicules"]').check()
+                        page.locator('#project-form input[value="Recharge de mes véhicules"]').check()
                         page.locator("#project-stage").select_option(label="Je compare des solutions")
                         page.locator("#project-priority").select_option(label="Maîtriser le budget")
                         page.locator("#project-form button[type=submit]").click()
                         assert page.locator("#project-recommendations").is_visible()
                         assert page.locator('#project-recommendation-links a[href="#eclairage"]').count()==1
-                        assert page.locator('#project-recommendation-links a[href="#logement"]').count()==1
+                        assert page.locator('#project-recommendation-links a[href="#energie"]').count()==1
                         assert page.locator('#project-recommendation-links a[href="tarifs.html#estimation"]').count()==1
                         page.locator("#project-stage").select_option(label="Mon projet est défini")
                         assert not page.locator("#project-recommendations").is_visible()
@@ -126,61 +108,25 @@ with sync_playwright() as pw:
                         page.locator("#service-search").fill("television")
                         assert page.locator("#service-list li:visible").count()==1
                         assert "Fixation TV" in page.locator("#service-list li:visible").inner_text()
+                        assert page.locator("#energy-form select").count()==3
+                        assert page.locator("#energy-form input").count()==0
                         page.locator("#energy-form button[type=submit]").click()
-                        assert "46,59 € par mois" in page.locator("#ev-result").inner_text()
-                        assert "Green’up potentiellement suffisante" in page.locator("#ev-choice").inner_text()
-                        page.locator("#ev-hours").select_option("2")
+                        assert not page.locator("#ev-contact").is_visible()
+                        page.locator("#ev-count").select_option("one")
+                        page.locator("#ev-use").select_option("short")
+                        page.locator("#ev-time").select_option("overnight")
                         page.locator("#energy-form button[type=submit]").click()
-                        assert "borne plus rapide mérite" in page.locator("#ev-choice").inner_text()
-                        page.locator("#ev-hours").select_option("")
+                        assert "Prise renforcée : une option" in page.locator("#ev-choice").inner_text()
+                        assert page.locator("#ev-contact").is_visible()
+                        page.locator("#ev-time").select_option("fast")
+                        assert not page.locator("#ev-contact").is_visible()
                         page.locator("#energy-form button[type=submit]").click()
-                        assert "Données insuffisantes" in page.locator("#ev-choice").inner_text()
-                        page.locator("#ev-hours").select_option("8")
-                        assert not page.locator("#ev-cons").is_visible()
-                        page.locator("#ev-advanced summary").click()
-                        page.locator("#ev-basis").select_option("meter")
+                        assert "Borne de recharge : à étudier" in page.locator("#ev-choice").inner_text()
+                        page.locator("#ev-count").select_option("many")
+                        page.locator("#ev-time").select_option("overnight")
                         page.locator("#energy-form button[type=submit]").click()
-                        assert "39,6 € par mois" in page.locator("#ev-result").inner_text()
-                        page.locator("#ev-basis").select_option("vehicle")
-                        page.locator("#ev-add").click()
-                        page.locator("#ev-type").select_option("phev")
-                        page.locator("#ev-km").fill("25")
-                        page.locator("#ev-basis").select_option("meter")
-                        page.locator("#ev-add").click()
-                        assert page.locator("#ev-household-list li").count()==2
-                        assert "66,39 €" in page.locator("#ev-household-total").inner_text()
-                        assert "Plusieurs véhicules" in page.locator("#ev-household-choice").inner_text()
-                        assert "Hybride rechargeable" in page.locator("#ev-household-list li").nth(1).inner_text()
-                        page.get_by_role("button",name="Modifier le véhicule 2").click()
-                        page.locator("#ev-km").fill("30")
-                        page.locator("#ev-add").click()
-                        assert "70,35 €" in page.locator("#ev-household-total").inner_text()
-                        page.get_by_role("button",name="Retirer le véhicule 1").click()
-                        assert "23,76 €" in page.locator("#ev-household-total").inner_text()
-                        page.locator("#home-contract").fill("9")
-                        assert not page.locator("#home-supply").is_visible()
-                        page.locator("#home-advanced summary").click()
-                        page.locator("#home-supply").select_option("tri")
-                        page.locator("#home-peak").fill("7")
-                        page.locator("#home-hours-a").fill("8")
-                        page.locator("#home-kwh-a").fill("4")
-                        page.locator("#home-hours-b").fill("4")
-                        page.locator("#home-kwh-b").fill("8")
-                        page.locator("#home-energy-form button[type=submit]").click()
-                        result = page.locator("#home-energy-result").inner_text()
-                        assert "9 kVA, triphasée" in result
-                        assert "0,5 kW moyens" in result and "2 kW moyens" in result
-                        assert "période A" in result and "Bilan véhicules saisi" in result
-                        assert "à faire déterminer par un professionnel qualifié" in result
-                        page.locator("#ev-clear").click()
-                        assert "Aucun véhicule ajouté" in page.locator("#ev-household-total").inner_text()
-                        page.locator("#ev-km").fill("50")
-                        page.locator("#ev-model").select_option("r5-40")
-                        assert page.locator("#ev-cons").input_value()=="14.6"
-                        assert page.locator("#ev-basis").input_value()=="meter"
-                        assert "Source constructeur" in page.locator("#ev-source").inner_text()
-                        page.locator("#ev-model").select_option("spring-275")
-                        assert page.locator("#ev-battery").input_value()=="27.5"
+                        assert "Étude personnalisée nécessaire" in page.locator("#ev-choice").inner_text()
+                        assert page.locator("#logement").count()==0
                         page.locator("#light-form button").click()
                         assert "Économie estimée" in page.locator("#light-result").inner_text()
                         for d,expected in [("0","offert"),("10","offert"),("10.1","30 €"),("20.1","45 €"),("30.1","60 €"),("50.1","sur devis")]:
