@@ -468,3 +468,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 
 /* V3.2 — estimation et formulaire */
 .estimator{margin-bottom:1.5rem}.estimator h2{margin-top:0}.estimator form{display:grid;gap:1rem}.estimator label{display:grid;gap:.4rem;font-weight:600;min-width:0}.estimator select{width:100%;min-width:0;max-width:100%;min-height:44px;font:inherit;font-size:16px;padding:.6rem;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}.estimate-result{padding:1rem;border-left:4px solid var(--accent);background:var(--bg-muted);font-size:1.08rem;font-weight:700;color:var(--ink)}.estimator .btn{justify-self:start}.form__hint[aria-live]{padding:.7rem;border-radius:8px;background:var(--bg-muted);font-size:.95rem;line-height:1.5}@media(max-width:640px){.estimator .btn{justify-self:stretch}.estimator .form__grid{grid-template-columns:1fr}}
+
+/* Estimateur multiprestations */
+.budget-extras{border:1px solid var(--line);border-radius:.65rem;padding:.8rem;background:var(--card)}.budget-extras summary{cursor:pointer;font-weight:700;min-height:44px;display:list-item;padding:.45rem 0}.budget-extras[open] summary{margin-bottom:.7rem}.budget-extras .note{margin-bottom:0}.budget-extras summary:focus-visible,.estimator select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
