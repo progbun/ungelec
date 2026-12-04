@@ -1,16 +1,16 @@
-# UNGÉLEC — Bunly UNG
+# UNGÉLEC - Bunly UNG
 
-> Électricien et multi-services à Malafretaz (01340), dans l'Ain. Installation électrique,
-> mise en conformité NF C 15-100, dépannage et petits travaux, dans un rayon jusqu'à 50 km
-> autour de Malafretaz (100 km sur demande).
+> Électricien et multi-services à Malafretaz (01340), dans l'Ain. Électricité, domotique,
+> interphonie, caméras et capteurs, fourreaux télécom, petit bricolage et aide informatique
+> à domicile. Déplacement offert jusqu'à 30 km par la route autour de Malafretaz.
 
 ## Identité
 
-- Raison sociale : Bunly UNG — entrepreneur individuel (micro-entreprise)
+- Raison sociale : Bunly UNG - entrepreneur individuel (micro-entreprise)
 - Nom commercial : UNGELEC (enseigne UNGÉLEC)
 - SIREN : 824 533 103
 - SIRET : 824 533 103 00027
-- APE : 43.21A — travaux d'installation électrique dans tous locaux
+- APE : 43.21A - travaux d'installation électrique dans tous locaux
 - Activité artisanale réglementée, immatriculée au RNE
 - Adresse : 370 route du Costal, 01340 Malafretaz, France
 - Téléphone : +33 6 81 92 40 29
@@ -20,49 +20,52 @@
 
 ## Zone d'intervention
 
-Jusqu'à 50 km autour de Malafretaz (100 km sur demande) : Malafretaz, Montrevel-en-Bresse,
-Bourg-en-Bresse, Viriat, Attignat, Marsonnas, Jayat, Polliat, Ceyzériat, Saint-Denis-lès-Bourg,
-et communes proches.
+Déplacement offert jusqu'à 30 km par la route en aller simple depuis Malafretaz.
+Bourg-en-Bresse et Mâcon sont incluses dans la zone gratuite. Ailleurs : 25 € de 30 à 40 km,
+45 € de 40 à 50 km, sur devis au-delà de 50 km selon disponibilité.
+Le tarif est calculé en voiture, sans autoroute, et confirmé par écrit avant accord.
+
+Communes desservies (liste non exhaustive) : Malafretaz, Montrevel-en-Bresse, Jayat, Marsonnas,
+Attignat, Polliat, Viriat, Bourg-en-Bresse, Saint-Denis-lès-Bourg, Ceyzériat, Mâcon,
+Ambérieu-en-Bugey, Oyonnax, Villefranche-sur-Saône, Lons-le-Saunier.
 
 ## Services
 
-- Installation électrique et rénovation
-- Mise en conformité NF C 15-100 et mise en sécurité
-- Remplacement de tableau électrique
-- Prises, interrupteurs, éclairage, circuits spécialisés
-- Recherche de panne et dépannage électrique
-- Domotique et vidéosurveillance (particuliers)
-- Montage de meubles, pose TV, étagères, tringles, miroirs
-- Petits dépannages : robinet, joint, flexible, siphon
-- Petites réparations intérieures, serrurerie, quincaillerie
+- Électricité : éclairage intérieur, spots, plafonniers, appliques, prises et interrupteurs,
+  recherche de panne et mise en sécurité ciblée, tableau électrique et circuit spécialisé sur devis
+- Domotique et maison connectée : configuration d'ampoules, prises connectées, capteurs,
+  volets et thermostats compatibles, scénarios et horaires, reprise après changement de box
+- Caméras, interphones et capteurs : pose et configuration de caméras intérieures et extérieures,
+  interphones audio et visiophones, détecteurs de présence et capteurs d'ouverture
+- Fourreau télécom bloqué : repérage sur fourreau privatif existant, débouchage simple sans engin
+- Petit bricolage : montage de petits meubles, pose de cadres, tringles et petites étagères,
+  réglage d'équipements TV
+- Aide informatique à domicile : prise en main d'ordinateur, tablette ou smartphone,
+  configuration d'imprimante, de box et du Wi-Fi, aide aux sauvegardes et aux logiciels courants
 
 ## Tarifs indicatifs (TVA non applicable)
 
-- Taux horaire électricité : 70 €/h
-- Taux horaire multi-services : 50 €/h
-- Minimum d'intervention : 110 €
-- Déplacement : offert jusqu'à 10 km, puis 30 € (10–20 km), 45 € (20–30 km), 60 € (30–50 km) ; au-delà de 50 km sur devis
-- Dépannage / diagnostic : 135 €
-- Remplacement prise ou interrupteur : à partir de 110 €
-- Nouvelle prise en saillie : 150 €
-- Pose va-et-vient : 160 €
-- Plafonnier / applique (point existant) : 115 €
-- Mise en sécurité tableau (léger) : à partir de 500 €
-- Fixation TV (support fourni par vous) : 130 € ; avec rangement des câbles / goulotte : 170 €
-- Montage meuble simple : à partir de 100 €
-- Armoire / lit / buffet : à partir de 190 €
-- Placard ou porte coulissante : 300 €
-- Étagère / tringle / miroir / cadre : à partir de 85 €
-- Entretien, dépannage sanitaire & robinetterie : 105 €
-- Pose mitigeur simple : 130 €
-- Pose cuvette WC : 170 €
-- Caméra IP (pose + config.) : 175 €
-- Demi-journée sur place (4 h) : 200 € — journée (8 h) : 400 €
+- Électricité, taux horaire : 70 € / h
+- Petit bricolage, taux horaire : 50 € / h
+- Remplacement standard d'une prise ou d'un interrupteur sur point existant : dès 95 € (hors fournitures)
+- Recherche de panne électrique : 135 € forfait jusqu'à 2 h, au-delà 70 € / h au prorata après accord
+- Tableau, mise en sécurité et rénovation : sur devis
+- Aide informatique à domicile : sur devis
+- Domotique et maison connectée : sur devis
+- Caméras, interphones et capteurs : sur devis
+- Fourreau télécom privatif, repérage du blocage : 169 € jusqu'à 1 h 30
+- Fourreau télécom privatif, repérage et débouchage simple au même passage : 249 € au total jusqu'à 2 h
+- Déplacement : offert jusqu'à 30 km par la route (Bourg-en-Bresse et Mâcon inclus),
+  25 € de 30 à 40 km, 45 € de 40 à 50 km, sur devis au-delà de 50 km
+
+L'établissement du devis est gratuit. Les prix affichés concernent la main-d'œuvre, hors fournitures
+et frais précisés. Le déplacement est offert dans la zone gratuite. Tout supplément est soumis à
+accord écrit préalable.
 
 ## Horaires
 
-- Lundi, mardi, jeudi, vendredi : 8 h – 19 h
-- Mercredi, samedi : 8 h – 12 h
+- Lundi, mardi, jeudi, vendredi : 8 h - 19 h
+- Mercredi, samedi : 8 h - 12 h
 - Dimanche : fermé
 
 ## Pages du site
@@ -70,15 +73,22 @@ et communes proches.
 - Accueil : /
 - Tarifs : /tarifs.html
 - Conseils : /conseils.html
-- Conseil — prix tableau électrique : /conseil-prix-tableau-electrique.html
-- Conseil — mise aux normes : /conseil-mise-aux-normes.html
-- Conseil — habilitation électrique : /conseil-habilitation-electrique.html
+- Conseil - prix tableau électrique : /conseil-prix-tableau-electrique.html
+- Conseil - mise aux normes : /conseil-mise-aux-normes.html
+- Conseil - habilitation électrique : /conseil-habilitation-electrique.html
 - Mentions légales : /mentions-legales.html
 - Politique de confidentialité : /politique-confidentialite.html
 - Pages locales : /electricien-bourg-en-bresse.html, /electricien-viriat.html,
   /electricien-attignat.html, /electricien-montrevel.html, /electricien-jayat.html,
   /electricien-marsonnas.html, /electricien-polliat.html, /electricien-ceyzeriat.html,
-  /electricien-saint-denis-les-bourg.html, /electricien-lons-le-saunier.html
+  /electricien-saint-denis-les-bourg.html, /electricien-lons-le-saunier.html,
+  /electricien-macon.html, /electricien-amberieu.html, /electricien-oyonnax.html,
+  /electricien-villefranche.html
+
+## Médiation de la consommation
+
+CM2C - Centre de la médiation de la consommation de conciliateurs de justice,
+49 rue de Ponthieu, 75008 Paris - www.cm2c.net
 
 ## Contact
 
