@@ -1,8 +1,9 @@
 # UNGÉLEC - Bunly UNG
 
 > Électricien et multi-services à Malafretaz (01340), dans l'Ain. Électricité, domotique,
-> interphonie, caméras et capteurs, fourreaux télécom, petit bricolage et aide informatique
-> à domicile. Déplacement offert jusqu'à 30 km par la route autour de Malafretaz.
+> borne de recharge (IRVE) jusqu'à 3,7 kW, interphonie, caméras et capteurs, fourreaux télécom,
+> petit bricolage et aide informatique à domicile. Déplacement offert jusqu'à 30 km par la route
+> autour de Malafretaz.
 
 ## Identité
 
@@ -33,6 +34,9 @@ Ambérieu-en-Bugey, Oyonnax, Villefranche-sur-Saône, Lons-le-Saunier.
 
 - Électricité : éclairage intérieur, spots, plafonniers, appliques, prises et interrupteurs,
   recherche de panne et mise en sécurité ciblée, tableau électrique et circuit spécialisé sur devis
+- Borne de recharge (IRVE) : installation et mise en service à domicile jusqu'à 3,7 kW sur
+  installation existante, vérification du tableau, circuit dédié protégé, essai de charge ;
+  au-delà de 3,7 kW ou si le tableau doit être renforcé, sur devis après examen
 - Domotique et maison connectée : configuration d'ampoules, prises connectées, capteurs,
   volets et thermostats compatibles, scénarios et horaires, reprise après changement de box
 - Caméras, interphones et capteurs : pose et configuration de caméras intérieures et extérieures,
@@ -52,6 +56,7 @@ Ambérieu-en-Bugey, Oyonnax, Villefranche-sur-Saône, Lons-le-Saunier.
 - Tableau, mise en sécurité et rénovation : sur devis
 - Aide informatique à domicile : sur devis
 - Domotique et maison connectée : sur devis
+- Borne de recharge véhicule électrique (IRVE) jusqu'à 3,7 kW : sur devis
 - Caméras, interphones et capteurs : sur devis
 - Fourreau télécom privatif, repérage du blocage : 169 € jusqu'à 1 h 30
 - Fourreau télécom privatif, repérage et débouchage simple au même passage : 249 € au total jusqu'à 2 h
