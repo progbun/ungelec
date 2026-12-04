@@ -1,0 +1,54 @@
+name: Déploiement OVH et indexation
+
+# À chaque push sur main : envoi du site sur OVH, contrôle des pages en ligne,
+# puis resoumission du sitemap à IndexNow. GitHub Pages se reconstruit tout seul
+# à partir de la même branche.
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "**/*.md"
+      - ".github/**"
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-ovh
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Récupération du dépôt
+        uses: actions/checkout@v4
+
+      - name: Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Envoi FTP vers OVH
+        env:
+          OVH_FTP_HOST: ${{ secrets.OVH_FTP_HOST }}
+          OVH_FTP_USER: ${{ secrets.OVH_FTP_USER }}
+          OVH_FTP_PASSWORD: ${{ secrets.OVH_FTP_PASSWORD }}
+        run: python scripts/deploy_ovh.py
+
+      - name: Contrôle des pages en ligne
+        run: |
+          set -e
+          for page in pages.css tarifs.html electricien-saint-denis-les-bourg.html sitemap.xml robots.txt; do
+            code=$(curl -s -o /dev/null -w "%{http_code}" "https://ungelec.fr/$page?deploy=${{ github.sha }}")
+            echo "$page -> $code"
+            test "$code" = "200"
+          done
+
+      - name: Resoumission IndexNow
+        run: |
+          sleep 15
+          python scripts/indexnow.py
