@@ -4,7 +4,7 @@ today = datetime.date.today().isoformat()
 skip = {"404.html", "merci.html"}
 pages = []
 for p in sorted(root.glob("*.html")):
-    if p.name in skip:
+    if p.name in skip or (p.name.startswith("google") and p.name.endswith(".html")):
         continue
     pages.append(p.name)
 
