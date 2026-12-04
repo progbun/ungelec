@@ -6,7 +6,7 @@ Téléphone : 06 81 92 40 29
 Localisation : Malafretaz, Ain, France
 
 /* SITE */
-Dernière mise à jour : 2026-11-20
+Dernière mise à jour : 2026-12-04
 Langue : Français
 Doctype : HTML5
 IDE : Visual Studio Code
