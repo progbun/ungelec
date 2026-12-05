@@ -19,15 +19,20 @@ ZONE_URL = "index.html#zone"
 TARIFS = [
     ("Électricité, taux horaire", "70 € / h"),
     ("Petit bricolage, taux horaire", "50 € / h"),
+    ("Montage de mobilier en kit", "dès 60 € par meuble"),
+    ("Suspension de TV sur support fourni", "dès 90 €, jusqu’à 1 h 30"),
+    ("Fixation de miroir ou de tableau", "dès 55 €"),
+    ("Réfection de joint de silicone (douche, cuisine)", "dès 90 € par zone"),
+    ("Remplacement de poignée ou de serrure en porte existante", "dès 95 € (hors fournitures)"),
+    ("Réglage de porte coulissante", "dès 75 €"),
+    ("Pose de moustiquaire", "dès 45 € par fenêtre (hors fournitures)"),
+    ("Débouchage de siphon ou d’évier", "dès 89 €"),
+    ("Installation d’électroménager (four, micro-ondes encastrable, hotte)", "dès 90 €"),
     ("Remplacement standard d’une prise ou d’un interrupteur sur point existant", "Dès 95 € (hors fournitures)"),
     ("Recherche de panne électrique", "135 € forfait jusqu’à 2 h"),
-    ("Tableau, mise en sécurité et rénovation", "Sur devis"),
-    ("Aide informatique à domicile", "Sur devis"),
-    ("Domotique et maison connectée", "Sur devis"),
-    ("Borne de recharge véhicule électrique (IRVE) jusqu’à 3,7 kW", "Sur devis"),
-    ("Caméras, interphones et capteurs", "Sur devis"),
-    ("Fourreau télécom privatif : repérage du blocage", "169 € jusqu’à 1 h 30"),
-    ("Fourreau télécom privatif : repérage et débouchage simple", "249 € au total jusqu’à 2 h"),
+    ("Tableau, mise en sécurité, rénovation, informatique, domotique, IRVE ≤ 3,7 kW, caméras, interphones et capteurs", "Sur devis"),
+    ("Fourreau télécom privatif : repérage du blocage", "169 € jusqu’à 1 h 30"),
+    ("Fourreau télécom privatif : repérage et débouchage simple", "249 € au total jusqu’à 2 h"),
 ]
 
 DEPLACEMENTS = [
