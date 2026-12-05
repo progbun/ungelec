@@ -1,17 +1,19 @@
-# Template — Demande d'avis Google
+# Modèles — Demande d'avis Google
 
-## Message WhatsApp / SMS (à envoyer après chaque chantier)
+Textes à personnaliser après une intervention réelle, sans envoi automatique. Aucune demande envoyée lors de cette mise à jour.
+
+## Message WhatsApp / SMS
 
 ---
 Bonjour [Prénom],
 
-Merci pour votre confiance pour les travaux réalisés chez vous. J'espère que tout vous convient !
+Merci pour votre confiance lors de mon intervention.
 
-Si vous êtes satisfait de mon intervention, un avis Google m'aiderait beaucoup à faire connaître UNGÉLEC auprès de mes voisins du secteur. Cela prend moins d'une minute :
+Si vous le souhaitez, vous pouvez partager votre expérience de UNGÉLEC sur Google. Votre retour est libre, quelle que soit votre appréciation :
 
 👉 https://g.page/r/CTxR1ZUKkInJEBQ/review
 
-Merci d'avance et à bientôt !
+Merci et bonne journée !
 
 Bunly — UNGÉLEC
 06 81 92 40 29
@@ -19,23 +21,28 @@ Bunly — UNGÉLEC
 
 ## Message e-mail (variante)
 
-Objet : Votre avis sur UNGÉLEC — 1 minute suffit
+Objet : Votre retour sur l'intervention de UNGÉLEC
 
 Bonjour [Prénom],
 
 Merci pour votre confiance lors de mon intervention du [date] à [commune].
 
-Votre retour est précieux : un avis Google (1 minute) m'aide à faire connaître mon activité auprès des voisins du secteur.
+Si vous le souhaitez, vous pouvez partager votre expérience sur Google. Votre retour est libre, quelle que soit votre appréciation.
 
 👉 Laisser un avis : https://g.page/r/CTxR1ZUKkInJEBQ/review
 
-Merci d'avance !
+Merci et bonne journée !
 
 Bunly UNG — UNGÉLEC
 Électricien & multi-services · Malafretaz (01340)
 06 81 92 40 29 · contact@ungelec.fr
 
-## Conseils
-- Envoyer le message dans les 24–48 h après la fin du chantier (moment où la satisfaction est la plus haute).
-- Ne jamais offrir de réduction en échange d'un avis (interdit par Google).
-- Répondre à chaque avis reçu (positif ou négatif) dans les 48 h.
+## Utilisation
+
+- Proposer la même invitation neutre aux clients ayant réellement bénéficié d'une intervention, sans filtrage selon la satisfaction ni questionnaire préalable réservant le lien aux clients contents.
+- Ne demander ni note précise, ni texte imposé ; ne pas exercer de pression ni conditionner un service à un avis.
+- Ne proposer aucun avantage en échange d'un avis, de sa modification ou de sa suppression.
+- Répondre utilement et courtoisement aux retours positifs comme négatifs, sans révéler de données personnelles ou de détails privés du chantier.
+- Vérifier le lien depuis le compte gestionnaire avant utilisation ; ne pas publier d'avis à la place du client.
+
+Sources officielles consultées le 5 décembre 2026 : [règles Maps sur les avis](https://support.google.com/contributionpolicy/answer/7400114?hl=fr) et [conseils Google pour demander des avis](https://support.google.com/business/answer/3474122?hl=fr).
