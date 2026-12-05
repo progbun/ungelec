@@ -44,6 +44,7 @@ Ambérieu-en-Bugey, Oyonnax, Villefranche-sur-Saône, Lons-le-Saunier.
 - Fourreau télécom bloqué : repérage sur fourreau privatif existant, débouchage simple sans engin
 - Petit bricolage : montage de petits meubles, pose de cadres, tringles et petites étagères,
   réglage d'équipements TV
+- Téléphones et consoles : modules accessibles selon le modèle ; hors microsoudure, carte mère et pannes complexes.
 - Aide informatique à domicile : prise en main d'ordinateur, tablette ou smartphone,
   configuration d'imprimante, de box et du Wi-Fi, aide aux sauvegardes et aux logiciels courants
 
@@ -53,11 +54,7 @@ Ambérieu-en-Bugey, Oyonnax, Villefranche-sur-Saône, Lons-le-Saunier.
 - Petit bricolage, taux horaire : 50 € / h
 - Remplacement standard d'une prise ou d'un interrupteur sur point existant : dès 95 € (hors fournitures)
 - Recherche de panne électrique : 135 € forfait jusqu'à 2 h, au-delà 70 € / h au prorata après accord
-- Tableau, mise en sécurité et rénovation : sur devis
-- Aide informatique à domicile : sur devis
-- Domotique et maison connectée : sur devis
-- Borne de recharge véhicule électrique (IRVE) jusqu'à 3,7 kW : sur devis
-- Caméras, interphones et capteurs : sur devis
+- Tableau, mise en sécurité, rénovation, informatique, domotique, IRVE ≤ 3,7 kW, caméras, interphones et capteurs : sur devis
 - Fourreau télécom privatif, repérage du blocage : 169 € jusqu'à 1 h 30
 - Fourreau télécom privatif, repérage et débouchage simple au même passage : 249 € au total jusqu'à 2 h
 - Déplacement : offert jusqu'à 30 km par la route (Bourg-en-Bresse et Mâcon inclus),
