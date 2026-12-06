@@ -4,6 +4,7 @@ TEL = "+33681924029"
 TEL_AFFICHE = "06 81 92 40 29"
 MAIL = "contact@ungelec.fr"
 WHATSAPP = "https://wa.me/33681924029?text=Bonjour%20UNG%C3%89LEC%2C%20je%20souhaite%20un%20devis."
+FACEBOOK = "https://www.facebook.com/people/Ung%C3%A9lec/61596509217699/"
 
 VILLES_LIEES = [
     ("electricien-montrevel.html", "Montrevel-en-Bresse"),
@@ -36,7 +37,7 @@ VILLES_FOOTER = "".join(
 
 FOOTER = f"""<footer class="footer"><div class="wrap">
 <div><strong>UNGÉLEC</strong><p>Bunly Ung · Malafretaz (01340)</p><p>SIREN 824 533 103 · SIRET 824 533 103 00027</p></div>
-<div><strong>Contact</strong><p><a href="tel:{TEL}">{TEL_AFFICHE}</a><br><a href="mailto:{MAIL}">{MAIL}</a></p><p>Lun, mar, jeu, ven 8 h–19 h<br>Mer, sam 8 h–12 h</p><a class="btn whatsapp" href="{WHATSAPP}">WhatsApp</a></div>
+<div><strong>Contact</strong><p><a href="tel:{TEL}">{TEL_AFFICHE}</a><br><a href="mailto:{MAIL}">{MAIL}</a></p><p>Lun, mar, jeu, ven 8 h–19 h<br>Mer, sam 8 h–12 h</p><a class="btn whatsapp" href="{WHATSAPP}">WhatsApp</a> <a class="btn whatsapp" href="{FACEBOOK}" rel="noopener">Page Facebook</a></div>
 <div><strong>Informations</strong><p><a href="tarifs.html">Tarifs</a><br><a href="conseils.html">Conseils</a><br><a href="index.html#services">Prestations</a><br><a href="mentions-legales.html">Mentions légales</a><br><a href="politique-confidentialite.html">Confidentialité</a></p></div>
 </div>
 <div class="wrap footer-zone"><strong>Zone d’intervention</strong><ul class="tags">{VILLES_FOOTER}</ul></div></footer>"""
