@@ -171,94 +171,6 @@ VILLES = [
             ("Comment se passe un déplacement à Mâcon ?", "Je regroupe si possible plusieurs interventions du secteur sur la même journée. Le déplacement reste offert jusqu’à 30 km par la route, donc pour Mâcon il n’y a pas de supplément."),
         ],
     },
-    {
-        "fichier": "electricien-amberieu.html",
-        "ville": "Ambérieu-en-Bugey",
-        "cp": "01500",
-        "distance": 56.3,
-        "route": "par la D1075",
-        "voisines": "Ambronay, Saint-Denis-en-Bugey, Château-Gaillard, Leyment",
-        "intro": "Ambérieu-en-Bugey se situe à 56 km de Malafretaz, par la D1075. Au-delà de 50 km par la route, le déplacement est chiffré sur devis, selon le chantier et les interventions regroupées dans le secteur.",
-        "local": [
-            "Ambérieu se trouve sur l’axe qui relie Bourg-en-Bresse à Lyon : la ville mêle quartiers pavillonnaires, ensembles plus anciens autour du centre et activité industrielle dans sa zone. Cette diversité se retrouve dans les chantiers : maisons des années 1970-80 à remettre aux normes, pavillons récents où l’on ajoute prises et éclairage LED, locatifs à sécuriser entre deux locataires.",
-            "La proximité du Bugey et de ses reliefs concerne aussi les communes du plateau, que je peux desservir au passage lorsqu’un chantier est planifié dans le secteur.",
-        ],
-        "exemples": [
-            ("Maison individuelle des années 1980", "Remplacement du tableau vétuste par un coffret neuf avec différentiels 30 mA, ajout de prises dans la cuisine et les chambres, liaison équipotentielle de la salle de bains, repérage complet des circuits."),
-            ("Appartement entre deux locations", "Contrôle de l’installation existante, remplacement des prises et interrupteurs abîmés, circuit dédié pour le lave-linge, protection renforcée de la partie nuit, attestation des points de contrôle avant remise en location."),
-            ("Pavillon récent côté Bugey", "Remplacement des spots halogènes par des LED dimmables, points lumineux extérieurs avec détecteur, prises USB dans les chambres, lignes dédiées pour plaque à induction et four."),
-        ],
-        "faq_extra": [
-            ("Le déplacement à Ambérieu est-il compris dans le tarif ?", "Non : au-delà de 50 km par la route, le déplacement est sur devis. Je l’indique séparément et je regroupe si possible plusieurs chantiers du secteur pour le contenir."),
-            ("Pouvez-vous intervenir dans la zone industrielle ?", "Oui pour les petits locaux tertiaires : bureaux, ateliers, commerces. Pour les installations industrielles complexes, je préfère le dire franchement et vous orienter vers un confrère spécialisé."),
-        ],
-    },
-    {
-        "fichier": "electricien-oyonnax.html",
-        "ville": "Oyonnax",
-        "cp": "01100",
-        "distance": 78.6,
-        "route": "par la D1084",
-        "voisines": "Bellignat, Arbent, Échallon, Saint-Martin-du-Frêne",
-        "intro": "Oyonnax est à 78 km de Malafretaz, par la D1084. Au-delà de 50 km par la route, le déplacement est sur devis ; je planifie les interventions du Haut-Bugey en regroupant les chantiers.",
-        "local": [
-            "Oyonnax cumule des situations très différentes : la zone industrielle de plasturgie et ses locaux d’activité, des immeubles et quartiers des années 1960-70 souvent à réhabiliter, et des pavillons récents sur les coteaux. Chacun a ses besoins propres.",
-            "Dans les logements anciens, le tableau d’origine ne suit plus : je propose une remise à niveau progressive, en commençant par les protections différentielles et la mise à la terre.",
-        ],
-        "exemples": [
-            ("Réhabilitation d’un T3 des années 1970", "Remplacement du tableau d’origine, ajout de différentiels, reprise des prises du séjour et de la cuisine, repérage complet des circuits."),
-            ("Petit local professionnel en zone d’activité", "Éclairage LED d’un bureau et d’un atelier de réception, prises sur goulotte, ligne dédiée pour un équipement de bureau, travail planifié pour ne pas bloquer l’activité."),
-            ("Pavillon récent sur les hauteurs", "Extension de circuits pour une pièce aménagée en bureau, éclairage LED avec détecteur pour l’entrée et le garage, prises USB dans la cuisine."),
-        ],
-        "faq_extra": [
-            ("Intervenez-vous vraiment à Oyonnax ?", "Oui, à 78 km par la D1084. Le déplacement est sur devis et je regroupe si possible les chantiers du Haut-Bugey sur la même journée."),
-            ("Travaillez-vous dans les appartements anciens ?", "Oui. Une grande partie du bâti oyonnaxien date des années 1950-70 et mérite une remise à niveau : tableau, différentiels, prises, éclairage. Diagnostic puis devis écrit avant tout chantier."),
-        ],
-    },
-    {
-        "fichier": "electricien-villefranche.html",
-        "ville": "Villefranche-sur-Saône",
-        "cp": "69400",
-        "distance": 78.4,
-        "route": "par la D1075",
-        "voisines": "Gleizé, Arnas, Limas, Anse, Denicé",
-        "intro": "Villefranche-sur-Saône est à 78 km de Malafretaz, par la D1075. Au-delà de 50 km par la route, le déplacement est sur devis ; les interventions dans le Caladois sont planifiées à la journée.",
-        "local": [
-            "Villefranche concentre trois réalités de chantier bien distinctes : l’habitat ancien du centre caladois, les résidences récentes et lotissements des communes voisines, et les commerces de centre-ville.",
-            "Dans l’ancien, les installations vétustes et les gaines étroites imposent souvent des mises aux normes progressives, avec goulottes discrètes quand l’encastrement n’est pas possible. Dans le récent, les demandes portent sur des ajouts : circuits dédiés, prises USB, éclairage LED piloté, recharge de véhicule.",
-        ],
-        "exemples": [
-            ("Mise en conformité d’un appartement ancien", "Reprise du tableau, différentiels 30 mA, liaisons équipotentielles de la salle d’eau, remplacement des prises et interrupteurs abîmés, repérage des circuits."),
-            ("Tableau et circuit dédié pour une borne, pavillon récent", "Ajout d’une ligne dédiée depuis le tableau, extension avec différentiel dédié, passage encastré par le sous-sol, pose et raccordement de la borne, essai de charge et repérage."),
-            ("Éclairage et prises de vitrine", "Remplacement d’un rail halogène par des rails LED dimmables, ajout de prises derrière les caisses, sécurisation d’un tableau surchargé, travaux réalisés en soirée pour ne pas fermer la boutique."),
-        ],
-        "faq_extra": [
-            ("Le déplacement à Villefranche est-il facturé ?", "Au-delà de 50 km par la route, il est sur devis. Je l’indique séparément et je privilégie les interventions groupées sur la même journée pour le contenir."),
-            ("Travaillez-vous pour les commerces ?", "Oui, sur devis : éclairage de vitrine, prises, tableau, dépannage. Je planifie les travaux en soirée ou tôt le matin pour limiter l’impact sur l’activité."),
-        ],
-    },
-    {
-        "fichier": "electricien-lons-le-saunier.html",
-        "ville": "Lons-le-Saunier",
-        "cp": "39000",
-        "distance": 79.4,
-        "route": "par la D3 puis la N83",
-        "voisines": "Montmorot, Perrigny, Lavigny, Saint-Didier",
-        "intro": "Lons-le-Saunier est à 79 km de Malafretaz, par la D3 puis la N83. Au-delà de 50 km par la route, le déplacement est sur devis ; les chantiers du Jura sont planifiés à la journée.",
-        "local": [
-            "Lons-le-Saunier et ses environs mêlent habitat rénové, maisons individuelles et résidences aux portes de la Bresse. Beaucoup de logements ont une électricité d’origine : tableau ancien, prise de terre fragile, circuits inégaux.",
-            "Chaque intervention commence par l’état réel de l’installation, pas par un catalogue de travaux. Je distingue ce qui est dangereux, ce qui est indispensable et ce qui peut attendre.",
-        ],
-        "exemples": [
-            ("Maison de ville des années 1960", "Remise à plat du tableau, remplacement des circuits les plus sollicités, prises et points lumineux repris en partant de l’existant quand il est sain."),
-            ("Mise aux normes avant location", "Différentiels 30 mA, sections de câbles, liaisons équipotentielles, nombre de prises par pièce : mise à niveau progressive ou complète selon le budget."),
-            ("Dépannage après orage", "Diagnostic avant réparation : identification du circuit fautif, remplacement du dispositif de protection, contrôle de la prise de terre, explication simple de la cause."),
-        ],
-        "faq_extra": [
-            ("Quel est le coût du déplacement à Lons-le-Saunier ?", "Il est sur devis, car la commune se situe au-delà de 50 km par la route. Le montant est indiqué séparément dans le devis écrit, avant tout engagement."),
-            ("Faut-il tout refaire dans une maison ancienne ?", "Pas forcément. Je commence par un état des lieux : ce qui est sain reste, ce qui est dangereux est traité en priorité. Le devis distingue l’urgent et l’optionnel."),
-        ],
-    },
 ]
 
 # Titres de la section locale : le premier paragraphe de « local » décrit le
@@ -274,10 +186,6 @@ TITRES_LOCAUX = {
     'electricien-saint-denis-les-bourg.html': 'Une commune résidentielle au nord de Bourg',
     'electricien-ceyzeriat.html': 'Un bourg de caractère au pied du Revermont',
     'electricien-macon.html': 'Le bâti mâconnais, du centre ancien aux hauteurs',
-    'electricien-amberieu.html': 'Une ville du corridor Bourg–Lyon',
-    'electricien-oyonnax.html': 'Plasturgie, quartiers anciens et pavillons récents',
-    'electricien-villefranche.html': 'Trois réalités de chantier dans le Caladois',
-    'electricien-lons-le-saunier.html': 'Un habitat varié aux portes de la Bresse',
 }
 
 for _ville in VILLES:

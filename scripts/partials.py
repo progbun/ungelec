@@ -17,10 +17,6 @@ VILLES_LIEES = [
     ("electricien-saint-denis-les-bourg.html", "Saint-Denis-lès-Bourg"),
     ("electricien-ceyzeriat.html", "Ceyzériat"),
     ("electricien-macon.html", "Mâcon"),
-    ("electricien-amberieu.html", "Ambérieu-en-Bugey"),
-    ("electricien-oyonnax.html", "Oyonnax"),
-    ("electricien-villefranche.html", "Villefranche-sur-Saône"),
-    ("electricien-lons-le-saunier.html", "Lons-le-Saunier"),
 ]
 
 HEADER = """<header class="bar"><div class="wrap">
