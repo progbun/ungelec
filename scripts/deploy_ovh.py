@@ -69,11 +69,19 @@ def connect(host: str, user: str, password: str) -> ftplib.FTP:
 
 
 def ensure_dir(ftp: ftplib.FTP, name: str) -> None:
+    """Crée chaque niveau du chemin distant (OVH n'accepte pas MKD avec un /)."""
+    origin = ftp.pwd()
     try:
-        ftp.cwd(name)
-        ftp.cwd("..")
-    except ftplib.error_perm:
-        ftp.mkd(name)
+        for part in name.split("/"):
+            if not part:
+                continue
+            try:
+                ftp.cwd(part)
+            except ftplib.error_perm:
+                ftp.mkd(part)
+                ftp.cwd(part)
+    finally:
+        ftp.cwd(origin)
 
 
 def main() -> int:
