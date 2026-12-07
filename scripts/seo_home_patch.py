@@ -64,11 +64,7 @@ JSONLD = """<script type="application/ld+json">
         { "@type": "City", "name": "Bourg-en-Bresse" },
         { "@type": "City", "name": "Saint-Denis-lès-Bourg" },
         { "@type": "City", "name": "Ceyzériat" },
-        { "@type": "City", "name": "Mâcon" },
-        { "@type": "City", "name": "Ambérieu-en-Bugey" },
-        { "@type": "City", "name": "Oyonnax" },
-        { "@type": "City", "name": "Villefranche-sur-Saône" },
-        { "@type": "City", "name": "Lons-le-Saunier" }
+        { "@type": "City", "name": "Mâcon" }
       ],
       "hasOfferCatalog": {
         "@type": "OfferCatalog",

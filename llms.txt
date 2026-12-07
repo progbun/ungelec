@@ -27,8 +27,8 @@ Bourg-en-Bresse et Mâcon sont incluses dans la zone gratuite. Ailleurs : 25 €
 Le tarif est calculé en voiture, sans autoroute, et confirmé par écrit avant accord.
 
 Communes desservies (liste non exhaustive) : Malafretaz, Montrevel-en-Bresse, Jayat, Marsonnas,
-Attignat, Polliat, Viriat, Bourg-en-Bresse, Saint-Denis-lès-Bourg, Ceyzériat, Mâcon,
-Ambérieu-en-Bugey, Oyonnax, Villefranche-sur-Saône, Lons-le-Saunier.
+Attignat, Polliat, Viriat, Bourg-en-Bresse, Saint-Denis-lès-Bourg, Ceyzériat, Mâcon.
+Les projets situés au-delà de 50 km sont étudiés sur devis, selon disponibilité.
 
 ## Services
 
@@ -83,9 +83,7 @@ accord écrit préalable.
 - Pages locales : /electricien-bourg-en-bresse.html, /electricien-viriat.html,
   /electricien-attignat.html, /electricien-montrevel.html, /electricien-jayat.html,
   /electricien-marsonnas.html, /electricien-polliat.html, /electricien-ceyzeriat.html,
-  /electricien-saint-denis-les-bourg.html, /electricien-lons-le-saunier.html,
-  /electricien-macon.html, /electricien-amberieu.html, /electricien-oyonnax.html,
-  /electricien-villefranche.html
+  /electricien-saint-denis-les-bourg.html, /electricien-macon.html
 
 ## Médiation de la consommation
 

@@ -27,6 +27,12 @@ AddType text/plain .txt
   RewriteCond %{HTTPS} !=on
   RewriteCond %{HTTP:X-Forwarded-Proto} !=https
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+  # Communes hors secteur (> 50 km) : pages retirées, redirection vers la zone d'intervention
+  RewriteRule ^electricien-amberieu\.html$ /#zone [R=301,L,NE]
+  RewriteRule ^electricien-oyonnax\.html$ /#zone [R=301,L,NE]
+  RewriteRule ^electricien-villefranche\.html$ /#zone [R=301,L,NE]
+  RewriteRule ^electricien-lons-le-saunier\.html$ /#zone [R=301,L,NE]
 </IfModule>
 
 <IfModule mod_headers.c>
