@@ -38,7 +38,10 @@ AddType text/plain .txt
   # Flux RSS supprime avec la rubrique Conseils : le fichier peut subsister sur l'hebergement
   RewriteRule ^feed\.xml$ / [R=410,L,NE]
   # Doublons sans extension (/tarifs, /avis…) -> version .html
-  RewriteCond %{REQUEST_FILENAME}.html -f
+  # La condition porte sur DOCUMENT_ROOT + REQUEST_URI : REQUEST_FILENAME est deja
+  # resolu par MultiViews sur OVH, ce qui empechait la regle de se declencher.
+  RewriteCond %{REQUEST_URI} !^/index$
+  RewriteCond %{DOCUMENT_ROOT}%{REQUEST_URI}.html -f
   RewriteRule ^([^.]+)$ /$1.html [R=301,L]
 
   # Communes hors secteur (> 50 km) : pages retirées, redirection vers la zone d'intervention
