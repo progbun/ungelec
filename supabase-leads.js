@@ -1,0 +1,36 @@
+/* Enregistrement des demandes de devis dans Supabase.
+   Clé publique : la table n'autorise que l'insertion (RLS), aucune lecture. */
+(function () {
+  var ENDPOINT = 'https://eogxfiacbvohferjwfif.supabase.co/rest/v1/demandes_devis';
+  var PUBLIC_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVvZ3hmaWFjYnZvaGZlcmp3ZmlmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2NTczOTQsImV4cCI6MjExMjIzMzM5NH0.DK_4KkLw_Zou7YDUiO25nMLULXOBIktU3JDFe9rviYs';
+  var LIMITS = {
+    prenom: 120, telephone: 40, email: 200, commune: 200, secteur: 200,
+    prestation: 200, materiel: 200, besoin: 5000, creneau: 200,
+    page: 300, referer: 500, user_agent: 500
+  };
+
+  window.ungelecLead = function (fields) {
+    try {
+      var payload = {};
+      for (var name in LIMITS) {
+        var value = fields[name];
+        if (value === null || value === undefined) continue;
+        value = String(value).trim().slice(0, LIMITS[name]);
+        if (value) payload[name] = value;
+      }
+      fetch(ENDPOINT, {
+        method: 'POST',
+        keepalive: true,
+        headers: {
+          'apikey': PUBLIC_KEY,
+          'Authorization': '***' + PUBLIC_KEY,
+          'Content-Type': 'application/json',
+          'Prefer': 'return=minimal'
+        },
+        body: JSON.stringify(payload)
+      }).catch(function () {});
+    } catch (error) {
+      /* Le formulaire reste utilisable même si l'enregistrement échoue. */
+    }
+  };
+})();
