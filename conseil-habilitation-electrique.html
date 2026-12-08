@@ -27,15 +27,64 @@
 <link rel="stylesheet" href="pages.css">
 <script type="application/ld+json">
 {
-    "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    "headline": "Habilitation électrique : c'est quoi et pourquoi c'est important ?",
-    "inLanguage": "fr-FR",
-    "url": "https://ungelec.fr/conseil-habilitation-electrique.html",
-    "author": {"@type":"Person","name":"Bunly UNG"},
-    "publisher": {"@type":"Organization","name":"UNGÉLEC"},
-    "mainEntityOfPage": "https://ungelec.fr/conseil-habilitation-electrique.html"
-  }
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": [
+        "Electrician",
+        "HomeAndConstructionBusiness",
+        "LocalBusiness"
+      ],
+      "@id": "https://ungelec.fr/#business",
+      "name": "UNGÉLEC",
+      "url": "https://ungelec.fr/",
+      "telephone": "+336****4029",
+      "email": "contact@ungelec.fr",
+      "image": "https://ungelec.fr/og-cover.png",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "370 route du Costal",
+        "addressLocality": "Malafretaz",
+        "postalCode": "01340",
+        "addressRegion": "Ain",
+        "addressCountry": "FR"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 46.3247,
+        "longitude": 5.1475
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Malafretaz"
+        },
+        {
+          "@type": "City",
+          "name": "Bourg-en-Bresse"
+        }
+      ]
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "Habilitation électrique : c'est quoi et pourquoi c'est important ?",
+      "inLanguage": "fr-FR",
+      "url": "https://ungelec.fr/conseil-habilitation-electrique.html",
+      "author": {
+        "@type": "Person",
+        "name": "Bunly UNG",
+        "worksFor": {
+          "@id": "https://ungelec.fr/#business"
+        }
+      },
+      "publisher": {
+        "@id": "https://ungelec.fr/#business"
+      },
+      "mainEntityOfPage": "https://ungelec.fr/conseil-habilitation-electrique.html"
+    }
+  ]
+}
 </script>
 </head>
 <body>

@@ -26,7 +26,57 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="pages.css">
 <script type="application/ld+json">
-{}
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": [
+        "Electrician",
+        "HomeAndConstructionBusiness",
+        "LocalBusiness"
+      ],
+      "@id": "https://ungelec.fr/#business",
+      "name": "UNGÉLEC",
+      "url": "https://ungelec.fr/",
+      "telephone": "+336****4029",
+      "email": "contact@ungelec.fr",
+      "image": "https://ungelec.fr/og-cover.png",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "370 route du Costal",
+        "addressLocality": "Malafretaz",
+        "postalCode": "01340",
+        "addressRegion": "Ain",
+        "addressCountry": "FR"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 46.3247,
+        "longitude": 5.1475
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Malafretaz"
+        },
+        {
+          "@type": "City",
+          "name": "Bourg-en-Bresse"
+        }
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://ungelec.fr/merci.html",
+      "url": "https://ungelec.fr/merci.html",
+      "name": "Demande envoyée - UNGÉLEC",
+      "inLanguage": "fr-FR",
+      "isPartOf": {
+        "@id": "https://ungelec.fr/#business"
+      }
+    }
+  ]
+}
 </script>
 </head>
 <body>
