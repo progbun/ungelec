@@ -74,10 +74,6 @@ accord écrit préalable.
 
 - Accueil : /
 - Tarifs : /tarifs.html
-- Conseils : /conseils.html
-- Conseil - prix tableau électrique : /conseil-prix-tableau-electrique.html
-- Conseil - mise aux normes : /conseil-mise-aux-normes.html
-- Conseil - habilitation électrique : /conseil-habilitation-electrique.html
 - Mentions légales : /mentions-legales.html
 - Politique de confidentialité : /politique-confidentialite.html
 - Pages locales : /electricien-bourg-en-bresse.html, /electricien-viriat.html,
