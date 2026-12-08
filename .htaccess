@@ -28,6 +28,14 @@ AddType text/plain .txt
   RewriteCond %{HTTP:X-Forwarded-Proto} !=https
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
 
+  # Anciennes URLs (liens historiques) -> pages actuelles
+  RewriteRule ^electricien-bourg\.html$ /electricien-bourg-en-bresse.html [R=301,L]
+  RewriteRule ^mentions/?$ /mentions-legales.html [R=301,L]
+  RewriteRule ^(www|site|pages)(/.*)?$ / [R=301,L]
+  # Doublons sans extension (/tarifs, /avis…) -> version .html
+  RewriteCond %{REQUEST_FILENAME}.html -f
+  RewriteRule ^([^.]+)$ /$1.html [R=301,L]
+
   # Communes hors secteur (> 50 km) : pages retirées, redirection vers la zone d'intervention
   RewriteRule ^electricien-amberieu\.html$ /#zone [R=301,L,NE]
   RewriteRule ^electricien-oyonnax\.html$ /#zone [R=301,L,NE]

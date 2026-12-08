@@ -77,6 +77,25 @@ def main() -> None:
         "@context": "https://schema.org",
         "@graph": [
             {
+                "@type": ["Electrician", "HomeAndConstructionBusiness", "LocalBusiness"],
+                "@id": f"{BASE}#business",
+                "name": "UNGÉLEC",
+                "url": BASE,
+                "telephone": TEL,
+                "email": MAIL,
+                "image": f"{BASE}og-cover.png",
+                "address": {
+                    "@type": "PostalAddress",
+                    "streetAddress": "370 route du Costal",
+                    "addressLocality": "Malafretaz",
+                    "postalCode": "01340",
+                    "addressRegion": "Ain",
+                    "addressCountry": "FR",
+                },
+                "geo": {"@type": "GeoCoordinates", "latitude": 46.3247, "longitude": 5.1475},
+                "areaServed": [{"@type": "City", "name": "Malafretaz"}, {"@type": "City", "name": "Bourg-en-Bresse"}],
+            },
+            {
                 "@type": "BreadcrumbList",
                 "itemListElement": [
                     {"@type": "ListItem", "position": 1, "name": "Accueil", "item": BASE},
