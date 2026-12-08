@@ -32,7 +32,12 @@ AddType text/plain .txt
   RewriteRule ^electricien-bourg\.html$ /electricien-bourg-en-bresse.html [R=301,L]
   RewriteRule ^mentions/?$ /mentions-legales.html [R=301,L]
   RewriteRule ^(www|site|pages)(/.*)?$ / [R=301,L]
-  # Doublons sans extension (/tarifs, /avis…) -> version .html
+  # Rubrique Conseils retiree (temporaire) : anciennes URLs -> accueil
+  RewriteRule ^conseils\.html$ / [R=301,L,NE]
+  RewriteRule ^conseil-(habilitation-electrique|mise-aux-normes|prix-tableau-electrique)\.html$ / [R=301,L,NE]
+  # Flux RSS supprime avec la rubrique Conseils : le fichier peut subsister sur l'hebergement
+  RewriteRule ^feed\.xml$ / [R=410,L,NE]
+# Doublons sans extension (/tarifs, /avis…) -> version .html
   # La condition porte sur DOCUMENT_ROOT + REQUEST_URI : REQUEST_FILENAME est deja
   # resolu par MultiViews sur OVH, ce qui empechait la regle de se declencher.
   RewriteCond %{REQUEST_URI} !^/index$
