@@ -19,10 +19,6 @@ ROOT = Path(__file__).resolve().parent.parent
 BASE = "https://ungelec.fr/"
 
 PAGES = [
-    "conseils.html",
-    "conseil-prix-tableau-electrique.html",
-    "conseil-mise-aux-normes.html",
-    "conseil-habilitation-electrique.html",
     "mentions-legales.html",
     "politique-confidentialite.html",
     "404.html",

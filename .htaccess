@@ -32,6 +32,9 @@ AddType text/plain .txt
   RewriteRule ^electricien-bourg\.html$ /electricien-bourg-en-bresse.html [R=301,L]
   RewriteRule ^mentions/?$ /mentions-legales.html [R=301,L]
   RewriteRule ^(www|site|pages)(/.*)?$ / [R=301,L]
+  # Rubrique Conseils retiree (temporaire) : anciennes URLs -> accueil
+  RewriteRule ^conseils\.html$ / [R=301,L,NE]
+  RewriteRule ^conseil-(habilitation-electrique|mise-aux-normes|prix-tableau-electrique)\.html$ / [R=301,L,NE]
   # Doublons sans extension (/tarifs, /avis…) -> version .html
   RewriteCond %{REQUEST_FILENAME}.html -f
   RewriteRule ^([^.]+)$ /$1.html [R=301,L]
