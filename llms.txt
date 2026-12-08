@@ -13,7 +13,7 @@
 - SIRET : 824 533 103 00027
 - APE : 43.21A - travaux d'installation électrique dans tous locaux
 - Activité artisanale réglementée, immatriculée au RNE
-- Adresse : 370 route du Costal, 01340 Malafretaz, France
+- Adresse : Malafretaz (01340), France
 - Téléphone : +33 6 81 92 40 29
 - E-mail : contact@ungelec.fr
 - Site : https://ungelec.fr/
@@ -74,10 +74,6 @@ accord écrit préalable.
 
 - Accueil : /
 - Tarifs : /tarifs.html
-- Conseils : /conseils.html
-- Conseil - prix tableau électrique : /conseil-prix-tableau-electrique.html
-- Conseil - mise aux normes : /conseil-mise-aux-normes.html
-- Conseil - habilitation électrique : /conseil-habilitation-electrique.html
 - Mentions légales : /mentions-legales.html
 - Politique de confidentialité : /politique-confidentialite.html
 - Pages locales : /electricien-bourg-en-bresse.html, /electricien-viriat.html,
