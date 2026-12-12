@@ -2,3 +2,5 @@ User-agent: *
 Allow: /
 
 Sitemap: https://ungelec.fr/sitemap.xml
+# Feed RSS pour les agrégateurs et assistants IA
+# https://ungelec.fr/feed.xml
