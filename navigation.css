@@ -1,0 +1,49 @@
+/* Bandeau commun : visible au défilement, sans retirer le header du flux. */
+html { scroll-padding-top: 6rem; }
+.bar { position: sticky; top: 0; z-index: 1100; background: #fff; box-shadow: 0 2px 8px rgb(19 34 56 / 10%); }
+.bar .wrap { min-width: 0; }
+.bar .nav a { min-height: 44px; display: inline-flex; align-items: center; }
+.bar .brand { flex-shrink: 0; }
+.bar .header-quote { white-space: nowrap; }
+.return-nav { display:flex; flex-wrap:wrap; gap:.75rem 1.25rem; align-items:center; padding-top:.85rem; padding-bottom:.25rem; }
+.return-home { font-weight:700; }
+.footer-info nav { display:flex; flex-direction:column; gap:.4rem; align-items:flex-start; }
+.footer-home { display:inline-block; margin-top:.85rem; font-weight:700; }
+@media (max-width:62rem) {
+  html { scroll-padding-top: 4.5rem; }
+  .bar .nav-toggle[aria-expanded="true"] + .nav { max-height: min(45vh, 18rem); overflow-y:auto; overscroll-behavior:contain; }
+}
+@media (max-width:46.25rem) {
+  .bar .wrap { gap:.25rem .4rem; }
+  .bar .header-quote { display:inline-flex; order:2; font-size:.72rem; padding:.45rem .45rem; min-height:40px; }
+  .bar .nav-toggle { order:1; font-size:.85rem; padding:.45rem .5rem; min-height:40px; }
+  .bar .brand { font-size:clamp(.85rem,3.8vw,1.12rem); gap:.25rem; }
+  .bar .brand-mark { width:26px; }
+}
+@media (max-width:340px) {
+  .bar .header-quote { flex:1 0 100%; justify-content:center; }
+  html { scroll-padding-top: 7rem; }
+}
+
+/* Pied de page commun, même disposition et même espacement sur toutes les pages. */
+.footer { background:#132238; color:#fff; padding:2rem 0; }
+.footer > .wrap { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; }
+.footer strong { display:block; margin-bottom:.35rem; }
+.footer p { font-size:.92rem; color:#dbe7f1; }
+.footer a { color:#e2eef7; overflow-wrap:anywhere; }
+.footer-info nav a + a { margin-left:0; }
+.footer-info nav a { display:block; line-height:1.45; }
+.footer-info .footer-home { margin-left:0; }
+@media (max-width:34rem) { .footer > .wrap { grid-template-columns:minmax(0,1fr); } }
+
+/* Carte et accès locaux discrets, sans liste de communes dans les menus. */
+.ungelec-map-marker { background:transparent; border:0; }
+.ungelec-map-pin { display:flex; align-items:center; justify-content:center; gap:5px; background:#fff; color:#132238; border:2px solid #132238; border-radius:8px; height:36px; box-shadow:0 2px 6px #0004; white-space:nowrap; }
+.ungelec-map-pin::after { content:""; position:absolute; bottom:-5px; left:51px; width:10px; height:10px; transform:rotate(45deg); background:#fff; border-right:2px solid #132238; border-bottom:2px solid #132238; }
+.ungelec-map-pin strong { font-size:12px; letter-spacing:0; }
+.ungelec-map-pin img { flex:none; }
+.local-directory { padding:.65rem .85rem; border:1px solid var(--line); border-radius:.4rem; background:#fff; }
+.local-directory summary { cursor:pointer; font-weight:650; color:var(--blue); }
+.local-directory p { margin-top:.65rem; }
+
+.service-related { margin-top:.45rem; font-size:.9rem; line-height:1.55; }

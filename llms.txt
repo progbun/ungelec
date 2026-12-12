@@ -1,96 +1,20 @@
-# UNGÉLEC - Bunly UNG
+# UNGÉLEC
+> Électricité et multiservices en Bresse, depuis Malafretaz. Informations commerciales à confirmer sur le site officiel. Devis gratuit. Fichier expérimental.
 
-> Électricien et multi-services à Malafretaz (01340), dans l'Ain. Électricité, domotique,
-> borne de recharge (IRVE) jusqu'à 3,7 kW, interphonie, caméras et capteurs, fourreaux télécom,
-> petit bricolage et aide informatique à domicile. Déplacement offert jusqu'à 30 km par la route
-> autour de Malafretaz.
-
-## Identité
-
-- Raison sociale : Bunly UNG - entrepreneur individuel (micro-entreprise)
-- Nom commercial : UNGELEC (enseigne UNGÉLEC)
-- SIREN : 824 533 103
-- SIRET : 824 533 103 00027
-- APE : 43.21A - travaux d'installation électrique dans tous locaux
-- Activité artisanale réglementée, immatriculée au RNE
-- Adresse : Malafretaz (01340), France
-- Téléphone : +33 6 81 92 40 29
-- E-mail : contact@ungelec.fr
-- Site : https://ungelec.fr/
-- TVA non applicable, article 293 B du CGI
-
-## Zone d'intervention
-
-Déplacement offert jusqu'à 30 km par la route en aller simple depuis Malafretaz.
-Bourg-en-Bresse et Mâcon sont incluses dans la zone gratuite. Ailleurs : 25 € de 30 à 40 km,
-45 € de 40 à 50 km, sur devis au-delà de 50 km selon disponibilité.
-Le tarif est calculé en voiture, sans autoroute, et confirmé par écrit avant accord.
-
-Communes desservies (liste non exhaustive) : Malafretaz, Montrevel-en-Bresse, Jayat, Marsonnas,
-Attignat, Polliat, Viriat, Bourg-en-Bresse, Saint-Denis-lès-Bourg, Ceyzériat, Mâcon.
-Les projets situés au-delà de 50 km sont étudiés sur devis, selon disponibilité.
-
-## Services
-
-- Électricité : éclairage intérieur, spots, plafonniers, appliques, prises et interrupteurs,
-  recherche de panne et mise en sécurité ciblée, tableau électrique et circuit spécialisé sur devis
-- Borne de recharge (IRVE) : installation et mise en service à domicile jusqu'à 3,7 kW sur
-  installation existante, vérification du tableau, circuit dédié protégé, essai de charge ;
-  au-delà de 3,7 kW ou si le tableau doit être renforcé, sur devis après examen
-- Domotique et maison connectée : configuration d'ampoules, prises connectées, capteurs,
-  volets et thermostats compatibles, scénarios et horaires, reprise après changement de box
-- Caméras, interphones et capteurs : pose et configuration de caméras intérieures et extérieures,
-  interphones audio et visiophones, détecteurs de présence et capteurs d'ouverture
-- Fourreau télécom bloqué : repérage sur fourreau privatif existant, débouchage simple sans engin
-- Petit bricolage : montage de petits meubles, pose de cadres, tringles et petites étagères,
-  réglage d'équipements TV
-- Téléphones et consoles : modules accessibles selon le modèle ; hors microsoudure, carte mère et pannes complexes.
-- Aide informatique à domicile : prise en main d'ordinateur, tablette ou smartphone,
-  configuration d'imprimante, de box et du Wi-Fi, aide aux sauvegardes et aux logiciels courants
-
-## Tarifs indicatifs (TVA non applicable)
-
-- Électricité, taux horaire : 70 € / h
-- Petit bricolage, taux horaire : 50 € / h
-- Remplacement standard d'une prise ou d'un interrupteur sur point existant : dès 95 € (hors fournitures)
-- Recherche de panne électrique : 135 € forfait jusqu'à 2 h, au-delà 70 € / h au prorata après accord
-- Tableau, mise en sécurité, rénovation, informatique, domotique, IRVE ≤ 3,7 kW, caméras, interphones et capteurs : sur devis
-- Fourreau télécom privatif, repérage du blocage : 169 € jusqu'à 1 h 30
-- Fourreau télécom privatif, repérage et débouchage simple au même passage : 249 € au total jusqu'à 2 h
-- Déplacement : offert jusqu'à 30 km par la route (Bourg-en-Bresse et Mâcon inclus),
-  25 € de 30 à 40 km, 45 € de 40 à 50 km, sur devis au-delà de 50 km
-
-L'établissement du devis est gratuit. Les prix affichés concernent la main-d'œuvre, hors fournitures
-et frais précisés. Le déplacement est offert dans la zone gratuite. Tout supplément est soumis à
-accord écrit préalable.
-
-## Horaires
-
-- Lundi, mardi, jeudi, vendredi : 8 h - 19 h
-- Mercredi, samedi : 8 h - 12 h
-- Dimanche : fermé
-
-## Pages du site
-
-- Accueil : /
-- Tarifs : /tarifs.html
-- Mentions légales : /mentions-legales.html
-- Politique de confidentialité : /politique-confidentialite.html
-- Pages locales : /electricien-bourg-en-bresse.html, /electricien-viriat.html,
-  /electricien-attignat.html, /electricien-montrevel.html, /electricien-jayat.html,
-  /electricien-marsonnas.html, /electricien-polliat.html, /electricien-ceyzeriat.html,
-  /electricien-saint-denis-les-bourg.html, /electricien-macon.html
-
-## Médiation de la consommation
-
-CM2C - Centre de la médiation de la consommation de conciliateurs de justice,
-49 rue de Ponthieu, 75008 Paris - www.cm2c.net
-
-## Contact
-
-- Devis gratuit
-- Réponse sous 24 h ouvrées
-- Téléphone : 06 81 92 40 29
-- E-mail : contact@ungelec.fr
-- WhatsApp : https://wa.me/33681924029
-- Fiche Google Business : https://g.page/r/CTxR1ZUKkInJEBQ
+## Pages
+- [Accueil](https://ungelec.fr/)
+- [Prestations](https://ungelec.fr/services.html)
+- [Électricité générale](https://ungelec.fr/electricite.html)
+- [Dépannage électrique](https://ungelec.fr/depannage-electrique.html)
+- [Rénovation électrique](https://ungelec.fr/renovation-electrique.html)
+- [Tableau électrique](https://ungelec.fr/tableau-electrique.html)
+- [Éclairage intérieur et extérieur](https://ungelec.fr/eclairage.html)
+- [Recharge de véhicule électrique](https://ungelec.fr/recharge-electrique.html)
+- [Domotique et maison connectée](https://ungelec.fr/domotique.html)
+- [Interphones, visiophones et capteurs](https://ungelec.fr/interphone-visiophone.html)
+- [Fourreau télécom bloqué](https://ungelec.fr/fourreau-telecom.html)
+- [Assistance informatique à domicile](https://ungelec.fr/assistance-informatique.html)
+- [Petits travaux et multiservices](https://ungelec.fr/multiservices.html)
+- [Tarifs](https://ungelec.fr/tarifs.html)
+- [Contact](https://ungelec.fr/contact.html)
+- [Zone](https://ungelec.fr/#zone)

@@ -254,3 +254,8 @@
 .cards > a.card h3 { color: var(--ink); }
 .cards > a.card p { color: var(--sub); }
 .cards > a.card .card__more { display: inline-block; margin-top: .85rem; color: var(--blue); font-weight: 650; }
+
+/* Contact : conserver deux colonnes sur ordinateur, une sur mobile. */
+@media (min-width: 62.01rem) {
+  .container.contact-split { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+}
