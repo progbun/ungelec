@@ -32,7 +32,7 @@ VILLES_FOOTER = "".join(
 )
 
 FOOTER = f"""<footer class="footer"><div class="wrap">
-<div><strong>UNGÉLEC</strong><p>Bunly Ung · Malafretaz (01340)</p><p>SIREN 824 533 103 · SIRET 824 533 103 00027</p></div>
+<div><strong>UNGÉLEC</strong><p>Bunly Ung · Malafretaz (01340)</p><div class="footer-qr"><a href="/carte/" aria-label="Ouvrir ma carte de visite numérique"><img src="/carte/qr.svg" width="112" height="112" alt="QR code vers la carte de visite UNGÉLEC"></a><p><strong>Ajoutez-moi à vos contacts</strong><br>Scannez ce code pour partager UNGÉLEC.</p></div><p>SIREN 824 533 103 · SIRET 824 533 103 00027</p></div>
 <div><strong>Contact</strong><p><a href="tel:{TEL}">{TEL_AFFICHE}</a><br><a href="mailto:{MAIL}">{MAIL}</a></p><p>Lun, mar, jeu, ven 8 h–19 h<br>Mer, sam 8 h–12 h</p><a class="btn whatsapp" href="{WHATSAPP}">WhatsApp</a> <a class="btn whatsapp" href="{FACEBOOK}" rel="noopener">Page Facebook</a></div>
 <div><strong>Informations</strong><p><a href="tarifs.html">Tarifs</a><br><a href="index.html#services">Prestations</a><br><a href="mentions-legales.html">Mentions légales</a><br><a href="politique-confidentialite.html">Confidentialité</a></p></div>
 </div></footer>"""
