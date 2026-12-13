@@ -8,20 +8,18 @@
   }).catch(()=>{});
   const addBtn=document.getElementById('add-contact');
   const fallback=document.getElementById('contact-fallback');
-  addBtn.addEventListener('click',async()=>{
-    if(contactFile&&typeof navigator.canShare==='function'&&typeof navigator.share==='function'){
-      try{
-        if(navigator.canShare({files:[contactFile]})){
-          await navigator.share({files:[contactFile],title:'Carte de visite UNGÉLEC'});
-          return;
-        }
-      }catch(err){if(err&&err.name==='AbortError')return;}
-    }
+  addBtn.addEventListener('click',(event)=>{
+    // Retour visible immédiat, même si le partage natif est indisponible ou échoue.
     fallback.hidden=false;
-    addBtn.disabled=true;
+    if(!contactFile||typeof navigator.canShare!=='function'||typeof navigator.share!=='function')return;
+    let can=false;
+    try{can=navigator.canShare({files:[contactFile]});}catch(e){}
+    if(!can)return;
+    event.preventDefault();
+    navigator.share({files:[contactFile],title:'Carte de visite UNGÉLEC'}).catch(()=>{});
   });
-  const text='Voici la carte de visite UNGELEC. Retrouvez et enregistrez ses coordonnées :';
-  const title='Carte de visite UNGELEC';
+  const text='Voici la carte de visite UNGÉLEC. Retrouvez et enregistrez ses coordonnées :';
+  const title='Carte de visite UNGÉLEC';
   const share=document.getElementById('share-card');
   const options=document.getElementById('share-options');
   const status=document.getElementById('share-status');
