@@ -1,6 +1,25 @@
 (()=>{
   'use strict';
   const url='https://ungelec.fr/carte/';
+  // La fiche est chargee des le chargement : le clic reste un geste utilisateur pour le partage natif.
+  let contactFile=null;
+  fetch('contact.vcf').then(r=>r.ok?r.blob():Promise.reject()).then(b=>{
+    contactFile=new File([b],'UNGELEC.vcf',{type:'text/vcard'});
+  }).catch(()=>{});
+  const addBtn=document.getElementById('add-contact');
+  const fallback=document.getElementById('contact-fallback');
+  addBtn.addEventListener('click',async()=>{
+    if(contactFile&&typeof navigator.canShare==='function'&&typeof navigator.share==='function'){
+      try{
+        if(navigator.canShare({files:[contactFile]})){
+          await navigator.share({files:[contactFile],title:'Carte de visite UNGÉLEC'});
+          return;
+        }
+      }catch(err){if(err&&err.name==='AbortError')return;}
+    }
+    fallback.hidden=false;
+    addBtn.disabled=true;
+  });
   const text='Voici la carte de visite UNGELEC. Retrouvez et enregistrez ses coordonnées :';
   const title='Carte de visite UNGELEC';
   const share=document.getElementById('share-card');
