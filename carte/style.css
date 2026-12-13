@@ -4,3 +4,12 @@
 .actions > p{grid-column:1/-1;margin:0}
 .contact-fallback{grid-column:1/-1;border:1px solid var(--line);border-radius:7px;padding:10px 12px;background:#f8f9fa}
 .contact-fallback p{margin:0 0 4px}.contact-fallback p:last-child{margin:0}
+
+.service-shortcuts{margin:0 20px 20px;padding:16px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.service-shortcuts h2{font-size:20px;margin:0 0 4px}
+.service-shortcuts .muted{font-size:13px;margin:0}
+.shortcut-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.shortcut-grid a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:8px 6px;border:1px solid var(--navy);border-radius:6px;text-decoration:none;font-size:14px;font-weight:700;color:var(--navy)}
+.shortcut-grid a:first-child{grid-column:1/-1;background:var(--yellow);border-color:var(--yellow)}
+.service-shortcuts > p:last-child{margin:12px 0 0;font-size:14px}
+@media(max-width:360px){.shortcut-grid{grid-template-columns:1fr}}
