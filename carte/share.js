@@ -8,15 +8,13 @@
   }).catch(()=>{});
   const addBtn=document.getElementById('add-contact');
   const fallback=document.getElementById('contact-fallback');
-  addBtn.addEventListener('click',(event)=>{
-    // Retour visible immédiat, même si le partage natif est indisponible ou échoue.
-    fallback.hidden=false;
+  // Bouton pur : aucun telechargement automatique sur aucune plateforme.
+  addBtn.addEventListener('click',()=>{
+    fallback.hidden=false;                 // retour visible immediat
     if(!contactFile||typeof navigator.canShare!=='function'||typeof navigator.share!=='function')return;
     let can=false;
     try{can=navigator.canShare({files:[contactFile]});}catch(e){}
-    if(!can)return;
-    event.preventDefault();
-    navigator.share({files:[contactFile],title:'Carte de visite UNGÉLEC'}).catch(()=>{});
+    if(can)navigator.share({files:[contactFile],title:'Carte de visite UNGÉLEC'}).catch(()=>{});
   });
   const text='Voici la carte de visite UNGÉLEC. Retrouvez et enregistrez ses coordonnées :';
   const title='Carte de visite UNGÉLEC';
