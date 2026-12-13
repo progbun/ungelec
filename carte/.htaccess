@@ -1,0 +1,7 @@
+# Présenter la fiche au gestionnaire natif si le navigateur le permet.
+<Files "contact.vcf">
+  ForceType text/vcard
+  <IfModule mod_headers.c>
+    Header set Content-Disposition "inline; filename=\"UNGELEC.vcf\""
+  </IfModule>
+</Files>
