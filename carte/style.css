@@ -9,9 +9,16 @@
 .service-shortcuts h2{font-size:20px;margin:0 0 4px}
 .service-shortcuts .muted{font-size:13px;margin:0}
 .shortcut-grid{display:grid;gap:8px;margin-top:12px}
-.shortcut-grid a{position:relative;display:flex;align-items:flex-end;min-height:150px;padding:14px;border-radius:6px;overflow:hidden;background-color:#0f172a;background-position:center;background-size:cover;color:#fff;text-decoration:none;font-weight:800;font-size:17px;line-height:1.2;text-shadow:0 1px 3px rgba(0,0,0,.6)}
-.shortcut-grid a::before{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,20,35,.72) 0%,rgba(8,20,35,0) 60%)}
-.shortcut-grid a span{position:relative;z-index:1}
+.shortcut-grid details{border-radius:6px;overflow:hidden;background:#fff;border:1px solid var(--line)}
+.shortcut-grid summary{position:relative;display:flex;align-items:flex-end;min-height:150px;padding:14px;cursor:pointer;list-style:none;background-color:#0f172a;background-position:center;background-size:cover;color:#fff;text-decoration:none;font-weight:800;font-size:17px;line-height:1.2;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.shortcut-grid summary::-webkit-details-marker{display:none}
+.shortcut-grid summary::before{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,20,35,.72) 0%,rgba(8,20,35,0) 60%)}
+.shortcut-grid summary span{position:relative;z-index:1}
+.svc-content{padding:12px 14px 14px}
+.svc-content ul{list-style:none;margin:0 0 12px;padding:0}
+.svc-content li{position:relative;padding:5px 0 5px 16px;font-size:13px;line-height:1.35;color:var(--navy)}
+.svc-content li::before{content:'';position:absolute;left:0;top:11px;width:8px;height:8px;background:var(--yellow);border-radius:50%}
+.svc-cta{display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:10px;background:var(--yellow);border-radius:6px;color:var(--navy)!important;text-decoration:none;font-weight:800;font-size:14px}
 .svc-electricite{background-image:url(/img/services/electricite-acti9.webp)}
 .svc-irve{background-image:url(/img/services/irve.webp)}
 .svc-domotique{background-image:url(/img/services/domotique.webp)}
