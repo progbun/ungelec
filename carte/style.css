@@ -8,8 +8,15 @@
 .service-shortcuts{margin:0 20px 20px;padding:16px;border:1px solid var(--line);border-radius:8px;background:#fff}
 .service-shortcuts h2{font-size:20px;margin:0 0 4px}
 .service-shortcuts .muted{font-size:13px;margin:0}
-.shortcut-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
-.shortcut-grid a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:8px 6px;border:1px solid var(--navy);border-radius:6px;text-decoration:none;font-size:14px;font-weight:700;color:var(--navy)}
-.shortcut-grid a:first-child{grid-column:1/-1;background:var(--yellow);border-color:var(--yellow)}
+.shortcut-grid{display:grid;gap:8px;margin-top:12px}
+.shortcut-grid a{position:relative;display:flex;align-items:flex-end;min-height:150px;padding:14px;border-radius:6px;overflow:hidden;background-color:#0f172a;background-position:center;background-size:cover;color:#fff;text-decoration:none;font-weight:800;font-size:17px;line-height:1.2;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.shortcut-grid a::before{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,20,35,.72) 0%,rgba(8,20,35,0) 60%)}
+.shortcut-grid a span{position:relative;z-index:1}
+.svc-electricite{background-image:url(/img/services/electricite-acti9.webp)}
+.svc-irve{background-image:url(/img/services/irve.webp)}
+.svc-domotique{background-image:url(/img/services/domotique.webp)}
+.svc-cameras{background-image:url(/img/services/cameras.webp)}
+.svc-fourreau-telecom{background-image:url(/img/services/fourreau-telecom.webp)}
+.svc-informatique{background-image:url(/img/services/informatique.webp)}
+.svc-bricolage{background-image:url(/img/services/bricolage.webp)}
 .service-shortcuts > p:last-child{margin:12px 0 0;font-size:14px}
-@media(max-width:360px){.shortcut-grid{grid-template-columns:1fr}}
