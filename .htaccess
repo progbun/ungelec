@@ -31,6 +31,7 @@ AddType text/plain .txt
   # Anciennes URLs (liens historiques) -> pages actuelles
   RewriteRule ^electricien-bourg\.html$ /electricien-bourg-en-bresse.html [R=301,L]
   RewriteRule ^mentions/?$ /mentions-legales.html [R=301,L]
+  RewriteRule ^nfc\.html$ /carte/ [R=301,L]
   RewriteRule ^(www|site|pages)(/.*)?$ / [R=301,L]
   # Rubrique Conseils retiree (temporaire) : anciennes URLs -> accueil
   RewriteRule ^conseils\.html$ / [R=301,L,NE]
