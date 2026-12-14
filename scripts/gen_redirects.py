@@ -28,6 +28,7 @@ END = "# END redirects-extensionless"
 # Redirections deja gerees par une regle dediee du .htaccess : ne pas inclure
 # dans l'alternation, sinon /nfc ferait /nfc -> /nfc.html -> /carte/ (2 sauts).
 SKIP_STEMS = {"index", "404", "google774b4583880205f7", "nfc"}
+SITE = "https://ungelec.fr"
 RESOURCES = {"sitemap": "sitemap.xml", "robots": "robots.txt", "ai": "ai.txt", "llms": "llms.txt"}
 SPECIAL = {"nfc": "/carte/"}
 
@@ -41,17 +42,21 @@ def build_block() -> str:
     lines = [
         START,
         "# Ne pas editer a la main : relancer scripts/gen_redirects.py.",
-        "# mod_alias (phase de traduction d'URL) passe avant MultiViews : contrairement",
-        "# aux RewriteCond sur %{DOCUMENT_ROOT}, ces regles se declenchent reellement.",
-        "<IfModule mod_alias.c>",
+        "# mod_rewrite (phase de traduction d'URL) : ces regles s'appliquent reellement",
+        "# sur OVH mutualise, contrairement a mod_alias qui y est ignore.",
+        "# MultiViews resout /tarifs vers tarifs.html avant toute redirection : on le",
+        "# coupe ici pour que ces 301 soient les seules reponses possibles.",
+        "Options -MultiViews",
+        "<IfModule mod_rewrite.c>",
+        "  RewriteEngine On",
     ]
     if slugs:
         alt = "|".join(re.escape(s) for s in slugs)
-        lines.append(f"  RedirectMatch 301 ^/({alt})/?$ /$1.html")
+        lines.append(f"  RewriteRule ^({alt})/?$ {SITE}/$1.html [R=301,L]")
     for slug, target in sorted(SPECIAL.items()):
-        lines.append(f"  RedirectMatch 301 ^/{slug}/?$ {target}")
+        lines.append(f"  RewriteRule ^{slug}/?$ {SITE}{target} [R=301,L]")
     for slug, target in sorted(RESOURCES.items()):
-        lines.append(f"  RedirectMatch 301 ^/{slug}/?$ /{target}")
+        lines.append(f"  RewriteRule ^{slug}/?$ {SITE}/{target} [R=301,L]")
     lines.append("</IfModule>")
     lines.append(END)
     return "\n".join(lines)
