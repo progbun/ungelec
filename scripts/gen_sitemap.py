@@ -13,9 +13,19 @@ for p in sorted(root.glob("*.html")):
         continue
     pages.append(p.name)
 
+# Pages d'index de sous-dossier servies en /dossier/ (ex. /carte/) : elles
+# doivent figurer dans le sitemap sous leur URL canonique sans index.html.
+for d in sorted(root.glob("*/index.html")):
+    raw = d.read_text(encoding="utf-8", errors="ignore")[:2000].lower()
+    if "noindex" in raw or d.parent.name in ("node_modules", "scripts", "ops", "test-results"):
+        continue
+    pages.append(d.parent.name + "/")
+
 def prio(name):
-    if name == "index.html":
+    if name in ("index.html", "index.html/"):
         return "1.0"
+    if name.endswith("/index.html") or name == "carte/":
+        return "0.8"
     if name in ("tarifs.html", "conseils.html"):
         return "0.9"
     if name.startswith("electricien-"):
