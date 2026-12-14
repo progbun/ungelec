@@ -21,7 +21,7 @@ AddType text/plain .txt
 
   # /index.html -> /
   RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
-  RewriteRule ^index\.html$ / [R=301,L]
+  RewriteRule ^index\.html$ https://ungelec.fr/ [R=301,L]
 
   # Forcer HTTPS (certificat SSL OVH actif)
   RewriteCond %{HTTPS} !=on
@@ -29,21 +29,21 @@ AddType text/plain .txt
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
 
   # Anciennes URLs (liens historiques) -> pages actuelles
-  RewriteRule ^electricien-bourg\.html$ /electricien-bourg-en-bresse.html [R=301,L]
-  RewriteRule ^mentions/?$ /mentions-legales.html [R=301,L]
-  RewriteRule ^nfc\.html$ /carte/ [R=301,L]
-  RewriteRule ^(www|site|pages)(/.*)?$ / [R=301,L]
+  RewriteRule ^electricien-bourg\.html$ https://ungelec.fr/electricien-bourg-en-bresse.html [R=301,L]
+  RewriteRule ^mentions/?$ https://ungelec.fr/mentions-legales.html [R=301,L]
+  RewriteRule ^nfc\.html$ https://ungelec.fr/carte/ [R=301,L]
+  RewriteRule ^(www|site|pages)(/.*)?$ https://ungelec.fr/ [R=301,L]
   # Rubrique Conseils retiree (temporaire) : anciennes URLs -> accueil
-  RewriteRule ^conseils\.html$ / [R=301,L,NE]
-  RewriteRule ^conseil-(habilitation-electrique|mise-aux-normes|prix-tableau-electrique)\.html$ / [R=301,L,NE]
+  RewriteRule ^conseils\.html$ https://ungelec.fr/ [R=301,L,NE]
+  RewriteRule ^conseil-(habilitation-electrique|mise-aux-normes|prix-tableau-electrique)\.html$ https://ungelec.fr/ [R=301,L,NE]
   # Flux RSS supprime avec la rubrique Conseils : le fichier peut subsister sur l'hebergement
   RewriteRule ^feed\.xml$ / [R=410,L,NE]
 
   # Communes hors secteur (> 50 km) : pages retirées, redirection vers la zone d'intervention
-  RewriteRule ^electricien-amberieu\.html$ /#zone [R=301,L,NE]
-  RewriteRule ^electricien-oyonnax\.html$ /#zone [R=301,L,NE]
-  RewriteRule ^electricien-villefranche\.html$ /#zone [R=301,L,NE]
-  RewriteRule ^electricien-lons-le-saunier\.html$ /#zone [R=301,L,NE]
+  RewriteRule ^electricien-amberieu\.html$ https://ungelec.fr/#zone [R=301,L,NE]
+  RewriteRule ^electricien-oyonnax\.html$ https://ungelec.fr/#zone [R=301,L,NE]
+  RewriteRule ^electricien-villefranche\.html$ https://ungelec.fr/#zone [R=301,L,NE]
+  RewriteRule ^electricien-lons-le-saunier\.html$ https://ungelec.fr/#zone [R=301,L,NE]
 </IfModule>
 
 # BEGIN redirects-extensionless (genere par scripts/gen_redirects.py)
