@@ -32,6 +32,9 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Bloc de redirections a jour
+        run: python scripts/gen_redirects.py --check
+
       - name: Envoi FTP vers OVH
         env:
           OVH_FTP_HOST: ${{ secrets.OVH_FTP_HOST }}
@@ -46,6 +49,17 @@ jobs:
             code=$(curl -s -o /dev/null -w "%{http_code}" "https://ungelec.fr/$page?deploy=${{ github.sha }}")
             echo "$page -> $code"
             test "$code" = "200"
+          done
+
+      - name: Contrôle des 301 sans extension
+        run: |
+          set -e
+          sleep 5
+          for slug in tarifs avis contact services faq electricien-bourg-en-bresse nfc sitemap; do
+            out=$(curl -s -o /dev/null -w "%{http_code} %{redirect_url}" "https://ungelec.fr/$slug?deploy=${{ github.sha }}")
+            code=${out%% *}
+            echo "/$slug -> $out"
+            test "$code" = "301"
           done
 
       - name: Resoumission IndexNow

@@ -38,12 +38,6 @@ AddType text/plain .txt
   RewriteRule ^conseil-(habilitation-electrique|mise-aux-normes|prix-tableau-electrique)\.html$ / [R=301,L,NE]
   # Flux RSS supprime avec la rubrique Conseils : le fichier peut subsister sur l'hebergement
   RewriteRule ^feed\.xml$ / [R=410,L,NE]
-  # Doublons sans extension (/tarifs, /avis…) -> version .html
-  # La condition porte sur DOCUMENT_ROOT + REQUEST_URI : REQUEST_FILENAME est deja
-  # resolu par MultiViews sur OVH, ce qui empechait la regle de se declencher.
-  RewriteCond %{REQUEST_URI} !^/index$
-  RewriteCond %{DOCUMENT_ROOT}%{REQUEST_URI}.html -f
-  RewriteRule ^([^.]+)$ /$1.html [R=301,L]
 
   # Communes hors secteur (> 50 km) : pages retirées, redirection vers la zone d'intervention
   RewriteRule ^electricien-amberieu\.html$ /#zone [R=301,L,NE]
@@ -51,6 +45,21 @@ AddType text/plain .txt
   RewriteRule ^electricien-villefranche\.html$ /#zone [R=301,L,NE]
   RewriteRule ^electricien-lons-le-saunier\.html$ /#zone [R=301,L,NE]
 </IfModule>
+
+# BEGIN redirects-extensionless (genere par scripts/gen_redirects.py)
+# Ne pas editer a la main : relancer scripts/gen_redirects.py.
+# mod_alias (phase de traduction d'URL) passe avant MultiViews : contrairement
+# aux RewriteCond sur %{DOCUMENT_ROOT}, ces regles se declenchent reellement.
+<IfModule mod_alias.c>
+  RedirectMatch 301 ^/(assistance\-informatique|avis|contact|depannage\-electrique|domotique|eclairage|electricien\-attignat|electricien\-bourg\-en\-bresse|electricien\-ceyzeriat|electricien\-jayat|electricien\-macon|electricien\-marsonnas|electricien\-montrevel|electricien\-polliat|electricien\-saint\-denis\-les\-bourg|electricien\-viriat|electricite|faq|fourreau\-telecom|interphone\-visiophone|mentions\-legales|merci|multiservices|politique\-confidentialite|realisations|recharge\-electrique|renovation\-electrique|services|tableau\-electrique|tarifs|zone)/?$ /$1.html
+  RedirectMatch 301 ^/nfc/?$ /carte/
+  RedirectMatch 301 ^/ai/?$ /ai.txt
+  RedirectMatch 301 ^/llms/?$ /llms.txt
+  RedirectMatch 301 ^/robots/?$ /robots.txt
+  RedirectMatch 301 ^/sitemap/?$ /sitemap.xml
+</IfModule>
+# END redirects-extensionless
+
 
 <IfModule mod_headers.c>
   Header always set X-Frame-Options "SAMEORIGIN"
