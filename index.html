@@ -740,6 +740,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 
 <script src="js/travel-map.js"></script>
+<script src="supabase-leads.js"></script>
 <script>
 const heroPhotos = document.getElementById('hero-photos');
 const heroSlides = [...heroPhotos.children];
@@ -999,6 +1000,13 @@ form.addEventListener('submit', event => {
   const data = new FormData(form);
   const fields = [['Prénom','prenom'],['Téléphone','telephone'],['Adresse e-mail','email'],['Commune ou code postal','commune'],['Rue ou quartier du chantier','secteur'],['Prestation','prestation'],['Matériel souhaité','materiel'],['Besoin','besoin'],['Créneau souhaité','creneau'],['Comment avez-vous connu UNGÉLEC ?','origine']];
   const lines = fields.map(([label, name]) => [label, String(data.get(name)).trim()]).filter(([, value]) => value);
+  if (window.ungelecLead) {
+    const lead = Object.fromEntries(fields.map(([, name]) => [name, String(data.get(name) ?? '')]));
+    lead.page = location.hash || '#accueil';
+    lead.referer = document.referrer;
+    lead.user_agent = navigator.userAgent;
+    window.ungelecLead(lead);
+  }
   const message = 'Bonjour UNGÉLEC,\n\n' + lines.map(([label, value]) => label + ' : ' + value).join('\n') + '\n\nMerci.';
   const files = Array.from(form.elements.pieces.files);
   const isWhatsApp = event.submitter?.dataset.quoteChannel === 'whatsapp';
