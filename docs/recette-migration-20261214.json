@@ -1,0 +1,95 @@
+{
+  "date": "2026-12-14",
+  "postgres": "postgresql://postgres:@127.0.0.1:52483/postgres",
+  "checks": [
+    {
+      "check": "creation du schema de reference",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "garde-fou : migration bloquee par la ligne existante non conforme",
+      "ok": true,
+      "detail": "psql:C:/Users/Bunly/ungelec/sql/20261214_demandes_devis_hardening.sql:88: ERROR:  P0001: Migration bloquee : 1 ligne(s) existantes ne satisfont pas les nouvelles contraintes. Lancer sql/20261214_lignes_non_conformes.sql (deplacement vers private.dd_anomalies_20261214) puis relancer cette migration.\nCONTEXT:  PL/pgSQL function inline_code_block line 13 at RAISE\nLOCATION:  exec_stmt_raise, pl_exec.c"
+    },
+    {
+      "check": "pretraitement : ligne vide deplacee vers private.dd_anomalies_20261214",
+      "ok": true,
+      "detail": "lignes deplacees=1"
+    },
+    {
+      "check": "migration appliquee apres pretraitement",
+      "ok": true,
+      "detail": "rc=0 | "
+    },
+    {
+      "check": "migration rejouable (idempotente)",
+      "ok": true,
+      "detail": "psql:C:/Users/Bunly/ungelec/sql/20261214_demandes_devis_hardening.sql:20: NOTICE:  42P06: schema \"private\" already exists, skipping\nLOCATION:  CreateSchemaCommand, schemacmds.c:132\npsql:C:/Users/Bunly/ungelec/sql/20261214_demandes_devis_hardening.sql:32: NOTICE:  42P07: relation \"dd_snapshot_20261214\" already exists, skipping\nLOCATION:  transformCreateStmt, parse_utilcmd.c:207\npsql:C:/Users/Bunly/ungelec/sql/20261214_demandes_devis_hardening.sql:53: NOTICE:  42P07: relation \"dd_snapshot_grants_20261214\" already exists, skipping\nLOCATION:  transformCreateStmt, parse_utilcmd.c:207\npsql:C:/Users/Bunly/ungelec/sql/20261214_demandes_devis_hardening.sql:67: NOTICE:  42P07: relation \"demandes_devis_backup_20261214\" already exists, skipping\nLOCATION:  CreateTableAsRelExists, createas.c:421"
+    },
+    {
+      "check": "20 insertions valides acceptees",
+      "ok": true,
+      "detail": "acceptees=20/20 "
+    },
+    {
+      "check": "20 insertions invalides refusees avec le code attendu",
+      "ok": true,
+      "detail": "20/20 "
+    },
+    {
+      "check": "bornes de longueur = maxlength HTML (4 cas)",
+      "ok": true,
+      "detail": "4/4"
+    },
+    {
+      "check": "deduplication : meme telephone dans la meme tranche de 10 min refuse en 23505",
+      "ok": true,
+      "detail": "premier=0 second=23505"
+    },
+    {
+      "check": "anon : insert autorise",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "anon : select refuse (42501)",
+      "ok": true,
+      "detail": "42501"
+    },
+    {
+      "check": "anon : update refuse (42501)",
+      "ok": true,
+      "detail": "42501"
+    },
+    {
+      "check": "anon : delete refuse (42501)",
+      "ok": true,
+      "detail": "42501"
+    },
+    {
+      "check": "sauvegarde privee : les 3 lignes d'origine sont conservees (2 migrees + 1 deplacee)",
+      "ok": true,
+      "detail": "backup=2 anomalies=1 total=3"
+    },
+    {
+      "check": "anon : pas d'acces a la sauvegarde privee",
+      "ok": true,
+      "detail": "42501"
+    },
+    {
+      "check": "rollback execute",
+      "ok": true,
+      "detail": "rc=0 | "
+    },
+    {
+      "check": "etat apres rollback identique a l'etat initial",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "passed": 17,
+  "total": 17,
+  "before": "{\"columns\" : { \"besoin\" : \"YES\", \"commune\" : \"YES\", \"creneau\" : \"YES\", \"email\" : \"YES\", \"id\" : \"NO\", \"materiel\" : \"YES\", \"origine\" : \"YES\", \"page\" : \"YES\", \"prenom\" : \"YES\", \"prestation\" : \"YES\", \"referer\" : \"YES\", \"secteur\" : \"YES\", \"statut\" : \"YES\", \"telephone\" : \"YES\", \"user_agent\" : \"YES\" }, \"constraints\" : [\"demandes_devis_pkey\"], \"indexes\" : [\"demandes_devis_pkey\"], \"policies\" : [{\"name\" : \"demandes_devis_insert_anon\", \"cmd\" : \"INSERT\", \"roles\" : [\"anon\",\"authenticated\"], \"qual\" : null, \"check\" : \"true\"}], \"rls\" : true, \"grants\" : [\"anon:INSERT\", \"authenticated:INSERT\"]}",
+  "after": "{\"columns\" : { \"besoin\" : \"YES\", \"commune\" : \"YES\", \"creneau\" : \"YES\", \"email\" : \"YES\", \"id\" : \"NO\", \"materiel\" : \"YES\", \"origine\" : \"YES\", \"page\" : \"YES\", \"prenom\" : \"YES\", \"prestation\" : \"YES\", \"referer\" : \"YES\", \"secteur\" : \"YES\", \"statut\" : \"YES\", \"telephone\" : \"YES\", \"user_agent\" : \"YES\" }, \"constraints\" : [\"demandes_devis_pkey\"], \"indexes\" : [\"demandes_devis_pkey\"], \"policies\" : [{\"name\" : \"demandes_devis_insert_anon\", \"cmd\" : \"INSERT\", \"roles\" : [\"anon\",\"authenticated\"], \"qual\" : null, \"check\" : \"true\"}], \"rls\" : true, \"grants\" : [\"anon:INSERT\", \"authenticated:INSERT\"]}"
+}
