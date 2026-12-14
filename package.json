@@ -1,0 +1,22 @@
+{
+  "name": "ungelec",
+  "version": "1.0.0",
+  "description": "",
+  "main": "config.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/progbun/ungelec.git"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/progbun/ungelec/issues"
+  },
+  "homepage": "https://github.com/progbun/ungelec#readme",
+  "devDependencies": {
+    "@playwright/test": "^1.66.0"
+  }
+}
