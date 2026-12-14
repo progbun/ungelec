@@ -21,6 +21,9 @@ for p in sorted(root.glob("*.html")):
     if p.name in skip or (p.name.startswith("google") and p.name.endswith(".html")):
         continue
     raw = p.read_text(encoding="utf-8")
+    # Les stubs noindex (redirections) ne sont pas du contenu : les ignorer.
+    if "noindex" in raw[:2000].lower():
+        continue
     m = re.search(r"<title>(.*?)</title>", raw, re.S|re.I)
     title = html.unescape(m.group(1).strip()) if m else p.name
     text = strip_tags(raw)
