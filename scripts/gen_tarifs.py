@@ -31,8 +31,8 @@ TARIFS = [
     ("Remplacement standard d’une prise ou d’un interrupteur sur point existant", "Dès 95 € (hors fournitures)"),
     ("Recherche de panne électrique", "135 € forfait jusqu’à 2 h"),
     ("Tableau, mise en sécurité, rénovation, informatique, domotique, caméras, interphones et capteurs", "Sur devis"),
-    ("Recharge véhicule électrique : prise renforcée 16 A fournie et posée, tracé de moins de 20 m — protection différentielle type A déjà libre, ou à créer", "500 à 600 € ; 720 à 900 €"),
-    ("Recharge véhicule électrique : borne murale jusqu’à 3,7 kW fournie et posée avec ses protections, tracé de moins de 20 m — pose seule d’une borne fournie par le client", "1 350 à 1 700 € ; 700 à 850 €"),
+    ("Recharge véhicule électrique : prise renforcée 16 A fournie et posée, tracé de moins de 20 m — protection différentielle type A déjà libre, ou à créer", "À partir de 500 € ; À partir de 720 €"),
+    ("Recharge véhicule électrique : borne murale jusqu’à 3,7 kW fournie et posée avec ses protections, tracé de moins de 20 m — pose seule d’une borne fournie par le client", "À partir de 1 350 € ; À partir de 700 €"),
     ("Fourreau télécom privatif : repérage du blocage", "169 € jusqu’à 1 h 30"),
     ("Fourreau télécom privatif : repérage et débouchage simple", "249 € au total jusqu’à 2 h"),
 ]
