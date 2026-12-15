@@ -65,11 +65,12 @@ PRIX_ACTUELS = {
     2: (1100, 1600),
     3: (350, 600),
 }
+# Prix plancher affiche sur le site, calcules par scripts/prix_plancher.py
 PROPOSES = {
-    0: (500, 600),
-    1: (720, 900),
-    2: (1350, 1700),
-    3: (700, 850),
+    0: 600,
+    1: 820,
+    2: 1590,
+    3: 810,
 }
 
 
@@ -95,6 +96,6 @@ if __name__ == "__main__":
         print(f"   prix affiché {a[0]}–{a[1]} € : marge pire cas {m[0]:+.0f} € "
               f"({pct(m[0], a[0]):+.0f} %), meilleur cas {m[1]:+.0f} € ({pct(m[1], a[1]):+.0f} %)")
         p = PROPOSES[i]
-        m2 = marge(p, c)
-        print(f"   prix proposé  {p[0]}–{p[1]} € : marge pire cas {m2[0]:+.0f} € "
-              f"({pct(m2[0], p[0]):+.0f} %), meilleur cas {m2[1]:+.0f} € ({pct(m2[1], p[1]):+.0f} %)\n")
+        m2 = marge((p, p), c)
+        print(f"   prix plancher {p} € : marge pire cas {m2[0]:+.0f} € "
+              f"({pct(m2[0], p):+.0f} %), meilleur cas {m2[1]:+.0f} € ({pct(m2[1], p):+.0f} %)\n")
