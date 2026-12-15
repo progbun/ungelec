@@ -21,9 +21,9 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 DEFAULT_HOST = "ftp.cluster129.hosting.ovh.net"
 DEFAULT_USER = "ungeleo"
 DEFAULT_PASSWORD_FILE = r"C:\Users\Bunly\.agents\secrets\ovh-ftp-ungelec.txt"
-SKIP_SUFFIXES = {".md", ".py", ".pyc"}
+SKIP_SUFFIXES = {".md", ".py", ".pyc", ".sql", ".cjs", ".json"}
 SKIP_NAMES = {".gitignore", "installer_site_vm.sh"}
-SKIP_DIRS = {"scripts", ".github", ".git", "__pycache__"}
+SKIP_DIRS = {"scripts", ".github", ".git", "__pycache__", "sql", "tools", "donnees"}
 
 
 def credentials() -> tuple[str, str, str]:
