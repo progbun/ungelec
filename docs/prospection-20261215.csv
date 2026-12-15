@@ -1,0 +1,13 @@
+segment;nom;ville;telephone;email;source;statut_contact;a_rappeler_le;resultat
+Diagnostic immobilier;BATIMEX;Bourg-en-Bresse;04 74 24 09 32;commercial@batimex.fr;https://batimex.fr/contact;A_APPELER;;
+Diagnostic immobilier;AC Environnement Bourg-en-Bresse;Bourg-en-Bresse;04 74 50 83 87 (a confirmer);contact.ain@ac-environnement.com;https://www.ac-environnement-bourg-en-bresse.com/;A_APPELER;;
+Agence immobiliere;Immobilier Bonjour;16 rue Bourgmayer Bourg-en-Bresse;04 74 23 07 54;via formulaire;https://www.bonjourimmobilier.com/;A_APPELER;;
+Agence immobiliere;GF Immo;Mezeriat / Bourg;sur site;via formulaire;http://www.gfimmo.com/;A_APPELER;;
+Agence immobiliere;Nestenn Bourg-en-Bresse;Bourg-en-Bresse;sur site;via formulaire;https://immobilier-bourg-en-bresse.nestenn.com/;A_APPELER;;
+Agence immobiliere;JMM Immobilier;Bourg-en-Bresse;sur site;via formulaire;https://jmm-immobilier.fr/;A_APPELER;;
+Cuisiniste;Eco Cuisine Bourg;71 rue Amedee Mercier Bourg;numero a confirmer sur page magasin;via formulaire;https://www.ecocuisine.fr/magasins/55-ecocuisine-bourg-en-bresse.html;A_APPELER;;
+Cuisiniste;Aviva Cuisines Bourg;Bourg-en-Bresse;via formulaire;via formulaire;https://www.cuisines-aviva.com/magasins-cuisines/bourg-en-bresse;A_APPELER;;
+Plombier chauffagiste;ALCE;28 route de Bourg Montrevel;sur site;via formulaire;https://ou-plombier.fr/a/alce;A_APPELER;;
+Plombier chauffagiste;Ravier Plomberie;5 rue Ferrachat Montrevel;sur site;via formulaire;https://ou-plombier.fr/a/ravier-plomberie;A_APPELER;;
+Syndic;RCI Regie Centrale Immobiliere;Bourg-en-Bresse;sur site;via formulaire;https://rci69.fr/regie-centrale-immobiliere-bourg-en-bresse/;A_APPELER;;
+Syndic;Foncia Bourg-en-Bresse;Bourg-en-Bresse;sur site;via formulaire;https://fr.foncia.com/syndic-de-copropriete/bourg-en-bresse-01000;A_APPELER;;
