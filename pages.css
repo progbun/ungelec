@@ -279,3 +279,9 @@
 /* Index : lignes d'en-tete de categorie dans l'apercu tarifs */
 .table-frame tr.cat th{background:#eef2f7;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;color:#3c4a5a;padding:.55rem .9rem;border-top:1px solid #d8e0e8}
 .table-frame tr.cat:first-child th{border-top:0}
+.card .svc-alert{margin-top:1rem}
+.card .svc-alert h3{color:#fff;font-size:1.15rem;letter-spacing:-.02em}
+.card .svc-alert p{color:#e0eaf4}
+.card .svc-alert .actions{margin-top:.9rem;gap:.5rem}
+.card .svc-alert .btn{min-height:40px;font-size:.92rem;margin-top:0}
+.card .svc-alert .btn.outline{color:#fff}
