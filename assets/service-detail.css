@@ -42,3 +42,9 @@
 .service-faq[open] > summary { border-bottom: 1px solid #d5dfe8; border-radius: .5rem .5rem 0 0; }
 .service-faq > p { padding: .8rem 1rem 1rem; margin: 0; color: #263b51; line-height: 1.6; }
 @media (max-width: 40rem) { .service-faq > summary { padding: .8rem; } .service-faq > p { padding: .8rem; } }
+
+/* Informations pédagogiques des tuiles : accordéons natifs, sans JS. */
+.service-why{box-sizing:border-box;width:100%;margin:.65rem 0 0;border:1px solid #cbd9e4;border-radius:.5rem;background:#fff;color:#132238;overflow-wrap:anywhere;min-width:0}
+.service-why>summary{display:list-item;list-style-position:inside;cursor:pointer;font-weight:700;line-height:1.45;min-height:44px;padding:.65rem .8rem;box-sizing:border-box;color:#132238;background:transparent;border-radius:.5rem}
+.service-why>summary:hover{background:#f0f5f9}.service-why>summary:focus-visible{outline:2px solid #185a91;outline-offset:2px}.service-why[open]>summary{border-bottom:1px solid #cbd9e4}
+.service-why-body{padding:.75rem .8rem;line-height:1.55}.service-why-body p{margin:0 0 .55rem!important;color:#263b51}.service-why-body p:last-child{margin-bottom:0!important}.service-why-body a{overflow-wrap:anywhere}
