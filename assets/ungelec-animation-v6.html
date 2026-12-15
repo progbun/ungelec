@@ -1,0 +1,728 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,follow"><title>UNGÉLEC — Démonstration interactive</title><style>
+    :root{
+      --navy:#0f294a;
+      --navy-2:#173a60;
+      --sky:#dfe9f3;
+      --line:#d6e0e8;
+      --gold:#ffbf48;
+      --gold-soft:#fff4db;
+      --teal:#0da3a6;
+      --teal-soft:#e8f8f8;
+      --bg:#f4f7fa;
+      --text:#12304a;
+      --muted:#5e7488;
+      --ok:#22b27f;
+      --warn:#ef4444;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0}
+    body{font:15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--text)}
+    button,input,a{font:inherit}
+    button{cursor:pointer}
+    a{color:inherit}
+    button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #c98b19;outline-offset:3px}
+    header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;backdrop-filter:blur(8px)}
+    .top{max-width:1480px;margin:auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+    .brand{display:flex;align-items:center;gap:12px;font-size:23px;font-weight:900;letter-spacing:-.8px}
+    .mark{width:44px;height:44px;border-radius:13px;background:linear-gradient(145deg,#0f294a,#1b4773);display:grid;place-items:center;box-shadow:0 8px 20px #1028402b}
+    .brand small{display:block;font-size:10px;letter-spacing:1.5px;color:var(--muted);font-weight:800}
+    .topnote{font-size:12px;font-weight:700;color:var(--muted)}
+    .wrap{max-width:1480px;margin:auto;padding:30px 24px 36px}
+    .intro{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:18px}
+    .eyebrow{font-size:11px;letter-spacing:1.9px;text-transform:uppercase;font-weight:900;color:#728394}
+    h1{font-size:clamp(29px,4vw,50px);line-height:1.05;letter-spacing:-1.8px;margin:8px 0 10px}
+    .intro p{max-width:720px;margin:0;color:var(--muted)}
+    .intro .count{font-size:13px;font-weight:800;color:#6f7f8d;white-space:nowrap}
+    nav{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-bottom:16px}
+    nav button{display:flex;align-items:center;gap:9px;text-align:left;padding:12px;border:1px solid var(--line);background:#fff;border-radius:12px;color:var(--text);font-weight:800;font-size:13px;min-height:60px;transition:.22s ease}
+    nav button:hover{transform:translateY(-2px);border-color:#9fb0bf;box-shadow:0 8px 18px #10345710}
+    nav button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:0 10px 22px #10284020}
+    nav svg{width:20px;height:20px;flex:0 0 auto;stroke:currentColor}
+    nav button[aria-pressed=true] svg{stroke:var(--gold)}
+    .feature{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(320px,1fr);background:#fff;border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:0 20px 45px #173a5812;min-height:560px}
+    .visual{background:linear-gradient(180deg,#122e4b,#0f294a 46%,#12304c);position:relative;color:#fff;display:flex;flex-direction:column;overflow:hidden}
+    .visual::before,.visual::after{content:"";position:absolute;border-radius:50%;filter:blur(40px);pointer-events:none}
+    .visual::before{width:280px;height:280px;right:-90px;top:-90px;background:#2b6da855}
+    .visual::after{width:220px;height:220px;left:-70px;bottom:-70px;background:#1ab7a920}
+    .visual-head,.visual-foot{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 22px}
+    .visual-head{padding-bottom:8px}
+    .visual-head span{font-size:11px;font-weight:800;letter-spacing:1.2px;color:#bed0df}
+    .pill{font-size:11px;border:1px solid #ffffff29;border-radius:999px;padding:6px 10px;color:#e7eef5;font-weight:800}
+    .stage{position:relative;z-index:1;min-height:350px;display:grid;align-items:center;padding:0 8px}
+    .stage svg{width:100%;height:auto;display:block;max-height:520px}
+    .legend{display:flex;align-items:center;gap:8px;font-size:12px;color:#d8e4ee;font-weight:700}
+    .live-dot{width:8px;height:8px;border-radius:50%;background:#7ae1b4;box-shadow:0 0 16px #7ae1b4a0}
+    .vbuttons{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}
+    .vbuttons button{background:#ffffff10;border:1px solid #ffffff24;color:#eef4f8;border-radius:10px;padding:7px 10px;font-size:12px;font-weight:700}
+    .vbuttons button:hover{background:#ffffff20}
+    .details{padding:26px 28px;display:flex;flex-direction:column;justify-content:center}
+    .category{font-size:11px;letter-spacing:1.4px;text-transform:uppercase;font-weight:900;color:#728394}
+    .details h2{font-size:clamp(24px,2.4vw,35px);line-height:1.1;letter-spacing:-1.2px;margin:8px 0 12px}
+    .details p{margin:0 0 16px;color:var(--muted)}
+    .section-title{font-size:11px;letter-spacing:1.2px;text-transform:uppercase;font-weight:900;color:#718093;margin:2px 0 10px}
+    .modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+    .modes button{padding:10px;border:1px solid var(--line);background:#f8fafb;border-radius:11px;text-align:left;font-size:13px;font-weight:800;line-height:1.25;color:var(--text);transition:.2s ease}
+    .modes button:hover{border-color:#aebdca;background:#fff}
+    .modes button[aria-pressed=true]{background:var(--gold-soft);border-color:#dca03b;color:#7c540e}
+    .sliders{display:grid;gap:12px;margin-top:14px}
+    .control-card{background:#fafcfd;border:1px solid var(--line);border-radius:14px;padding:11px 12px}
+    .control-card label{display:flex;justify-content:space-between;gap:10px;font-size:12px;font-weight:800;color:#425d73;margin-bottom:6px}
+    input[type=range]{width:100%;accent-color:#c88a16}
+    .data-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
+    .mini{background:#f8fafb;border:1px solid var(--line);border-radius:13px;padding:10px 11px}
+    .mini small{display:block;font-size:10px;letter-spacing:1.1px;text-transform:uppercase;color:#768799;font-weight:900}
+    .mini strong{display:block;margin-top:3px;font-size:15px}
+    .readout{margin-top:16px;background:var(--teal-soft);border-left:4px solid var(--teal);border-radius:0 11px 11px 0;padding:12px 14px;min-height:86px}
+    .readout strong{display:block;color:#0d7173;font-size:15px}
+    .readout span{display:block;color:#385863;margin-top:4px;font-size:13px}
+    .ctas{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:16px}
+    .cta{background:var(--navy);color:#fff;text-decoration:none;padding:12px 15px;border-radius:10px;font-size:13px;font-weight:800}
+    .cta:hover{background:#1d446d}
+    .sub{font-size:12px;font-weight:700;color:#587083;text-decoration:none}
+    .foot{display:flex;justify-content:space-between;gap:20px;margin:16px 2px 0;font-size:11px;color:#607187}
+    .foot p{margin:0}
+    .hidden{display:none !important}
+
+    .smooth{transition:all .55s cubic-bezier(.22,1,.36,1);transform-box:fill-box;transform-origin:center}
+    .fade{transition:opacity .55s ease}
+    .flow{stroke-dasharray:5 12;stroke-linecap:round;animation:flow 1s linear infinite}
+    .pulse{animation:pulse 1.8s ease-out infinite;transform-box:fill-box;transform-origin:center}
+    .float{animation:float 3s ease-in-out infinite}
+    .blink{animation:blink 2s ease-in-out infinite}
+    .sway{animation:sway 4s ease-in-out infinite}
+    .scan{animation:scan 2.8s ease-in-out infinite}
+    .shine{animation:shine 2.6s linear infinite}
+    .paused *{animation-play-state:paused !important}
+    @keyframes flow{to{stroke-dashoffset:-34}}
+    @keyframes pulse{0%{opacity:.85;transform:scale(.72)}100%{opacity:0;transform:scale(1.4)}}
+    @keyframes float{50%{transform:translateY(-5px)}}
+    @keyframes blink{50%{opacity:.4}}
+    @keyframes sway{50%{transform:rotate(-2deg)}}
+    @keyframes scan{50%{transform:translateX(34px)}}
+    @keyframes shine{0%{transform:translateX(-80px)}100%{transform:translateX(210px)}}
+    @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none !important;transition:none !important;scroll-behavior:auto !important}}
+    @media (max-width:980px){nav{grid-template-columns:repeat(4,minmax(0,1fr))}.feature{grid-template-columns:1fr}.wrap{padding:24px 16px}.top{padding:12px 16px}.details{padding:24px}.intro .count{display:none}.foot{display:block}.foot p+p{margin-top:6px}}
+    @media (max-width:520px){nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}nav button{min-height:52px;padding:10px;font-size:12px}.topnote{display:none}.brand{font-size:20px}.wrap{padding:18px 10px}.visual-head,.visual-foot{padding:14px}.details{padding:18px}.modes{grid-template-columns:1fr}.data-grid{grid-template-columns:1fr 1fr}}
+
+    .feature{grid-template-columns:minmax(0,2.1fr) minmax(300px,1fr)}
+    .stage{padding:0;min-height:0;margin:auto 0;display:block}
+    .canvas{position:relative;width:100%;aspect-ratio:700/430;isolation:isolate}
+    .canvas svg{position:absolute;inset:0;width:100%;height:100%;max-height:none}
+    .hit{position:absolute;background:transparent;border:1px dashed transparent;border-radius:12px;padding:0;display:flex;align-items:flex-end;justify-content:center;z-index:3;touch-action:manipulation;color:#fff;min-width:32px;min-height:32px;transition:background .2s,border .2s}
+    .hit:hover,.hit:focus-visible{background:#ffbf481c;border-color:#ffcf73;outline:2px solid #ffcf73;outline-offset:1px}
+    .hit span{pointer-events:none;display:inline-flex;align-items:center;gap:4px;max-width:100%;padding:5px 8px;border:1px solid #fff9;border-radius:7px;background:#102840f5;box-shadow:0 3px 9px #07142260;font-weight:850;font-size:clamp(10px,1vw,13px);line-height:1.15;white-space:nowrap;transform:translateY(18%)}
+    .hit span::before{content:'+';display:grid;place-items:center;background:#ffca66;color:#142d46;width:15px;height:15px;border-radius:50%;font-size:12px;flex-shrink:0}
+    .hit[aria-pressed=true] span{background:#124d45;border-color:#8ce4be;color:#e5fff1}.hit[aria-pressed=true] span::before{content:'✓';background:#8ce4be}
+    .hit:active span{transform:translateY(18%) scale(.96)}
+    .visual-foot{padding-top:12px}.visual-head{padding-bottom:12px}.details{justify-content:flex-start}
+    .scene-help{padding:0 22px 12px;font-size:12px;color:#c0d3e2;position:relative;z-index:1}
+    .paused .smooth,.paused .fade{transition:none!important}
+    @media(max-width:980px){.feature{grid-template-columns:1fr}.canvas{max-width:820px;margin:auto}.hit span{font-size:clamp(9px,2.2vw,12px)}}
+    @media(max-width:520px){header{position:static}.hit{border-radius:6px;min-width:32px;min-height:34px}.hit span{padding:4px 5px;font-size:10px;gap:3px}.hit span::before{width:12px;height:12px;font-size:10px}.scene-help{padding:0 14px 10px}.visual-head span{font-size:10px}.details{padding:18px}}
+  
+
+body{background:transparent;padding:2px;overflow-x:hidden}.feature{grid-template-columns:minmax(0,1.65fr) minmax(290px,1fr);min-height:0;box-shadow:none}.visual{justify-content:center;min-width:0}.details{padding:24px;min-width:0}.details h2{font-size:25px}.simulation-note{font-size:12px;color:#65798b;margin:10px 0 0}.canvas{max-width:100%}@media(max-width:850px){.feature{grid-template-columns:1fr}}@media(max-width:520px){.details{padding:18px}.details h2{font-size:22px}}
+</style></head><body><section aria-label="Démonstration interactive" class="feature">
+    <div class="visual">
+      <div class="visual-head">
+        <span>EXPÉRIENCE INTERACTIVE · CLIQUEZ SUR LES OBJETS</span>
+        
+      </div>
+      <div class="stage" id="stage"></div><div class="scene-help">Les repères + indiquent les zones interactives. Cliquez ou touchez un équipement.</div>
+      <div class="visual-foot">
+        <div class="legend"><span class="live-dot"></span><span id="sceneLegend">Animation métier</span></div>
+        <div class="vbuttons">
+          <button id="demoBtn" aria-pressed="false">▶ Démo</button>
+          <button id="pauseBtn" aria-pressed="false">Ⅱ Pause</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="details">
+      <div class="category" id="category"></div>
+      <h2 id="title"></h2>
+      <p id="desc"></p>
+
+      <div class="section-title">Scénarios et réglages</div>
+      <div class="modes" id="modes"></div>
+
+      <div class="sliders" id="controls"></div>
+      <div class="data-grid" id="miniStats"></div>
+
+      <div class="readout" aria-live="polite" role="status">
+        <strong id="resultTitle"></strong>
+        <span id="resultDesc"></span>
+      </div>
+
+      <div class="ctas">
+        <a class="cta" id="pageLink" target="_blank" rel="noopener">Parlons de votre projet</a>
+        <a class="sub" href="https://ungelec.fr/contact.html" target="_blank" rel="noopener">Contacter UNGÉLEC</a>
+      </div>
+    </div>
+  </section><p class="simulation-note">Illustration interactive fictive, non contractuelle. Aucune commande réelle d’équipement.</p><script>
+const $ = (id)=>document.getElementById(id);
+const setText=(id,v)=>{const e=$(id); if(e) e.textContent=v;};
+const setAttr=(id,n,v)=>{const e=$(id); if(e) e.setAttribute(n,v);};
+const setOpacity=(id,v)=>{const e=$(id); if(e) e.style.opacity=v;};
+const setFill=(id,v)=>{const e=$(id); if(e) e.setAttribute('fill',v);};
+const setHTML=(id,v)=>{const e=$(id); if(e) e.innerHTML=v;};
+const toggleClass=(id,c,on)=>{const e=$(id); if(e) e.classList.toggle(c,on);};
+
+let evNightOn=false; let pageIndex=0, modeIndex=0, autoTimer=null, chargeTimer=null, demoOn=false, paused=false;
+let elecBrightness=82, elecKelvin=0, multiCompare=55, evCharge=24;
+
+const icons=[
+  'M12 3v5m0 8v5M5 12h5m4 0h5M7.8 7.8l3.2 3.2m2 2 3.2 3.2M16.2 7.8 13 11m-2 2-3.2 3.2',
+  'M7 7h10v10H7zM5 10h2m10 0h2m-7 7v2m0-16v2',
+  'M4 12 12 5l8 7v7H4zm5 7v-5h6v5',
+  'M7 13V8a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v5M5 21h14M9 17h6',
+  'M4 17h16M7 17v3m10-3v3M6 12l4-4 3 3 5-5',
+  'M12 5a4 4 0 0 1 4 4v6H8V9a4 4 0 0 1 4-4Zm-7 14h14',
+  'M3 12h18M8 7h8m-8 10h8'
+];
+
+const pages=[
+  {
+    key:'electricite',
+    name:'Électricité',
+    title:'Éclairage, prises et rénovation : votre maison prend vie',
+    desc:'Essayez les spots, la télévision, l’éclairage extérieur et les ambiances. Le tableau est une illustration des protections, sans manipulation électrique réelle.',
+    legend:'Maison interactive',
+    modes:['Maison éclairée','Ambiance cosy','Éclairage extérieur','Tout éteint'],
+    results:[
+      ['Un éclairage à votre goût','Essayez directement les équipements et ajustez la luminosité ou la teinte des spots.'],
+      ['Ambiance chaleureuse','Une lumière chaude et douce transforme la pièce de vie.'],
+      ['Extérieur mis en valeur','L’éclairage de façade accompagne les accès et les espaces extérieurs.'],
+      ['Ambiance éteinte','Les équipements illustrés sont à l’arrêt.']
+    ],
+    sliders:[
+      {type:'brightness', label:'Intensité LED', min:0, max:100, step:1},
+      {type:'kelvin', label:'Température', min:0, max:2, step:1}
+    ]
+  },
+  {
+    key:'recharge-electrique',
+    name:'Recharge IRVE',
+    title:'Garage résidentiel, borne murale et suivi de charge',
+    desc:'Découvrez le branchement et suivez la progression de la batterie dans cette simulation accélérée.',
+    legend:'Recharge et autonomie',
+    modes:['En attente','Charge active','Charge terminée','Mode nuit'],
+    results:[
+      ['Prêt à brancher', 'Le véhicule est stationné et la borne est disponible pour démarrer la recharge.'],
+      ['Recharge en cours', 'Le flux d’énergie circule de la borne vers le véhicule et la batterie monte progressivement.'],
+      ['Recharge terminée', 'La session est finalisée : batterie pleine et borne revenue en veille.'],
+      ['Confort visuel nocturne', 'La scène passe en ambiance du soir pour valoriser l’installation dans un garage ou un carport.']
+    ],
+    sliders:[]
+  },
+  {
+    key:'domotique',
+    name:'Domotique',
+    title:'Maison connectée, volets motorisés et scénarios de vie',
+    desc:'Explorez les usages : éclairage, volets, chauffage et scénarios.',
+    legend:'Scénarios connectés',
+    modes:['Matin','Soirée','Nuit','Départ'],
+    results:[
+      ['Ouverture du matin', 'Les volets s’ouvrent, la maison se réveille et les fonctions utiles se préparent.'],
+      ['Confort du soir', 'L’éclairage intérieur se met en scène pour illustrer les ambiances automatiques.'],
+      ['Sécurisation nocturne', 'Les volets se ferment et les éclairages passent en mode veille.'],
+      ['Maison en absence', 'Les automatismes limitent les consommations et renforcent la sécurité lors du départ.']
+    ],
+    sliders:[]
+  },
+  {
+    key:'interphone-visiophone',
+    name:'Visiophone',
+    title:'Appel visiteur, écran intérieur et ouverture du portail',
+    desc:'Découvrez la platine extérieure, le moniteur intérieur et la commande du portail.',
+    legend:'Accueil et contrôle d’accès',
+    modes:['Veille','Appel entrant','Ouverture portail','Communication établie'],
+    results:[
+      ['Système prêt', 'La platine, le moniteur et le portail sont au repos, prêts à recevoir un visiteur.'],
+      ['Visiteur détecté', 'La sonnerie déclenche l’affichage intérieur et attire l’attention du client.'],
+      ['Accès commandé', 'Le portail s’ouvre pour illustrer la commande à distance depuis le moniteur.'],
+      ['Dialogue actif', 'La communication audio/vidéo est engagée pour montrer le fonctionnement global.']
+    ],
+    sliders:[]
+  },
+  {
+    key:'fourreau-telecom',
+    name:'Fourreau télécom',
+    title:'Localisation, blocage et remise en passage du fourreau',
+    desc:'Découvrez les états possibles du fourreau et les résultats d’une intervention.',
+    legend:'Repérage et débouchage',
+    modes:['Passage libre','Blocage détecté','Repérage en surface','Passage rétabli'],
+    results:[
+      ['Conduit accessible', 'L’aiguille ou le passage fibre chemine normalement dans le fourreau.'],
+      ['Obstacle identifié', 'Le blocage apparaît dans la coupe pour rendre compréhensible la panne au client.'],
+      ['Zone repérée', 'La localisation en surface est matérialisée pour préparer une intervention ciblée.'],
+      ['Continuité retrouvée', 'Le cheminement est de nouveau libre après l’action de débouchage.']
+    ],
+    sliders:[]
+  },
+  {
+    key:'assistance-informatique',
+    name:'Assistance informatique',
+    title:'Réseau domestique, Wi‑Fi, imprimante et dépannage',
+    desc:'Visualisez les connexions entre vos appareils.',
+    legend:'Réseau et périphériques',
+    modes:['Panne réseau','Connexion instable','Réseau rétabli','Optimisation'],
+    results:[
+      ['Diagnostic en cours', 'Les équipements sont visibles mais l’échange réseau est interrompu.'],
+      ['Signal fragile', 'La connectivité revient partiellement mais reste instable.'],
+      ['Connexion retrouvée', 'La box, le PC, le téléphone et l’imprimante échangent à nouveau correctement.'],
+      ['Installation optimisée', 'Le réseau est stabilisé et les équipements sont prêts pour un usage quotidien.']
+    ],
+    sliders:[]
+  },
+  {
+    key:'multiservices',
+    name:'Multiservices',
+    title:'Pose TV murale et comparaison avant / après',
+    desc:'Comparez différentes finitions de pose dans le salon.',
+    legend:'Avant / après pose',
+    modes:['Avant / après','Version goulotte','Version encastrée','Finition premium'],
+    results:[
+      ['Comparaison directe', 'Le curseur compare un téléviseur sur meuble à une installation murale avec câbles masqués.'],
+      ['Solution discrète', 'La goulotte est montrée comme une solution propre lorsque l’encastrement n’est pas possible.'],
+      ['Câbles invisibles', 'Le passage encastré met l’accent sur une finition sobre et haut de gamme.'],
+      ['Mise en scène valorisante', 'Le salon complet aide à projeter le résultat final chez le client.']
+    ],
+    sliders:[{type:'compare', label:'Comparateur avant / après', min:0, max:100, step:1}]
+  }
+];
+
+function defs(){return `
+<defs>
+  <linearGradient id="bg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#173a60"/><stop offset="1" stop-color="#0f294a"/></linearGradient>
+  <linearGradient id="screen" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#20476b"/><stop offset="1" stop-color="#0a1b2c"/></linearGradient>
+  <linearGradient id="wall" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f6f3eb"/><stop offset="1" stop-color="#e9e3d8"/></linearGradient>
+  <linearGradient id="floor" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#9f876a"/><stop offset="1" stop-color="#6f5843"/></linearGradient>
+  <linearGradient id="wood" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#ad9073"/><stop offset="1" stop-color="#785f48"/></linearGradient>
+  <linearGradient id="garage" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#e8edf1"/><stop offset="1" stop-color="#cfd9e1"/></linearGradient>
+  <linearGradient id="windowSky" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#b6dbff"/><stop offset="1" stop-color="#ecf6ff"/></linearGradient>
+  <linearGradient id="beamGrad" x1="0" x2="0" y1="0" y2="1"><stop id="beamTop" offset="0" stop-color="#ffcf73" stop-opacity=".95"/><stop id="beamBottom" offset="1" stop-color="#ffcf73" stop-opacity="0"/></linearGradient>
+  <clipPath id="compareClip"><rect id="compareRect" x="0" y="0" width="385" height="430"/></clipPath>
+</defs>`;}
+function rect(x,y,w,h,fill,rx=0,stroke='',sw=''){return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${fill}" ${stroke?`stroke="${stroke}" stroke-width="${sw||1}"`:''}/>`}
+function circle(x,y,r,fill,stroke='',sw=''){return `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" ${stroke?`stroke="${stroke}" stroke-width="${sw||1}"`:''}/>`}
+function ell(x,y,rx,ry,fill,stroke='',sw=''){return `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${fill}" ${stroke?`stroke="${stroke}" stroke-width="${sw||1}"`:''}/>`}
+function line(x1,y1,x2,y2,stroke,w,d=''){return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${stroke}" stroke-width="${w}" ${d?`stroke-dasharray="${d}"`:''}/>`}
+function path(d,fill='none',stroke='',sw='',extra=''){return `<path d="${d}" fill="${fill}" ${stroke?`stroke="${stroke}" stroke-width="${sw||1}"`:''} ${extra}/>`}
+function poly(points,fill,stroke='',sw=''){return `<polygon points="${points}" fill="${fill}" ${stroke?`stroke="${stroke}" stroke-width="${sw||1}"`:''}/>`}
+function text(x,y,t,fill='#fff',size=11,weight=700,anchor='middle'){return `<text x="${x}" y="${y}" fill="${fill}" font-size="${size}" font-weight="${weight}" text-anchor="${anchor}" font-family="system-ui,sans-serif">${t}</text>`}
+function card(x,y,w,h,title,body,accent='#ffffff20'){return `${rect(x,y,w,h,'#ffffff11',10,'#ffffff22',1)}${rect(x,y,w,6,accent,10)}${text(x+12,y+19,title,'#bfd0df',10,800,'start')}${text(x+12,y+39,body,'#fff',14,800,'start')}`}
+function shadow(cx,cy,rx,ry,opacity=.18){return `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="#091725" opacity="${opacity}"/>`}
+function plant(x,y){return `<g class="sway">${rect(x-12,y,24,52,'#7e644d',3)}${path(`M${x} ${y}c-15-30-11-48 3-65`, 'none','#65be84',6)}${path(`M${x} ${y-7}c14-21 17-37 7-56`,'none','#5ab576',6)}${path(`M${x-1} ${y-15}c-16-16-23-26-22-41`,'none','#77c58d',6)}</g>`}
+function windowShape(x,y,w,h){return `<g>${rect(x,y,w,h,'#dfeaf5',5,'#ebf4ff',2)}${rect(x+4,y+4,w-8,h-8,'url(#windowSky)',4)}${line(x+w/2,y+5,x+w/2,y+h-5,'#eaf2fb',2)}${line(x+5,y+h/2,x+w-5,y+h/2,'#eaf2fb',2)}</g>`}
+function car(x,y,color='#eaeff4'){return `<g>${shadow(x,y+54,128,18,.15)}${poly(`${x-118},${y+15} ${x-78},${y-18} ${x+37},${y-26} ${x+102},${y+6} ${x+120},${y+30} ${x+110},${y+52} ${x-98},${y+52} ${x-118},${y+40}`,color,'#9cadb8',2)}${poly(`${x-68},${y-14} ${x-6},${y-22} ${x+40},${y-21} ${x+84},${y+4} ${x-94},${y+4}`,'#b5d1e8')} ${circle(x-69,y+51,25,'#1c2933')}${circle(x+74,y+51,25,'#1c2933')}${circle(x-69,y+51,12,'#c9d3da')}${circle(x+74,y+51,12,'#c9d3da')}${path(`M${x-107} ${y+26}h26m148 0h28`,'none','#fff',3)}${circle(x+109,y+20,5,'#ffbf48')}${circle(x-111,y+20,5,'#e7f3ff')}${rect(x-14,y-15,48,14,'#6a8aa4',3)}</g>`}
+
+function electricScene(){return `${defs()}
+<defs><linearGradient id="eWall" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e8e4da"/><stop offset="1" stop-color="#b5b5af"/></linearGradient><linearGradient id="eSide"><stop stop-color="#b4b8b2"/><stop offset="1" stop-color="#7c8e96"/></linearGradient><radialGradient id="eGlow"><stop stop-color="#ffd07b" stop-opacity=".85"/><stop offset="1" stop-color="#ffcf73" stop-opacity="0"/></radialGradient><pattern id="ePlanks" width="48" height="18" patternUnits="userSpaceOnUse" patternTransform="skewX(-35)"><path d="M0 0H48M0 0V18" stroke="#503e2e" opacity=".22" fill="none"/></pattern></defs>
+${rect(0,0,700,430,'url(#bg)')}
+${shadow(346,393,300,23,.32)}
+${poly('42,309 498,309 654,363 195,409','url(#wood)','#c1a17f',1)}${poly('42,309 498,309 654,363 195,409','url(#ePlanks)')}
+${poly('42,95 498,95 498,309 42,309','url(#eWall)','#e9eee9',1)}${poly('498,95 654,148 654,363 498,309','url(#eSide)','#d4e0df',1)}
+${poly('42,95 498,95 654,148 198,148','#f7f2e7','#f4f6f7',1)}
+${poly('42,300 498,300 654,354 654,363 498,309 42,309','#e1dfd5')}
+${rect(66,162,100,98,'#e7ebea',3,'#fff',3)}${rect(73,169,86,84,'#34536a',2)}${path('M116 169V253M73 210H159','none','#d5e0e5',3)}${circle(93,187,11,'#ffdea2')}
+${rect(252,183,124,77,'#152c40',5,'#617883',2)}<rect id="eScreen" x="258" y="189" width="112" height="65" rx="3" fill="url(#screen)" class="fade"/><g id="eTVContent" class="fade">${poly('259,244 290,212 314,230 340,202 369,244','#537e8b')}${circle(347,207,8,'#fbd08b')}${rect(260,244,108,8,'#6d9d9a')}</g>
+${rect(236,279,156,25,'#77624e',3)}${rect(232,274,164,9,'#bba181',2)}${line(285,280,285,302,'#544635',1)}${line(341,280,341,302,'#544635',1)}
+${ell(229,345,102,25,'#b8b5a3')}${ell(229,345,87,20,'#d7cdb5')}
+${poly('69,278 145,278 185,297 109,298','#a6b0ae')}${poly('69,278 109,298 109,336 69,316','#6f888a')}${poly('109,298 185,297 185,336 109,336','#819b9b')}${rect(78,274,67,16,'#c7cecb',5)}${poly('78,288 143,287 176,303 113,304','#bac9c6')}
+${poly('196,304 253,304 278,320 221,320','#b39978')}${path('M202 305v28M269 320v17M223 319v20','none','#765d45',3)}${rect(215,307,23,5,'#ece8db',2)}
+${plant(455,252)}
+${rect(404,266,25,30,'#f7f8f6',4,'#adb9b8',1)}${circle(416,279,7,'#c6cdcb')}${circle(413,279,1.8,'#263b47')}${circle(420,279,1.8,'#263b47')}
+${rect(445,181,24,36,'#eff2ee',4,'#a4b1b2',1)}${rect(451,186,12,25,'#d1d9d6',2)}<circle id="eSwitchLed" cx="457" cy="205" r="3" fill="#3bbc96"/>
+${poly('518,182 568,199 568,329 518,312','#677d86')}${poly('525,190 560,202 560,323 525,311','#96adb0')}${circle(552,264,3,'#e1cda8')}
+${poly('591,190 617,199 617,251 591,242','#334b5b')}${poly('596,201 612,207 612,233 596,227','#ecd39b')}
+<g id="eExterior" class="fade">${ell(603,246,48,72,'url(#eGlow)')}${poly('597,234 612,239 648,327 574,303','#ffd28b40')}</g>
+<g id="eBeams" class="fade">${[113,223,333,443].map((x,i)=>poly(`${x-8},112 ${x+8},112 ${x+54},304 ${x-52},304`,'url(#beamGrad)')).join('')}</g>
+${[113,223,333,443].map((x,i)=>`<ellipse id="eSpot${i}" cx="${x}" cy="112" rx="12" ry="4.5" fill="#ffe4a0" stroke="#b6b9b4" stroke-width="1"/>`).join('')}
+${rect(18,18,164,51,'#102840',10,'#45627b',1)}${text(31,35,'AMBIANCE INTÉRIEURE','#b8cedf',9,800,'start')}<text id="eSceneK" x="31" y="55" fill="#fff" font-size="14" font-weight="800">2700 K · 82 %</text>
+${rect(515,18,167,51,'#102840',10,'#45627b',1)}${text(528,35,'INSTALLATION','#b8cedf',9,800,'start')}${text(528,55,'Protections adaptées','#fff',12,800,'start')}
+${rect(19,342,112,65,'#edf2f2',8,'#b9c9cf',1)}${rect(25,349,100,12,'#233c52',3)}${text(75,358,'TABLEAU','#fff',8,800)}${[30,53,76,99].map((x,i)=>rect(x,366,20,30,'#fff',3,'#b3c2c8',1)+rect(x+5,376,10,9,'#263e50',2)).join('')}
+<rect id="eRoomShade" x="42" y="151" width="456" height="158" fill="#10243f" opacity="0" pointer-events="none"/>
+`;}
+
+function irveScene(){return `${defs()}
+<defs><linearGradient id="carPaint" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f9fcff"/><stop offset=".42" stop-color="#afcbd8"/><stop offset=".61" stop-color="#e4edf0"/><stop offset="1" stop-color="#7896a7"/></linearGradient><linearGradient id="glass" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#9bc0cd"/><stop offset=".5" stop-color="#35566b"/><stop offset="1" stop-color="#182f44"/></linearGradient><linearGradient id="concrete" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#b5c3cb"/><stop offset="1" stop-color="#728b98"/></linearGradient><linearGradient id="garageSide"><stop stop-color="#a9b5b8"/><stop offset="1" stop-color="#70818a"/></linearGradient><radialGradient id="headGlow"><stop stop-color="#e8fbff" stop-opacity=".8"/><stop offset="1" stop-color="#d8f4ff" stop-opacity="0"/></radialGradient></defs>
+${rect(0,0,700,430,'url(#bg)')}
+${poly('28,326 527,326 680,390 168,414','url(#concrete)','#8aa0aa',1)}
+${poly('28,326 527,326 527,104 28,104','#dce2e1')}${poly('527,104 680,164 680,390 527,326','url(#garageSide)')}
+${poly('28,104 527,104 680,164 181,164','#e9eded')}
+${poly('28,104 527,104 680,164 665,180 515,122 28,122','#f9faf7')}
+${path('M28 326h499l153 64M110 326l156 71M250 326l151 64M390 326l151 64','none','#5a7584',1)}
+${rect(52,151,154,144,'#abb8bd',4,'#e8eded',3)}${Array.from({length:7},(_,i)=>line(55,166+i*19,203,166+i*19,'#748b97',1)).join('')}
+${rect(232,150,119,63,'#7c909c',3)}${rect(236,154,111,55,'url(#glass)',2)}${line(291,155,291,209,'#d7e3e3',3)}
+${rect(397,152,96,59,'#bec9c8',3)}${[0,1,2,3].map(i=>line(405,163+i*12,485,163+i*12,'#8a9fa5',2)).join('')}
+${poly('542,179 652,223 652,312 542,268','#d0d7d4')}${poly('550,188 642,225 642,301 550,263','url(#glass)')}${line(597,207,597,282,'#c7d8d8',3)}
+${rect(258,126,126,7,'#f8f6df',3)}${ell(321,138,88,10,'#ffffff25')}
+${shadow(420,354,222,21,.36)}
+<!-- automotive silhouette, front to right -->
+<g><path d="M210 297 Q211 277 231 267 L289 251 330 216 Q349 199 387 198 L449 201 Q485 203 510 226 L547 254 594 263 Q619 269 633 289 L638 319 Q636 340 615 344 L227 344 Q208 340 207 321Z" fill="url(#carPaint)" stroke="#5d788a" stroke-width="2"/>
+<path d="M302 250L341 219Q355 209 383 209L448 212Q477 214 499 235L519 251Z" fill="url(#glass)" stroke="#526e7c" stroke-width="1.5"/>
+<path d="M385 210L381 251M453 214L465 251" stroke="#1c364a" stroke-width="5"/><path d="M317 247l29-25q14-9 33-10" fill="none" stroke="#cce5eb" stroke-width="3" opacity=".8"/>
+<path d="M381 257v47m84-47 8 45M230 301Q421 286 614 301" fill="none" stroke="#7894a4" stroke-width="1.5"/><path d="M249 271Q425 260 590 275" fill="none" stroke="#fff" stroke-width="3" opacity=".75"/>
+${rect(349,267,25,5,'#557180',2)}${rect(435,267,25,5,'#557180',2)}
+${poly('522,248 547,247 555,254 545,261 523,257','#7f9fab','#507080',1)}
+${path('M601 276q20 2 28 14l-25 1-13-7Z','#e7fbff','#6c93a2',1)}${path('M213 283l25-9 8 5-9 12-24 4Z','#c74945')}
+${path('M600 318h34l-6 13h-35Z','#263e4d')}${path('M216 324h418','none','#4f6b7b',4)}
+${[282,557].map(x=>`${circle(x,335,36,'#1b2832','#596b75',2)}${circle(x,335,23,'#a8b7be','#384c59',2)}${Array.from({length:5},(_,i)=>`<g transform="rotate(${i*72} ${x} 335)">${poly(`${x-3},331 ${x-10},315 ${x+2},314 ${x+5},332`,'#536e7e')}</g>`).join('')}${circle(x,335,7,'#dce4e5')}`).join('')}
+${rect(248,263,18,14,'#688897',3,'#e7f2f4',1)}<circle id="evPort" cx="257" cy="270" r="4" fill="#7a8a91"/>
+</g>
+<!-- wallbox and cable -->
+${rect(94,172,78,101,'#839ba7',12)}${rect(87,165,78,101,'#f2f5f5',12,'#bdc9cd',2)}${rect(101,179,50,54,'#18394e',9)}${path('M126 187l-10 15h9l-5 13 16-18h-10z','#ffcf73')}
+<circle id="evLed" cx="126" cy="245" r="5" fill="#7ce2c0"/>
+<g id="evCable" class="fade" opacity="0">${path('M126 266 C126 355 190 365 204 312 S227 270 257 270','none','#233645',7,'stroke-linecap="round"')}${path('M126 266 C126 355 190 365 204 312 S227 270 257 270','none','#7ce2c0',3,'id="evEnergy" class="flow fade"')}${rect(245,264,16,12,'#263b4a',4)}</g>
+<g id="evIdleCable" class="fade">${path('M126 266 C126 309 173 321 172 273 L172 244','none','#324958',6,'stroke-linecap="round"')}${rect(165,235,14,20,'#253b49',3)}</g>
+<g id="evNight" class="fade" opacity="0" pointer-events="none">${rect(28,104,499,222,'#112b4d65')}${poly('527,104 680,164 680,390 527,326','#10284465')}${ell(628,286,61,24,'url(#headGlow)')}${rect(258,126,126,7,'#fff2c7',3)}</g>
+${rect(414,22,260,65,'#102840',12,'#50718a',1)}${text(430,41,'BATTERIE • SIMULATION ACCÉLÉRÉE','#bfd0df',10,800,'start')}${rect(431,51,121,22,'none',5,'#dbe9ef',2)}${rect(553,57,5,10,'#dbe9ef',1)}<rect id="evChargeBar" x="435" y="55" width="27" height="14" rx="3" fill="#7ce2c0" class="smooth"/><text id="evPct" x="608" y="69" text-anchor="middle" fill="#fff" font-size="21" font-weight="800">24 %</text>
+${text(38,42,'RECHARGE À DOMICILE','#e1edf4',14,800,'start')}${text(38,60,'Garage • borne • véhicule','#a9c5d6',11,650,'start')}
+${text(350,411,'Illustration de principe • puissance et durée selon installation et véhicule','#e2edf4',10,650)}`;}
+
+function domotiqueScene(){return `${defs()}
+<defs><linearGradient id="dSky" x1="0" y1="0" x2="0" y2="1"><stop id="skyTop" stop-color="#84b7d0"/><stop id="skyBottom" offset="1" stop-color="#e2e8de"/></linearGradient><linearGradient id="dRoof" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b97856"/><stop offset="1" stop-color="#704d43"/></linearGradient><pattern id="roofTile" width="20" height="10" patternUnits="userSpaceOnUse" patternTransform="skewX(-18)"><path d="M0 0H20M0 0V10M10 5V10" stroke="#573d37" opacity=".35" fill="none"/></pattern><pattern id="shutterSlats" width="8" height="6" patternUnits="userSpaceOnUse"><rect width="8" height="6" fill="#455765"/><path d="M0 1h8" stroke="#81919a" stroke-width="1"/></pattern><linearGradient id="dGlass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b8d5df"/><stop offset="1" stop-color="#385b70"/></linearGradient><radialGradient id="lampGlow"><stop stop-color="#ffd384" stop-opacity=".8"/><stop offset="1" stop-color="#ffd384" stop-opacity="0"/></radialGradient></defs>
+${rect(0,0,700,430,'url(#bg)')}${rect(24,16,652,389,'url(#dSky)',18)}
+${path('M24 226Q107 149 194 216T380 210T565 188T676 219V405H24Z','#71988b')}${path('M24 247Q164 211 300 247T676 243V405H24Z','#91ae80')}
+<g id="sunGroup">${circle(78,66,23,'#fff2c1')}${circle(78,66,30,'#fff4c328')}</g><g id="moonGroup" opacity="0" class="fade">${circle(606,57,21,'#fff5d5')}${circle(615,50,20,'#2c415f')}</g>
+${poly('69,338 483,338 642,385 221,411','#a6b28b')}${poly('131,339 294,339 425,403 261,403','#c4bcaa')}${poly('443,337 522,337 639,385 560,385','#c5c6b7')}
+${shadow(360,348,236,22,.20)}
+<!-- contemporary Bresse house: facade + side, aligned eaves -->
+${poly('132,154 476,154 476,340 132,340','#f3eee1','#d1c6b8',1)}${poly('476,154 598,201 598,373 476,340','#b7b7ab','#a3aa9f',1)}
+${poly('132,340 476,340 598,373 598,380 476,350 132,350','#8c9389')}
+${poly('113,156 294,60 496,156','#815345')}${poly('113,156 294,60 496,156 488,165 124,165','#9b644e')}
+${poly('294,60 417,105 620,201 496,156','url(#dRoof)','#735145',1)}${poly('294,60 417,105 620,201 496,156','url(#roofTile)')}${poly('113,156 294,60 496,156 488,165 124,165','url(#roofTile)')}
+${poly('480,155 620,201 609,209 476,164','#67504a')}${path('M114 159h382l123 45','none','#514840',3)}
+${poly('410,84 429,78 429,130 410,124','#795b50')}${poly('429,78 441,83 441,135 429,130','#604b42')}${poly('410,84 422,76 441,83 429,90','#ba8e73')}
+<!-- window bays -->
+${rect(156,191,112,111,'#d1cbc1',3)}${rect(162,197,100,99,'#394e5a',2)}${rect(166,201,92,91,'url(#dGlass)',1)}
+${rect(344,191,112,111,'#d1cbc1',3)}${rect(350,197,100,99,'#394e5a',2)}${rect(354,201,92,91,'url(#dGlass)',1)}
+<g id="houseGlow" class="fade" opacity="0">${rect(166,201,92,91,'#ffcb71')}${rect(354,201,92,91,'#ffcb71')}${ell(211,300,65,21,'url(#lampGlow)')}${ell(400,300,65,21,'url(#lampGlow)')}</g>
+${[212,400].map(x=>line(x,198,x,296,'#e6e5dc',3)).join('')}${line(166,244,258,244,'#e6e5dc',2)}${line(354,244,446,244,'#e6e5dc',2)}
+<rect id="shutterL" x="166" y="201" width="92" height="8" fill="url(#shutterSlats)" class="smooth"/><rect id="shutterR" x="354" y="201" width="92" height="8" fill="url(#shutterSlats)" class="smooth"/>
+${rect(155,190,114,10,'#586b73',2)}${rect(343,190,114,10,'#586b73',2)}${rect(154,297,116,7,'#c3baad',2)}${rect(342,297,116,7,'#c3baad',2)}
+${rect(281,192,50,148,'#8a8071',3)}${rect(285,196,42,144,'#6b858b',2)}${rect(290,205,32,55,'#afc9cc',1)}${circle(320,283,3,'#e9d8b5')}${rect(270,340,71,7,'#c8c0b3',1)}
+${poly('493,217 577,248 577,363 493,341','#7e8d92','#d1d6cf',2)}${[0,1,2,3,4,5].map(i=>line(494,231+i*18,576,262+i*18,'#63757d',1)).join('')}
+<g id="dLamp" class="fade">${ell(305,193,40,52,'url(#lampGlow)')}${rect(298,175,15,12,'#ffdfa1',3)}</g>
+${rect(295,174,21,6,'#465962',2)}
+<!-- control panel in the scene -->
+${rect(37,254,89,85,'#172e42',10,'#d6e1de',1)}${text(81,270,'PILOTAGE','#d6e3e5',9,800)}${rect(47,277,69,34,'#304e5a',5)}<text id="dTemp" x="81" y="299" font-size="19" text-anchor="middle" font-weight="800" fill="#e6f4f3">20°</text>${circle(81,322,3,'#7ce2c0')}
+<g id="wifiHouse" class="fade">${path('M302 136q19-16 38 0m-48-9q29-27 58 0m-68-10q39-38 78 0','none','#e4ffe5',2.5)}${circle(321,142,3,'#e4ffe5')}</g>
+${rect(487,24,176,46,'#102840',9,'#ffffff40',1)}${text(499,41,'CONFORT CONNECTÉ','#bdd6e0',10,800,'start')}<text id="dModeLabel" x="499" y="58" fill="#fff" font-size="13" font-weight="750">Matin</text>
+${text(350,422,'Maison illustrée • commandes fictives • sans équipement réel connecté','#dbe7ef',10,650)}`;}
+
+function visiophoneScene(){return `${defs()}
+<defs><linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#8abbd0"/><stop offset="1" stop-color="#dce7df"/></linearGradient><pattern id="gateSlats" width="10" height="8" patternUnits="userSpaceOnUse"><rect width="10" height="8" fill="#455c69"/><path d="M0 1h10" stroke="#79919b" stroke-width=".8"/></pattern><clipPath id="gateClip"><rect x="339" y="173" width="311" height="144"/></clipPath><linearGradient id="intercomMetal"><stop stop-color="#f2f5f4"/><stop offset="1" stop-color="#a6b8bf"/></linearGradient></defs>
+${rect(0,0,700,430,'url(#bg)')}${rect(25,24,650,378,'url(#gSky)',16)}
+${path('M25 168Q110 109 211 151T407 147T675 142V329H25Z','#739989')}${path('M25 224Q110 181 246 216T675 205V402H25Z','#9bac89')}
+${poly('25,316 675,316 675,402 25,402','#a1b0b4')}${path('M25 349h650m-650 27h650','none','#82989f',1)}
+${poly('360,317 638,317 675,402 309,402','#d1d6d1')}${path('M368 334h257M347 365h308','none','#a6b2b2',1)}
+<!-- driveway house and masonry -->
+${rect(419,94,189,136,'#eae6d9',3)}${poly('406,98 515,48 623,98','#92624c')}${poly('515,48 540,61 646,110 623,98','#754f44')}${poly('608,94 638,110 638,230 608,230','#b8bbb0')}
+${windowShape(438,121,55,48)}${windowShape(540,121,52,48)}${rect(504,129,26,101,'#75888a',2)}
+${rect(322,164,29,157,'#b9b8aa',3,'#e5e0d1',1)}${rect(634,164,29,157,'#b9b8aa',3,'#e5e0d1',1)}${rect(316,159,40,9,'#ddd7c8',2)}${rect(629,159,40,9,'#ddd7c8',2)}
+${rect(351,185,283,130,'#bcc7b8')}${path('M350 315H650','none','#415760',4)}
+<g clip-path="url(#gateClip)"><g id="gateGroup" class="smooth">${rect(351,192,283,121,'url(#gateSlats)',2,'#273d49',3)}${rect(351,192,283,16,'#273d49',2)}${rect(351,300,283,13,'#273d49',2)}${[422,492,563].map(x=>line(x,193,x,313,'#293f4b',2)).join('')}</g></g>
+${rect(604,306,25,15,'#50656b',4)}<circle id="gateLed" cx="616" cy="308" r="3" fill="#ffcf73"/>
+<!-- inset on the left shows actual controls at usable scale -->
+${rect(38,42,270,279,'#12304a',15,'#ffffff50',1)}${text(53,63,'CONTRÔLE D’ACCÈS','#b9d1db',10,800,'start')}
+${rect(54,82,72,168,'url(#intercomMetal)',11)}${rect(64,92,52,74,'#17364c',7)}${circle(90,115,13,'#091b29','#76929f',2)}${circle(90,115,6,'#608795')}${circle(87,112,2,'#d7f0f3')}${[0,1,2,3].map(i=>line(75,145+i*4,105,145+i*4,'#77929f',1)).join('')}${circle(90,211,19,'#e7ebea','#9caeb4',2)}${path('M84 215h12l-2-4v-5a4 4 0 0 0-8 0v5z','#2e4b59')}
+<g id="callRings" class="fade" opacity="0">${circle(90,211,26,'none','#ffcf73',2)}<circle cx="90" cy="211" r="34" fill="none" stroke="#ffcf73" stroke-width="2" class="pulse"/></g>
+${rect(145,102,146,119,'#e1e6e5',10)}${rect(154,111,128,81,'#142d43',5)}
+<g id="videoOn" class="fade" opacity="0">${rect(154,111,128,81,'#8bb2bb',5)}${poly('154,157 282,149 282,192 154,192','#c1c8b3')}${rect(172,134,92,34,'url(#gateSlats)',2)}${rect(166,127,7,48,'#c4c0ac',1)}${rect(265,127,7,48,'#c4c0ac',1)}${rect(156,113,35,13,'#102840',3)}${text(174,123,'LIVE','#fff',8,800)}</g>
+${circle(191,205,5,'#4e8d80')}${circle(218,205,5,'#6d8793')}${circle(245,205,5,'#6d8793')}
+<g id="talkBubble" class="fade" opacity="0">${rect(154,76,128,20,'#336e63',5)}${text(218,90,'Audio actif','#fff',10,800)}</g>
+${text(90,272,'PLATINE','#bed4e0',10,800)}${text(218,245,'MONITEUR','#bed4e0',10,800)}
+${rect(39,338,264,39,'#102840',8,'#ffffff30',1)}<text id="gateState" x="52" y="362" fill="#fff" font-size="13" font-weight="800">Portail fermé</text>
+${text(490,389,'Accès résidentiel • vue de principe','#263c47',11,750)}`;}
+
+function fourreauScene(){const duct='M94 194 V290 Q94 308 116 308 H194 Q209 308 209 294 V276 Q209 262 226 262 H526 Q544 262 544 246 V214'; const partial='M94 194 V290 Q94 308 116 308 H194 Q209 308 209 294 V276 Q209 262 226 262 H367';return `${defs()}
+<defs><linearGradient id="fSky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#7db7d0"/><stop offset="1" stop-color="#dbe8dc"/></linearGradient><linearGradient id="soil" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#947254"/><stop offset="1" stop-color="#523e34"/></linearGradient><pattern id="soilDots" width="47" height="29" patternUnits="userSpaceOnUse"><path d="M7 9l4-2 5 3-5 3zM31 19l5-3 3 4-6 2z" fill="#e1c29c" opacity=".22"/><circle cx="23" cy="5" r="1.3" fill="#382c25" opacity=".35"/></pattern><pattern id="grass" width="15" height="11" patternUnits="userSpaceOnUse"><path d="M2 9l2-6 3 6m5 1 1-7" stroke="#84a16a" stroke-width="1.2" fill="none"/></pattern></defs>
+${rect(0,0,700,430,'url(#bg)')}${rect(24,20,652,366,'url(#fSky)',15)}
+${path('M24 160Q100 96 190 156T345 145T520 142T676 150V203H24Z','#80a08e')}
+${poly('24,181 676,181 676,219 24,219','#81955f')}${rect(24,181,652,28,'url(#grass)')}
+${poly('24,189 162,189 201,215 24,215','#6f838b')}${path('M24 203h150','none','#e4e6d9',2,'stroke-dasharray="18 12"')}
+<!-- dwelling and service boundary -->
+${rect(62,112,62,82,'#a6b4af',4,'#d2dcd7',2)}${rect(69,118,48,70,'#bec8c2',2)}${rect(76,127,33,12,'#657c80',2)}${path('M78 151h28m-28 4h28m-28 4h28','none','#859996',1)}${circle(108,171,2.5,'#52676b')}
+${text(93,100,'RÉSEAU PUBLIC','#203c4a',10,850)}
+${poly('491,103 580,55 654,103','#85594b')}${rect(502,103,141,100,'#e9e3d5',3)}${poly('643,103 665,117 665,203 643,203','#b0b2a7')}${poly('580,55 602,69 676,117 654,103','#a4795d')}${rect(554,137,35,66,'#647b84',2)}${windowShape(513,126,32,35)}${windowShape(604,126,29,35)}${rect(536,187,17,14,'#647d72',2)}${text(574,44,'LOGEMENT','#203c4a',10,850)}
+<!-- terrain cutaway -->
+${rect(24,215,652,171,'url(#soil)')}${rect(24,215,652,171,'url(#soilDots)')}${path('M24 242Q153 228 284 243T550 238T676 244M24 345Q163 331 340 349T676 347','none','#c4a080',2,'opacity=".32"')}
+${rect(184,200,50,78,'#b0b5ac',3,'#e1ddc8',2)}${rect(190,207,38,64,'#3f514f',2)}${rect(179,197,60,8,'#465b58',2)}${[0,1,2,3,4].map(i=>line(184+i*10,200,188+i*10,200,'#b9c9b9',1)).join('')}
+${text(207,189,'REGARD','#223b42',10,850)}
+${path(duct,'none','#223e38',15,'stroke-linecap="round" stroke-linejoin="round"')}${path(duct,'none','#3f8661',10,'stroke-linecap="round" stroke-linejoin="round"')}${path(duct,'none','#a0d09a',4,'stroke-linecap="round" stroke-linejoin="round"')}
+<path id="fiberOK" d="${duct}" fill="none" stroke="#ffe0a0" stroke-width="3" class="flow smooth"/>
+<path id="fiberBroken" d="${partial}" fill="none" stroke="#ffe0a0" stroke-width="3" class="flow smooth" opacity="0"/>
+<g id="rock" class="fade" opacity="0">${path('M364 254l11-6 12 7-2 14-13 3-9-8Z','#bf8067','#e7b292',1)}${path('M370 253l9 12m-12-3 15-6','none','#8f554b',1.5)}</g>
+<g id="obstacleMark" class="fade" opacity="0">${circle(375,262,24,'none','#ffb18b',2)}${path('M375 286v21','none','#ffbd9d',1.5)}${rect(315,307,120,21,'#633b36',5)}${text(375,322,'OBSTACLE SIMULÉ','#ffe0c9',10,850)}</g>
+<g id="surfacePin" class="fade" opacity="0">${path('M375 244V209','none','#ffe5a0',2,'stroke-dasharray="4 4"')}${ell(375,206,36,9,'#ffd77a60')}${ell(375,206,23,6,'none','#ffdf91',2)}${path('M375 205c-8-12-13-17-13-25a13 13 0 0 1 26 0c0 8-5 13-13 25Z','#ffcf73','#976629',1)}${circle(375,180,4,'#173a4b')}${text(375,156,'ZONE REPÉRÉE','#173a4b',11,850)}</g>
+${rect(24,386,652,15,'#2b3637',3)}${text(350,397,'COUPE DE PRINCIPE • PROFONDEUR ET TRACÉ VARIABLES','#d7e1d8',9,700)}
+${rect(36,29,173,47,'#102840',8,'#ffffff40',1)}${text(46,45,'FOURREAU TÉLÉCOM','#b9d1db',10,850,'start')}<text id="fState" x="46" y="64" fill="#fff" font-size="14" font-weight="800">Passage libre</text>
+${text(500,371,'Conduit représenté en vert','#e5d6bd',10,700)}`;}
+
+function infoScene(){return `${defs()}
+<defs><linearGradient id="iWall"><stop stop-color="#e8e9df"/><stop offset="1" stop-color="#b9c9c7"/></linearGradient><linearGradient id="iDesk" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d5b999"/><stop offset="1" stop-color="#9c7a59"/></linearGradient><pattern id="iGrain" width="76" height="17" patternUnits="userSpaceOnUse" patternTransform="skewX(-35)"><path d="M0 4h76M0 12h76" stroke="#664e39" opacity=".14" fill="none"/></pattern></defs>
+${rect(0,0,700,430,'url(#bg)')}${shadow(354,388,265,24,.25)}
+${poly('39,105 508,105 508,306 39,306','url(#iWall)')}${poly('508,105 661,168 661,366 508,306','#8eaaa9')}${poly('39,306 508,306 661,366 190,413','#b7b2a1')}
+${windowShape(66,125,120,105)}${rect(203,128,105,66,'#cad4ce',4,'#ecede5',2)}${poly('209,184 232,149 254,175 278,143 302,184','#829e90')}
+${poly('81,266 509,266 610,311 184,311','url(#iDesk)','#b9a182',1)}${poly('81,266 509,266 610,311 184,311','url(#iGrain)')}${poly('184,311 610,311 610,324 184,324','#8d725a')}${poly('81,266 184,311 184,324 81,278','#af9574')}
+${poly('96,280 110,286 110,345 96,339','#4e686b')}${poly('199,324 211,324 211,395 199,395','#4e686b')}${poly('581,324 593,324 593,372 581,372','#4e686b')}
+<!-- box and network paths above the desk -->
+${rect(295,129,117,57,'#e0e6e3',9,'#9aaead',1)}${rect(303,143,101,28,'#253d4e',5)}${[316,335,354,373,392].map((x,i)=>`<circle id="netLed${i}" cx="${x}" cy="157" r="3" fill="#7ce2c0"/>`).join('')}
+<g id="wifiWaves" class="fade">${path('M335 120q18-17 36 0m-48-11q30-30 60 0m-72-12q42-42 84 0','none','#287f79',3,'class="blink"')}</g>
+${path('M354 186Q288 192 230 235M354 186L359 264M354 186Q466 196 542 233','none','#789292',2,'stroke-dasharray="3 4"')}
+<path id="netA" d="M354 186Q288 192 230 235" stroke="#7ce2c0" stroke-width="4" fill="none" class="flow smooth"/><path id="netB" d="M354 186L359 264" stroke="#7ce2c0" stroke-width="4" fill="none" class="flow smooth"/><path id="netC" d="M354 186Q466 196 542 233" stroke="#7ce2c0" stroke-width="4" fill="none" class="flow smooth"/>
+<!-- Laptop -->
+${rect(153,219,147,88,'#9fb5bb',7,'#e0e7e5',2)}${rect(160,226,133,74,'url(#screen)',4)}${rect(168,234,116,7,'#8ab5c5',2)}${[0,1,2].map(i=>rect(169,250+i*12,75-i*9,4,'#60869a',2)).join('')}${poly('153,307 300,307 320,325 132,325','#acbec2','#7f989e',1)}${rect(180,311,96,7,'#526c76',1)}${rect(213,320,28,3,'#e1e6e5',1)}
+<!-- Phone and printer -->
+${rect(341,251,40,72,'#2b424e',8,'#bccdcd',2)}${rect(346,257,30,58,'url(#screen)',5)}${rect(353,258,16,3,'#9db6bf',2)}${circle(361,284,10,'#497d8b')}${path('M355 283l4 4 8-8','none','#c4e7e2',2)}
+${rect(499,238,108,62,'#ced8d6',7,'#97abae',1)}${rect(517,215,72,33,'#f3f5ef',3,'#c5d2ce',1)}${rect(508,267,90,20,'#2f4855',3)}${rect(521,280,65,21,'#e9eee7',2)}${[0,1,2].map(i=>line(527,285+i*4,576,285+i*4,'#9caeaa',1)).join('')}
+${rect(465,277,26,15,'#78614d',3)}${ell(478,278,15,5,'#a28b72')}${path('M478 278q-17-24-11-40m11 40q18-25 16-39','none','#53876b',4)}
+${rect(38,21,181,54,'#102840',9,'#50718a',1)}${text(50,39,'RÉSEAU DOMESTIQUE','#b9d1db',10,800,'start')}<text id="netState" x="50" y="61" fill="#fff" font-size="15" font-weight="800">Panne simulée</text>
+${rect(472,30,182,48,'#102840',9,'#50718a',1)}${text(484,49,'ASSISTANCE À DOMICILE','#b9d1db',10,800,'start')}${text(484,65,'Box • Wi-Fi • périphériques','#fff',11,700,'start')}
+<g id="netWarn" class="fade" opacity="0">${rect(276,72,155,23,'#80512f',6)}${text(354,88,'Connexion instable','#fff0d6',11,800)}</g>
+${text(350,425,'Liaisons représentées à titre pédagogique • pas de diagnostic réel','#dbe7ef',10,650)}`;}
+
+function multiRoom(after='encastre'){
+  return `${shadow(350,370,220,22,.16)}${rect(72,90,556,252,after==='premium'?'#d7c7ae':'url(#wall)',10)}${after==='premium'?Array.from({length:18},(_,i)=>rect(218+i*15,103,7,174,'#a88e6c',1)).join(''):''}${poly('72,342 628,342 571,397 129,397','url(#floor)')}${windowShape(96,114,108,126)}${rect(220,283,260,56,'#9c7d60',5)}${rect(212,275,276,10,'#c4ac8d',4)}${path('M307 287v44m87-44v44','none','#83664e',1)}${plant(544,308)}${after==='before'?`${path('M340 256q-18 29 26 59m-15-61q46 34 10 69','none','#202e36',3)}${path('M327 266l-12 8m64-8 12 8','none','#293d4b',5)}`:after==='goulotte'?`${rect(343,224,13,51,'#dce3df',2)}`:''}${rect(244,after==='before'?153:115,212,120,'#0e1b28',5,'#556a78',2)}${rect(250,after==='before'?159:121,200,108,'url(#screen)',4)}${poly(after==='before'?'250,257 296,205 340,234 384,184 450,254':'250,219 296,167 340,196 384,146 450,216','#50798c')}${after==='before'?rect(323,271,54,5,'#2c3f4b',2):''}`
+}
+function multiScene(){
+  return `${defs()}
+  ${rect(0,0,700,430,'url(#bg)')}
+  ${group('multiAfter',multiRoom('encastre'))}
+  <g id="multiGoulotte" class="fade" style="opacity:0">${multiRoom('goulotte')}</g>
+  <g id="multiPremium" class="fade" style="opacity:0">${multiRoom('premium')}</g>
+  <g id="beforeLayer" clip-path="url(#compareClip)">${multiRoom('before')}</g>
+  <g id="compareUI" class="fade">
+    ${path('M385 74V398','none','#ffcf73',2,'id="compareLine"')}
+    <g id="compareHandle">${circle(385,236,16,'#ffcf73','#fff',2)}${path('M379 230l-6 6 6 6m12-12 6 6-6 6','none','#12304a',2)}</g>
+    ${rect(96,100,62,24,'#102840',7)}${text(127,116,'AVANT','#fff',10,800)}
+    ${rect(548,100,62,24,'#102840',7)}${text(579,116,'APRÈS','#fff',10,800)}
+  </g>`;
+}
+function group(id,content,cls=''){return `<g id="${id}" ${cls?`class="${cls}"`:''}>${content}</g>`}
+
+const scenes=[electricScene,irveScene,domotiqueScene,visiophoneScene,fourreauScene,infoScene,multiScene];
+
+function miniStatsForPage(){
+  if(pageIndex===0){
+    return [
+      ['Protection','Tableau illustré'],
+      ['Circuits','Éclairage et prises'],
+      ['Lumière', `${electric.light?elecBrightness:0}%`],
+      ['LED', ['2700 K','4000 K','6000 K'][elecKelvinIndex()]]
+    ];
+  }
+  if(pageIndex===1){
+    return [['Puissance','3,7 kW max.'],['Prise','Type 2'],['Charge',`${evCharge}%`],['Usage','Domicile']];
+  }
+  if(pageIndex===2){
+    return [['Volets','Motorisés'],['Lumière','Pilotée'],['Scénarios','4 modes'],['Équipements','Centralisés']];
+  }
+  if(pageIndex===3){
+    return [['Audio','Oui'],['Vidéo','Oui'],['Commande','Portail'],['Pose','Résidentielle']];
+  }
+  if(pageIndex===4){
+    return [['Repérage','Sur étude'],['Débouchage','Selon accès'],['Étapes','Diagnostic ciblé'],['Usage','Télécom / fibre']];
+  }
+  if(pageIndex===5){
+    return [['Wi‑Fi','Simulation'],['Box','Réseau'],['Imprimante','Périphérique'],['Assistance','À domicile']];
+  }
+  return [['Support','TV murale'],['Finition','Propre'],['Passage','Visible / invisible'],['Comparatif','Interactif']];
+}
+
+function elecKelvinIndex(){ return elecKelvin; }
+
+function renderMiniStats(){
+  const stats=miniStatsForPage();
+  setHTML('miniStats', stats.map(([a,b])=>`<div class="mini"><small>${a}</small><strong>${b}</strong></div>`).join(''));
+}
+
+function renderControls(){
+  const p=pages[pageIndex];
+  const html=[];
+  p.sliders.forEach(s=>{
+    if(s.type==='brightness'){
+      const disabled = '';
+      html.push(`<div class="control-card"><label for="brightnessRange"><span>${s.label}</span><span id="brightnessValue">${electric.light?elecBrightness:0}%</span></label><input id="brightnessRange" type="range" min="${s.min}" max="${s.max}" step="${s.step}" value="${elecBrightness}" ${disabled}></div>`);
+    }
+    if(s.type==='kelvin'){
+      html.push(`<div class="control-card"><label for="kelvinRange"><span>${s.label}</span><span id="kelvinValue">${['2700 K','4000 K','6000 K'][elecKelvinIndex()]}</span></label><input id="kelvinRange" type="range" min="0" max="2" step="1" value="${elecKelvinIndex()}" ></div>`);
+    }
+    if(s.type==='compare'){
+      html.push(`<div class="control-card"><label for="compareRange"><span>${s.label}</span><span id="compareValue">${multiCompare}%</span></label><input id="compareRange" type="range" min="${s.min}" max="${s.max}" step="${s.step}" value="${multiCompare}" ${modeIndex===0?'':'disabled'}></div>`);
+    }
+  });
+  setHTML('controls', html.join(''));
+  if($('brightnessRange')) $('brightnessRange').addEventListener('input',e=>{elecBrightness=+e.target.value; electric.light=elecBrightness>0; modeIndex=-1; stopDemo(); applyState();});
+  if($('kelvinRange')) $('kelvinRange').addEventListener('input',e=>{elecKelvin=+e.target.value; modeIndex=-1; stopDemo(); applyState();});
+  if($('compareRange')) $('compareRange').addEventListener('input',e=>{multiCompare=+e.target.value; stopDemo(); applyState();});
+}
+
+function updateEVCharge(){
+  const w=113*evCharge/100; setText("evPct",evCharge+" %");
+  setAttr('evChargeBar','width',w);
+}
+function stopChargeAnim(){ if(chargeTimer){ clearInterval(chargeTimer); chargeTimer=null; } }
+
+const electric={light:true,tv:true,exterior:false};
+function electricPreset(i){electric.light=i===0||i===1;electric.tv=i===0||i===1;electric.exterior=i===2;if(i===1){elecBrightness=40;elecKelvin=0}else if(i===0){elecBrightness=82;elecKelvin=1}}
+function applyElectric(){
+ const k=['#ffcf73','#fff4d2','#abdfff'][elecKelvin];const b=electric.light?elecBrightness/100:0;
+ setAttr('beamTop','stop-color',k);setAttr('beamBottom','stop-color',k);setOpacity('eBeams',b);setOpacity('eRoomShade',.28*(1-b));
+ for(let i=0;i<4;i++)setFill('eSpot'+i,b>0?k:'#7a8890');
+ setFill('eSwitchLed',electric.light?'#3bbc96':'#7a8890');setOpacity('eTVContent',electric.tv?1:0);setFill('eScreen',electric.tv?'url(#screen)':'#0a1420');setOpacity('eExterior',electric.exterior?1:0);
+ setText('eSceneK',electric.light?`${[2700,4000,6000][elecKelvin]} K · ${elecBrightness} %`:'Spots éteints');setText('brightnessValue',Math.round(b*100)+'%');setText('kelvinValue',['2700 K','4000 K','6000 K'][elecKelvin]);
+}
+function applyIrve(){
+  stopChargeAnim();
+  if(modeIndex===0) evCharge=24; if(modeIndex===1&&evCharge>=100)evCharge=24;
+  if(modeIndex===2) evCharge=100;
+  updateEVCharge();
+  setOpacity('evEnergy', modeIndex===1 ? 1 : 0);setOpacity('evCable',modeIndex===1||modeIndex===2?1:0);setOpacity('evIdleCable',modeIndex===1||modeIndex===2?0:1);setFill('evPort',modeIndex===1||modeIndex===2?'#7ce2c0':'#7a8a91');setFill('evLed',modeIndex===1?'#7ce2c0':modeIndex===2?'#85b9da':'#ffcf73');
+  setOpacity('evNight', modeIndex===3 || evNightOn ? 1 : 0);
+  if(modeIndex===1 && !paused && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    chargeTimer=setInterval(()=>{ if(evCharge<100){ evCharge=Math.min(100, evCharge+2); updateEVCharge(); renderMiniStats(); if(evCharge===100){setMode(2,false)} } },420);
+  }
+}
+const smart={left:true,right:true,light:false,night:false,temp:20};
+function smartPreset(i){Object.assign(smart,{left:i<2,right:i<2,light:i===1,night:i===2,temp:[20,21,18,17][i]});}
+function applyDomotique(){
+ setAttr('shutterL','height',smart.left?8:91);setAttr('shutterR','height',smart.right?8:91);setOpacity('houseGlow',smart.light?1:0);setOpacity('dLamp',smart.light?1:0);setOpacity('moonGroup',smart.night?1:0);setOpacity('sunGroup',smart.night?0:1);setAttr('skyTop','stop-color',smart.night?'#263a60':'#84b7d0');setAttr('skyBottom','stop-color',smart.night?'#75879a':'#e2e8de');setText('dTemp',smart.temp+'°');setText('dModeLabel',modeIndex<0?'Personnalisé':pages[2].modes[modeIndex]);setOpacity('wifiHouse',1);
+}
+function applyVisio(){
+  setOpacity('callRings', modeIndex===1 ? 1 : 0);
+  setOpacity('videoOn', (modeIndex===1||modeIndex===3) ? 1 : 0);
+  setOpacity('talkBubble', modeIndex===3 ? 1 : 0);
+  const gate = $('gateGroup');
+  if(gate) gate.style.transform=modeIndex===2?'translateX(283px)':'translateX(0px)';setFill('gateLed',modeIndex===2?'#7ce2c0':'#ffcf73');setText('gateState',modeIndex===2?'Portail ouvert':modeIndex===1?'Appel entrant':modeIndex===3?'Communication active':'Portail fermé');
+}
+function applyFourreau(){
+  setOpacity('fiberOK', (modeIndex===0||modeIndex===3) ? 1 : 0);
+  setOpacity('fiberBroken', (modeIndex===1||modeIndex===2) ? 1 : 0);
+  setOpacity('obstacleMark', (modeIndex===1||modeIndex===2) ? 1 : 0);setOpacity('rock',(modeIndex===1||modeIndex===2)?1:0);
+  setOpacity('surfacePin', modeIndex===2 ? 1 : 0);setText('fState',['Passage libre','Obstacle simulé','Zone repérée','Passage rétabli'][modeIndex]);
+}
+function applyInfo(){
+  const colors=['#6b8090','#ffbf48','#7ce2c0','#7ce2c0'];
+  const a=[.08,.45,1,1];
+  ['netA','netB','netC'].forEach((id,i)=>{ const e=$(id); if(!e) return; e.setAttribute('stroke', colors[modeIndex]); e.style.opacity = modeIndex===0 ? 0 : (modeIndex===1 && i===2 ? .2 : a[modeIndex]); });
+  setOpacity('netWarn', modeIndex===1 ? 1 : 0);setOpacity('wifiWaves',[.15,.5,1,1][modeIndex]);setText('netState',['Panne simulée','Signal faible','Réseau rétabli','Réseau optimisé'][modeIndex]);for(let i=0;i<5;i++)setFill('netLed'+i,colors[modeIndex]);
+}
+function applyMulti(){
+  setOpacity('beforeLayer', modeIndex===0 ? 1 : 0);
+  setOpacity('compareUI', modeIndex===0 ? 1 : 0);
+  setOpacity('multiGoulotte', modeIndex===1 ? 1 : 0);
+  setOpacity('multiAfter', modeIndex===1 ? 0 : 1);
+  setOpacity('multiPremium', modeIndex===3 ? 1 : 0);
+  const width=(modeIndex===0?multiCompare: modeIndex===1?0: 0) * 7;
+  setAttr('compareRect','width', width);
+  const x=(modeIndex===0?multiCompare:55)*7;
+  setAttr('compareLine','d', `M${x} 74V398`);setAttr('compareHandle','transform',`translate(${x-385} 0)`);
+  if($('compareValue')) setText('compareValue', multiCompare+'% avant');
+}
+
+function applyState(){
+  const p=pages[pageIndex];
+  [...$('modes').children].forEach((b,i)=>b.setAttribute('aria-pressed', String(i===modeIndex)));
+  const result=p.results[modeIndex]||['Scène personnalisée','Les équipements sont réglés individuellement.'];setText('resultTitle',result[0]);setText('resultDesc',result[1]);
+  renderMiniStats();
+  if(pageIndex===0) applyElectric();
+  if(pageIndex===1) applyIrve();
+  if(pageIndex===2) applyDomotique();
+  if(pageIndex===3) applyVisio();
+  if(pageIndex===4) applyFourreau();
+  if(pageIndex===5) applyInfo();
+  if(pageIndex===6) applyMulti();
+  syncHits();
+}
+
+const hitData=[
+ [['spots',65,72,425,66,'Spots LED'],['tv',243,176,139,92,'Télévision'],['switch',434,173,46,54,'Interrupteur'],['out',581,181,62,76,'Façade'],['panel',15,337,120,73,'Protections']],
+ [['charger',85,163,85,100,'Borne'],['car',302,205,208,110,'Véhicule'],['battery',414,22,260,65,'Batterie'],['night',548,130,108,66,'Jour / nuit']],
+ [['left',155,191,113,106,'Volet G.'],['right',343,191,113,106,'Volet D.'],['light',278,172,56,166,'Lumière'],['hub',37,254,89,85,'Scénario'],['night',44,25,88,61,'Jour / nuit']],
+ [['bell',54,177,72,74,'Sonner'],['screen',145,102,146,119,'Répondre'],['gate',354,190,280,124,'Portail']],
+ [['block',325,237,98,57,'Obstacle'],['locate',323,153,104,56,'Repérer'],['restore',477,235,113,58,'Rétablir']],
+ [['router',295,125,117,61,'Box'],['pc',149,218,156,103,'Ordinateur'],['phone',338,251,46,74,'Mobile'],['printer',499,215,108,86,'Imprimante']],
+ [['tv',236,110,228,124,'TV : avant / après'],['cable',301,243,103,63,'Câbles'],['finish',470,269,133,67,'Finition']]
+];
+let netSelected=-1;
+function act(key){stopDemo();let m=null;let message=null;
+ if(pageIndex===0){
+   if(key!=='panel')modeIndex=-1;
+   if(key==='spots'||key==='switch'){electric.light=!electric.light;if(electric.light&&elecBrightness===0)elecBrightness=82;message=[electric.light?'Spots allumés':'Spots éteints','La commande agit uniquement sur cette illustration.']}
+   if(key==='tv'){electric.tv=!electric.tv;message=[electric.tv?'Télévision allumée':'Télévision éteinte','Une installation adaptée aux usages multimédias.']}
+   if(key==='out'){electric.exterior=!electric.exterior;message=[electric.exterior?'Éclairage de façade allumé':'Éclairage extérieur éteint','Visualisez le rendu de vos futurs luminaires extérieurs.']}
+   if(key==='panel'){message=['Un tableau adapté aux circuits','Les protections limitent certains risques électriques. Une vérification réelle nécessite un professionnel.']}
+ }
+ if(pageIndex===1){if(key==='charger'||key==='car'){m=modeIndex===1?0:1;if(m===1&&evCharge>=100)evCharge=24}if(key==='battery')m=modeIndex===2?0:2;if(key==='night'){evNightOn=!evNightOn;if(modeIndex===3)m=0;else message=[evNightOn?'Ambiance nuit':'Ambiance jour','L’ambiance visuelle ne change pas la recharge simulée.'];}}
+ if(pageIndex===2){if(key==='hub')m=(modeIndex+1)%4;else{if(key==='left')smart.left=!smart.left;if(key==='right')smart.right=!smart.right;if(key==='light')smart.light=!smart.light;if(key==='night')smart.night=!smart.night;modeIndex=-1;message=['Scène personnalisée','Volets, éclairage et ambiance jour/nuit sont indépendants.'];}}
+ if(pageIndex===3){if(key==='bell')m=modeIndex===1?0:1;if(key==='screen')m=modeIndex===3?0:3;if(key==='gate')m=modeIndex===2?0:2;}
+ if(pageIndex===4){if(key==='block')m=(modeIndex===1||modeIndex===2)?0:1;if(key==='locate')m=modeIndex===2?1:2;if(key==='restore')m=modeIndex===3?0:3;}
+ if(pageIndex===5){if(key==='router'){netSelected=-1;m=modeIndex===0?2:0}else{netSelected=['pc','phone','printer'].indexOf(key);m=2;message=[['Ordinateur','Téléphone','Imprimante'][netSelected]+' : liaison illustrée','La liaison sélectionnée est mise en évidence. Ce n’est pas un diagnostic réel.'];}}
+ if(pageIndex===6){if(key==='tv'){m=modeIndex===0?2:0}if(key==='cable')m=modeIndex===1?2:1;if(key==='finish')m=modeIndex===3?0:3;}
+ if(m!==null)setMode(m,false);else{renderControls();applyState()}
+ if(message){setText('resultTitle',message[0]);setText('resultDesc',message[1]);}
+ syncHits();
+}
+function syncHits(){document.querySelectorAll('.hit').forEach(b=>{let k=b.dataset.hit;let active=false;
+ if(pageIndex===0)active=k==='spots'||k==='switch'?electric.light:k==='tv'?electric.tv:k==='out'?electric.exterior:false;
+ if(pageIndex===1)active=k==='charger'||k==='car'?modeIndex===1:k==='battery'?modeIndex===2:(modeIndex===3||evNightOn);
+ if(pageIndex===2)active=k==='left'?smart.left:k==='right'?smart.right:k==='light'?smart.light:k==='night'?smart.night:false;
+ if(pageIndex===3)active=k==='bell'?modeIndex===1:k==='screen'?modeIndex===3:modeIndex===2;
+ if(pageIndex===4)active=k==='block'?(modeIndex===1||modeIndex===2):k==='locate'?modeIndex===2:(modeIndex===3||evNightOn);
+ if(pageIndex===5)active=k==='router'?modeIndex>=2:modeIndex>=2&&netSelected===['pc','phone','printer'].indexOf(k);
+ if(pageIndex===6)active=k==='tv'?modeIndex===0:k==='cable'?modeIndex===1:modeIndex===3;
+ if(k==='panel'||k==='hub'){b.removeAttribute('aria-pressed')}else b.setAttribute('aria-pressed',String(active));
+ });
+ if(pageIndex===5&&netSelected>=0&&modeIndex>=2){['netA','netB','netC'].forEach((id,i)=>setOpacity(id,i===netSelected?1:.22));}
+}
+function renderScene(){setHTML('stage', `<div class="canvas" id="canvas"><svg viewBox="0 0 700 430" role="img" aria-label="${pages[pageIndex].title}" xmlns="http://www.w3.org/2000/svg">${scenes[pageIndex]()}</svg>${hitData[pageIndex].map(([key,x,y,w,h,label])=>`<button type="button" class="hit" data-hit="${key}" aria-label="${label} : interaction simulée" style="left:${x/7}%;top:${y/4.3}%;width:${w/7}%;height:${h/4.3}%"><span>${label}</span></button>`).join('')}</div>`);document.querySelectorAll('.hit').forEach(b=>b.addEventListener('click',()=>act(b.dataset.hit)));}
+
+function stopDemo(){
+  if(autoTimer){ clearInterval(autoTimer); autoTimer=null; }
+  demoOn=false;
+  $('demoBtn').setAttribute('aria-pressed','false');
+  $('demoBtn').textContent='▶ Démo';
+}
+function setMode(i,user=true){ if(user) stopDemo(); modeIndex=i; if(pageIndex===0)electricPreset(i);if(pageIndex===2)smartPreset(i); renderControls(); applyState(); }
+function showPage(i){
+  stopDemo(); stopChargeAnim(); pageIndex=i; modeIndex=0; netSelected=-1; if(i===0)electricPreset(0);if(i===2)smartPreset(0);if(i===1)evNightOn=false;
+  const p=pages[i];
+  setText('sceneNum', String(i+1).padStart(2,'0')+' / 07');
+  setText('sceneLegend', p.legend);
+  setText('category', p.name);
+  setText('title', p.title);
+  setText('desc', p.desc);
+  $('pageLink').href = 'https://ungelec.fr/index.html?prestation='+['electricite','recharge','domotique','interphone','telecom','informatique','bricolage'][i]+'#contact';
+  setHTML('modes','');
+  p.modes.forEach((m,j)=>{ const b=document.createElement('button'); b.type='button'; b.textContent=m; b.addEventListener('click',()=>setMode(j)); $('modes').appendChild(b); });
+  renderControls();
+  renderScene();
+  applyState();
+
+}
+
+$('demoBtn').addEventListener('click',()=>{
+  if(demoOn){ stopDemo(); return; }
+  if(paused || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  demoOn=true;
+  $('demoBtn').setAttribute('aria-pressed','true');
+  $('demoBtn').textContent='■ Arrêter';
+  autoTimer=setInterval(()=>{ setMode((modeIndex+1)%pages[pageIndex].modes.length,false); },3200);
+});
+$('pauseBtn').addEventListener('click',()=>{
+  paused=!paused;
+  document.body.classList.toggle('paused', paused);
+  $('pauseBtn').setAttribute('aria-pressed', String(paused));
+  $('pauseBtn').textContent=paused ? '▶ Reprendre' : 'Ⅱ Pause';
+  if(paused){ stopDemo(); stopChargeAnim(); }
+  else applyState();syncMotion();
+});
+
+const motionPref=window.matchMedia('(prefers-reduced-motion: reduce)');function syncMotion(){if(motionPref.matches){stopDemo();stopChargeAnim()}$('demoBtn').disabled=paused||motionPref.matches;}motionPref.addEventListener('change',syncMotion);syncMotion();
+
+
+const initial=pages.findIndex(p=>p.key===location.hash.slice(1));showPage(initial<0?0:initial);
+</script></body></html>
