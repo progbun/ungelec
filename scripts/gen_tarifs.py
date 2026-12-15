@@ -30,7 +30,11 @@ TARIFS = [
     ("Installation d’électroménager (four, micro-ondes encastrable, hotte)", "dès 90 €"),
     ("Remplacement standard d’une prise ou d’un interrupteur sur point existant", "Dès 95 € (hors fournitures)"),
     ("Recherche de panne électrique", "135 € forfait jusqu’à 2 h"),
-    ("Tableau, mise en sécurité, rénovation, informatique, domotique, IRVE ≤ 3,7 kW, caméras, interphones et capteurs", "Sur devis"),
+    ("Tableau, mise en sécurité, rénovation, informatique, domotique, caméras, interphones et capteurs", "Sur devis"),
+    ("Prise renforcée 16 A pour véhicule électrique : circuit dédié, disjoncteur 20 A, fournie et posée, tracé de moins de 20 m, protection différentielle type A déjà libre au tableau", "500 à 600 € TTC"),
+    ("Prise renforcée 16 A avec création de la protection différentielle adaptée (interrupteur différentiel type A)", "720 à 900 € TTC"),
+    ("Borne de recharge murale jusqu’à 3,7 kW (monophasé), fournie et posée avec ses protections, tracé de moins de 20 m", "1 350 à 1 700 € TTC"),
+    ("Pose seule d’une borne fournie par le client, jusqu’à 3,7 kW, avec protections, tracé de moins de 20 m", "700 à 850 € TTC"),
     ("Fourreau télécom privatif : repérage du blocage", "169 € jusqu’à 1 h 30"),
     ("Fourreau télécom privatif : repérage et débouchage simple", "249 € au total jusqu’à 2 h"),
 ]
