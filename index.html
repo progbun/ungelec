@@ -513,13 +513,13 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 <div class="intro"><div class="wrap"><h2 id="titre-services">Services à domicile</h2><p class="lead">Électricité, domotique, interphonie, recharge de véhicule électrique (prise renforcée ou borne IRVE) jusqu’à 3,7 kW, fourreaux télécom, petit bricolage et aide informatique. Décrivez le résultat attendu, même si vous ignorez la cause du problème.</p></div></div>
 <div class="wrap section stack">
 <div class="grid home-services svc-summary">
-<article class="card"><span class="rule"></span><h3>Électricité</h3><p>Luminaire, prise ou interrupteur à poser, panne à rechercher, tableau à sécuriser.</p><p class="price-note">Dès 110 € fourni et posé · 70 €/h</p><a href="#electricite">Voir l’électricité</a></article>
-<article class="card"><span class="rule"></span><h3>Borne de recharge et prise renforcée (IRVE)</h3><p>Prise renforcée 16 A ou borne murale jusqu’à 3,7 kW, protections comprises, tracé de moins de 20 m.</p><p class="price-note">À partir de 600 €</p><a href="#irve">Voir la recharge</a></article>
-<article class="card"><span class="rule"></span><h3>Domotique et maison connectée</h3><p>Ampoules, prises, capteurs, scénarios et applications, reprise après changement de box.</p><p class="price-note">Sur devis</p><a href="#domotique">Voir la domotique</a></article>
-<article class="card"><span class="rule"></span><h3>Caméras, interphones et capteurs</h3><p>Pose et configuration d’une caméra ou d’un détecteur, remplacement d’un interphone ou visiophone existant.</p><p class="price-note">Sur devis</p><a href="#cameras">Voir les caméras</a></article>
-<article class="card"><span class="rule"></span><h3>Fourreau télécom bloqué</h3><p>Repérage du point de blocage et débouchage simple, au même passage.</p><p class="price-note">169 € repérage · 249 € débouchage</p><a href="#fourreau-telecom">Voir le fourreau</a></article>
-<article class="card"><span class="rule"></span><h3>Aide informatique</h3><p>Ordinateur à prendre en main, imprimante à connecter, box et Wi-Fi à configurer, sauvegardes.</p><p class="price-note">Sur devis · déplacement offert 30 km</p><a href="#informatique">Voir l’aide informatique</a></article>
-<article class="card"><span class="rule"></span><h3>Petit bricolage</h3><p>Meubles en kit, suspension de TV, miroirs, poignées et serrures, joints de silicone, moustiquaires, siphons, électroménager encastrable.</p><p class="price-note">Dès 45 € · 50 €/h</p><a href="#bricolage">Voir le petit bricolage</a></article>
+<article class="card"><span class="rule"></span><h3>Électricité</h3><p>Luminaire, prise ou interrupteur à poser, panne à rechercher, tableau à sécuriser.</p><p class="price-note">Dès 110 € fourni et posé · 70 €/h</p><a href="#services/electricite">Voir l’électricité</a></article>
+<article class="card"><span class="rule"></span><h3>Borne de recharge et prise renforcée (IRVE)</h3><p>Prise renforcée 16 A ou borne murale jusqu’à 3,7 kW, protections comprises, tracé de moins de 20 m.</p><p class="price-note">À partir de 600 €</p><a href="#services/irve">Voir la recharge</a></article>
+<article class="card"><span class="rule"></span><h3>Domotique et maison connectée</h3><p>Ampoules, prises, capteurs, scénarios et applications, reprise après changement de box.</p><p class="price-note">Sur devis</p><a href="#services/domotique">Voir la domotique</a></article>
+<article class="card"><span class="rule"></span><h3>Caméras, interphones et capteurs</h3><p>Pose et configuration d’une caméra ou d’un détecteur, remplacement d’un interphone ou visiophone existant.</p><p class="price-note">Sur devis</p><a href="#services/cameras">Voir les caméras</a></article>
+<article class="card"><span class="rule"></span><h3>Fourreau télécom bloqué</h3><p>Repérage du point de blocage et débouchage simple, au même passage.</p><p class="price-note">169 € repérage · 249 € débouchage</p><a href="#services/fourreau-telecom">Voir le fourreau</a></article>
+<article class="card"><span class="rule"></span><h3>Aide informatique</h3><p>Ordinateur à prendre en main, imprimante à connecter, box et Wi-Fi à configurer, sauvegardes.</p><p class="price-note">Sur devis · déplacement offert 30 km</p><a href="#services/informatique">Voir l’aide informatique</a></article>
+<article class="card"><span class="rule"></span><h3>Petit bricolage</h3><p>Meubles en kit, suspension de TV, miroirs, poignées et serrures, joints de silicone, moustiquaires, siphons, électroménager encastrable.</p><p class="price-note">Dès 45 € · 50 €/h</p><a href="#services/bricolage">Voir le petit bricolage</a></article>
 </div>
 <p class="actions"><a class="btn outline" href="services.html">Découvrir les pages détaillées des prestations</a></p>
 <article class="card" id="electricite" tabindex="-1">
@@ -833,7 +833,15 @@ nav.addEventListener('click', event => {
 function showPage(moveFocus) {
   const [route, target] = location.hash.slice(1).split('/');
   if (route === 'principal') return;
-  const page = Object.hasOwn(pages, route) ? pages[route] : pages.accueil;
+  let page = Object.hasOwn(pages, route) ? pages[route] : null;
+  let anchored = target ? document.getElementById(target) : null;
+  if (!page) {
+    const direct = document.getElementById(route);
+    if (direct) {
+      page = direct.closest('[data-page]') || pages.accueil;
+      anchored = direct;
+    } else page = pages.accueil;
+  }
   for (const section of Object.values(pages)) section.hidden = section !== page;
   mobileActions.hidden = page === pages.contact;
   if (page === pages.zone) observeTravelMap();
@@ -843,7 +851,7 @@ function showPage(moveFocus) {
     else link.removeAttribute('aria-current');
   }
   document.title = page === pages.accueil ? 'Électricien et multiservices en Bresse | UNGÉLEC' : page.dataset.title + ' · UNGÉLEC';
-  const landmark = target ? document.getElementById(target) : null;
+  const landmark = anchored || (target ? document.getElementById(target) : null);
   if (landmark && page.contains(landmark)) {
     landmark.scrollIntoView();
     if (moveFocus) landmark.focus({preventScroll:true});
