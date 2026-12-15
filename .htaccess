@@ -55,7 +55,7 @@ AddType text/plain .txt
 Options -MultiViews
 <IfModule mod_rewrite.c>
   RewriteEngine On
-  RewriteRule ^(assistance\-informatique|avis|contact|depannage\-electrique|domotique|eclairage|electricien\-attignat|electricien\-bourg\-en\-bresse|electricien\-ceyzeriat|electricien\-jayat|electricien\-macon|electricien\-marsonnas|electricien\-montrevel|electricien\-polliat|electricien\-saint\-denis\-les\-bourg|electricien\-viriat|electricite|faq|fourreau\-telecom|interphone\-visiophone|mentions\-legales|merci|multiservices|politique\-confidentialite|realisations|recharge\-electrique|renovation\-electrique|services|tableau\-electrique|tarifs|zone)/?$ https://ungelec.fr/$1.html [R=301,L]
+  RewriteRule ^(assistance\-informatique|avis|contact|depannage\-electrique|domotique|eclairage|electricien\-attignat|electricien\-bourg\-en\-bresse|electricien\-ceyzeriat|electricien\-jayat|electricien\-macon|electricien\-marsonnas|electricien\-montrevel|electricien\-polliat|electricien\-saint\-denis\-les\-bourg|electricien\-viriat|electricite|faq|fourreau\-telecom|interphone\-visiophone|mentions\-legales|merci|multiservices|politique\-confidentialite|pro\-partenariats|realisations|recharge\-electrique|renovation\-electrique|services|tableau\-electrique|tarifs|zone)/?$ https://ungelec.fr/$1.html [R=301,L]
   RewriteRule ^nfc/?$ https://ungelec.fr/carte/ [R=301,L]
   RewriteRule ^ai/?$ https://ungelec.fr/ai.txt [R=301,L]
   RewriteRule ^llms/?$ https://ungelec.fr/llms.txt [R=301,L]
