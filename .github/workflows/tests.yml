@@ -33,5 +33,8 @@ jobs:
       - name: Bloc de redirections à jour
         run: python scripts/gen_redirects.py --check
 
+      - name: Recette du validateur de demandes de devis
+        run: python -m unittest discover -s tests -p "test_*.py" -v
+
       - name: Tests Playwright (SEO, accessibilité)
         run: npx playwright test

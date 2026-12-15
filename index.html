@@ -685,6 +685,8 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 <div>
 <form id="request" class="card" method="post" action="mailto:contact@ungelec.fr" enctype="text/plain">
 <fieldset><legend>Votre demande</legend>
+<!-- Piege anti-robot : invisible et hors tabulation, un humain ne le remplit jamais. -->
+<div aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden"><label>Ne pas remplir ce champ <input name="site_web" tabindex="-1" autocomplete="off"></label></div>
 <div class="form-row"><label>Votre prénom <input name="prenom" autocomplete="given-name" maxlength="70"></label><label>Commune ou code postal (obligatoire) <input name="commune" autocomplete="address-level2" required maxlength="90"></label></div>
 <div class="form-row"><label>Numéro de téléphone (obligatoire) <input type="tel" name="telephone" autocomplete="tel" required maxlength="25" pattern="(?=(?:[^0-9]*[0-9]){6,15}[^0-9]*$)[+]?[0-9 .\(\)\-]+" title="Saisissez un numéro de téléphone, par exemple 06 12 34 56 78 ou +33 6 12 34 56 78."></label><label>Adresse e-mail (obligatoire) <input type="email" name="email" autocomplete="email" required maxlength="254"></label></div>
 <label>Rue ou quartier du chantier (facultatif) <input name="secteur" maxlength="120" placeholder="Par exemple : route de Bourg, sans numéro"></label>
@@ -1036,6 +1038,11 @@ form.addEventListener('submit', event => {
     return;
   }
   const data = new FormData(form);
+  if (String(data.get('site_web') || '').trim()) {
+    // Honeypot rempli : on abandonne sans indice pour le robot.
+    hidePreparedRequest();
+    return;
+  }
   const fields = [['Prénom','prenom'],['Téléphone','telephone'],['Adresse e-mail','email'],['Commune ou code postal','commune'],['Rue ou quartier du chantier','secteur'],['Prestation','prestation'],['Matériel souhaité','materiel'],['Besoin','besoin'],['Créneau souhaité','creneau'],['Comment avez-vous connu UNGÉLEC ?','origine']];
   const lines = fields.map(([label, name]) => [label, String(data.get(name)).trim()]).filter(([, value]) => value);
   if (window.ungelecLead) {
