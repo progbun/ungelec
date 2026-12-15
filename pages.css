@@ -280,5 +280,5 @@
 .table-frame tr.cat th{background:#eef2f7;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;color:#3c4a5a;padding:.55rem .9rem;border-top:1px solid #d8e0e8}
 .table-frame tr.cat:first-child th{border-top:0}
 .svc-alert{margin:0 0 1rem;padding:.55rem .8rem;border-left:3px solid var(--blue);background:var(--pale);border-radius:0 6px 6px 0;color:var(--ink);font-size:.95rem;line-height:1.5}
-.svc-alert a{color:var(--blue);font-weight:600}
-.card .svc-alert{margin:.8rem 0 0}
+.svc-alert a,.card li.svc-alert a{display:inline;margin-top:0;color:var(--blue);font-weight:650}
+.card li.svc-alert{margin:.55rem 0 .3rem;padding:.15rem .6rem;border-radius:0 6px 6px 0}
