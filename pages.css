@@ -266,3 +266,15 @@
 .footer .footer-qr img{width:112px;height:112px;display:block}
 .footer .footer-qr p{margin:0;font-size:.82rem;line-height:1.4;color:#cbd5e1}
 .footer .footer-qr strong{color:#fff}
+
+/* Tarifs par catégorie : colonne montant fixe */
+.table-frame.tarifs th:last-child,
+.table-frame.tarifs td:last-child{width:16rem}
+@media(max-width:46.25rem){.table-frame.tarifs th:last-child,
+.table-frame.tarifs td:last-child{width:8.5rem}}
+#prestations h3{margin:2.2rem 0 .6rem}
+#prestations article:first-of-type h3{margin-top:1.6rem}
+
+/* Index : lignes d'en-tete de categorie dans l'apercu tarifs */
+.table-frame tr.cat th{background:#eef2f7;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;color:#3c4a5a;padding:.55rem .9rem;border-top:1px solid #d8e0e8}
+.table-frame tr.cat:first-child th{border-top:0}
