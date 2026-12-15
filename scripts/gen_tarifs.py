@@ -31,10 +31,10 @@ TARIFS = [
     ("Remplacement standard d’une prise ou d’un interrupteur sur point existant", "Dès 95 € (hors fournitures)"),
     ("Recherche de panne électrique", "135 € forfait jusqu’à 2 h"),
     ("Tableau, mise en sécurité, rénovation, informatique, domotique, caméras, interphones et capteurs", "Sur devis"),
-    ("Prise renforcée 16 A pour véhicule électrique : circuit dédié, disjoncteur 20 A, fournie et posée, tracé de moins de 20 m, protection différentielle type A déjà libre au tableau", "500 à 600 € TTC"),
-    ("Prise renforcée 16 A avec création de la protection différentielle adaptée (interrupteur différentiel type A)", "720 à 900 € TTC"),
-    ("Borne de recharge murale jusqu’à 3,7 kW (monophasé), fournie et posée avec ses protections, tracé de moins de 20 m", "1 350 à 1 700 € TTC"),
-    ("Pose seule d’une borne fournie par le client, jusqu’à 3,7 kW, avec protections, tracé de moins de 20 m", "700 à 850 € TTC"),
+    ("Prise renforcée 16 A pour véhicule électrique : circuit dédié, disjoncteur 20 A, fournie et posée, tracé de moins de 20 m, protection différentielle type A déjà libre au tableau", "500 à 600 €"),
+    ("Prise renforcée 16 A avec création de la protection différentielle adaptée (interrupteur différentiel type A)", "720 à 900 €"),
+    ("Borne de recharge murale jusqu’à 3,7 kW (monophasé), fournie et posée avec ses protections, tracé de moins de 20 m", "1 350 à 1 700 €"),
+    ("Pose seule d’une borne fournie par le client, jusqu’à 3,7 kW, avec protections, tracé de moins de 20 m", "700 à 850 €"),
     ("Fourreau télécom privatif : repérage du blocage", "169 € jusqu’à 1 h 30"),
     ("Fourreau télécom privatif : repérage et débouchage simple", "249 € au total jusqu’à 2 h"),
 ]
@@ -181,7 +181,7 @@ def main() -> None:
 <div class="grid">
 <article class="card"><span class="rule"></span><h3>Devis gratuit</h3><p>Main-d’œuvre, fournitures et déplacement éventuel sont détaillés avant tout engagement.</p></article>
 <article class="card"><span class="rule"></span><h3>Validité du devis</h3><p>30 jours à compter de son émission.</p></article>
-<article class="card"><span class="rule"></span><h3>TVA non applicable</h3><p>Franchise en base de TVA, article 293 B du CGI.</p></article>
+<article class="card"><span class="rule"></span><h3>TVA non applicable</h3><p>Franchise en base de TVA, article 293 B du CGI : aucune TVA ne s'ajoute au devis, le prix annoncé est le prix payé.</p></article>
 <article class="card"><span class="rule"></span><h3>Fournitures</h3><p>Matériel professionnel ou fourni par vous, chiffré au devis.</p></article>
 <article class="card"><span class="rule"></span><h3>Petites interventions</h3><p>Une prestation seule est possible : indiquez la commune et le besoin.</p></article>
 <article class="card"><span class="rule"></span><h3>Travaux regroupés</h3><p>Listez plusieurs petits travaux dans la même demande pour un seul passage.</p></article>
