@@ -16,26 +16,50 @@ BASE = "https://ungelec.fr/"
 DEVIS_URL = "index.html#contact"
 ZONE_URL = "index.html#zone"
 
-TARIFS = [
-    ("Électricité, taux horaire", "70 € / h"),
-    ("Petit bricolage, taux horaire", "50 € / h"),
-    ("Montage de mobilier en kit", "dès 60 € par meuble"),
-    ("Suspension de TV sur support fourni", "dès 90 €, jusqu’à 1 h 30"),
-    ("Fixation de miroir ou de tableau", "dès 55 €"),
-    ("Réfection de joint de silicone (douche, cuisine)", "dès 90 € par zone"),
-    ("Remplacement de poignée ou de serrure en porte existante", "dès 95 € (hors fournitures)"),
-    ("Réglage de porte coulissante", "dès 75 €"),
-    ("Pose de moustiquaire", "dès 45 € par fenêtre (hors fournitures)"),
-    ("Débouchage de siphon ou d’évier", "dès 89 €"),
-    ("Installation d’électroménager (four, micro-ondes encastrable, hotte)", "dès 90 €"),
-    ("Remplacement standard d’une prise ou d’un interrupteur sur point existant", "Dès 95 € (hors fournitures)"),
-    ("Recherche de panne électrique", "135 € forfait jusqu’à 2 h"),
-    ("Tableau, mise en sécurité, rénovation, informatique, domotique, caméras, interphones et capteurs", "Sur devis"),
-    ("Recharge véhicule électrique : prise renforcée 16 A fournie et posée, tracé de moins de 20 m — protection différentielle type A déjà libre, ou à créer", "À partir de 600 € ; À partir de 820 €"),
-    ("Recharge véhicule électrique : borne murale jusqu’à 3,7 kW fournie et posée avec ses protections, tracé de moins de 20 m — pose seule d’une borne fournie par le client", "À partir de 1 590 € ; À partir de 810 €"),
-    ("Fourreau télécom privatif : repérage du blocage", "169 € jusqu’à 1 h 30"),
-    ("Fourreau télécom privatif : repérage et débouchage simple", "249 € au total jusqu’à 2 h"),
+CATEGORIES = [
+    ("tarifs-electricite", "Électricité", [
+        ("Taux horaire", "70 € / h"),
+        ("Remplacement standard d’une prise ou d’un interrupteur sur point existant", "95&nbsp;€ / point, pose seule (hors fournitures)"),
+        ("Interrupteur ou prise, fourni et posé (appareillage standard Legrand) sur point existant", "dès 110&nbsp;€"),
+        ("Recherche de panne électrique", "135 € forfait jusqu’à 2 h"),
+        ("Tableau, mise en sécurité, rénovation, circuit spécialisé", "Sur devis"),
+    ], ''),
+    ("tarifs-recharge", "Borne de recharge et prise renforcée (IRVE)", [
+        ("Prise renforcée 16&nbsp;A fournie et posée, tracé de moins de 20&nbsp;m — protection différentielle type&nbsp;A déjà libre", "À partir de 600&nbsp;€"),
+        ("Idem, protection différentielle type&nbsp;A à créer dans le tableau", "À partir de 820&nbsp;€"),
+        ("Borne murale jusqu’à 3,7&nbsp;kW fournie et posée avec ses protections, tracé de moins de 20&nbsp;m", "À partir de 1 590&nbsp;€"),
+        ("Pose seule d’une borne fournie par le client", "À partir de 810&nbsp;€"),
+    ], '<p class="note"><a href="recharge-electrique.html">Temps de charge et périmètre détaillé</a></p>'),
+    ("tarifs-domotique", "Domotique et maison connectée", [
+        ("Ampoules, prises, capteurs, scénarios et applications associés", "Sur devis"),
+        ("Intégration multi-équipements ou reprise complète après changement de box", "Sur devis"),
+    ], ''),
+    ("tarifs-cameras", "Caméras, interphones et capteurs", [
+        ("Pose et configuration d’une caméra ou d’un détecteur", "Sur devis"),
+        ("Remplacement d’un interphone ou d’un visiophone existant", "Sur devis"),
+        ("Installation complète avec câblage et réglage des alertes", "Sur devis"),
+    ], ''),
+    ("tarifs-fourreau", "Fourreau télécom bloqué", [
+        ("Repérage du blocage", "169 € jusqu’à 1 h 30"),
+        ("Repérage et débouchage simple, au même passage", "249 € au total jusqu’à 2 h"),
+    ], ''),
+    ("tarifs-informatique", "Aide informatique", [
+        ("Ordinateur, tablette, imprimante, box et Wi-Fi, sauvegardes", "Sur devis"),
+    ], ''),
+    ("tarifs-bricolage", "Petit bricolage", [
+        ("Taux horaire", "50 € / h"),
+        ("Montage de mobilier en kit", "dès 60 € par meuble"),
+        ("Suspension de TV sur support fourni", "dès 90 €, jusqu’à 1 h 30"),
+        ("Fixation de miroir ou de tableau", "dès 55 €"),
+        ("Réfection de joint de silicone (douche, cuisine)", "dès 90 € par zone"),
+        ("Remplacement de poignée ou de serrure en porte existante", "dès 95 € (hors fournitures)"),
+        ("Réglage de porte coulissante", "dès 75 €"),
+        ("Pose de moustiquaire", "dès 45 € par fenêtre (hors fournitures)"),
+        ("Débouchage de siphon ou d’évier", "dès 89 €"),
+        ("Installation d’électroménager (four, micro-ondes encastrable, hotte)", "dès 90 €"),
+    ], ''),
 ]
+
 
 DEPLACEMENTS = [
     ("Jusqu’à 30 km par la route", "Offert"),
@@ -69,7 +93,17 @@ FAQ = [
 
 
 def main() -> None:
-    lignes = "\n".join(f"<tr><td>{a}</td><td>{b}</td></tr>" for a, b in TARIFS)
+    blocs = []
+    entete = '<thead><tr><th scope="col">Prestation</th><th scope="col">Montant indicatif</th></tr></thead>\n'
+    for i, (cid, titre, rows, note) in enumerate(CATEGORIES):
+        corps = "\n".join(f"<tr><td>{a}</td><td>{b}</td></tr>" for a, b in rows)
+        blocs.append(
+            f'<article id="{cid}">\n<h3>{titre}</h3>\n'
+            f'<div class="table-frame tarifs"><table>\n'
+            f'{entete if i == 0 else ""}'
+            f'<tbody>\n{corps}\n</tbody>\n</table></div>\n{note}</article>'
+        )
+    categories = "\n".join(blocs)
     lignes_dep = "\n".join(f"<tr><td>{a}</td><td>{b}</td></tr>" for a, b in DEPLACEMENTS)
     faq_html = "\n".join(
         f"<details><summary>{q}</summary><p>{r}</p></details>" for q, r in FAQ
@@ -135,15 +169,13 @@ def main() -> None:
 </div>
 </section>
 
-<section class="section tint">
+<section class="section tint" id="prestations">
 <div class="wrap">
 <div class="section-title"><h2>Prestations</h2><a href="index.html#services">Détail des prestations</a></div>
-<div class="table-frame"><table>
-<thead><tr><th scope="col">Prestation</th><th scope="col">Montant indicatif</th></tr></thead>
-<tbody>
-{lignes}
-</tbody>
-</table></div>
+<p class="lead">Les tarifs sont regroupés par catégorie de prestation. Les montants sont indicatifs et concernent la main-d’œuvre, sauf mention contraire ; le devis écrit fixe le prix applicable.</p>
+<div class="stack">
+{categories}
+</div>
 </div>
 </section>
 
