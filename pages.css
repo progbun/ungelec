@@ -32,6 +32,7 @@
 #photo-caption { color:#fff; overflow-wrap:anywhere; }
 
 .home-services{grid-template-columns:repeat(4,minmax(0,1fr))}
+.home-services .price-note{margin:.6rem 0 0;font-weight:760;color:var(--navy)}
 
 .hero-carousel .hero-image{border-radius:.65rem .65rem 0 0}
 .hero-photo-controls{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.45rem;background:var(--page);color:var(--ink);padding:.45rem;border-radius:0 0 .65rem .65rem}
