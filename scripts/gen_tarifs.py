@@ -31,10 +31,8 @@ TARIFS = [
     ("Remplacement standard d’une prise ou d’un interrupteur sur point existant", "Dès 95 € (hors fournitures)"),
     ("Recherche de panne électrique", "135 € forfait jusqu’à 2 h"),
     ("Tableau, mise en sécurité, rénovation, informatique, domotique, caméras, interphones et capteurs", "Sur devis"),
-    ("Prise renforcée 16 A pour véhicule électrique : circuit dédié, disjoncteur 20 A, fournie et posée, tracé de moins de 20 m, protection différentielle type A déjà libre au tableau", "500 à 600 €"),
-    ("Prise renforcée 16 A avec création de la protection différentielle adaptée (interrupteur différentiel type A)", "720 à 900 €"),
-    ("Borne de recharge murale jusqu’à 3,7 kW (monophasé), fournie et posée avec ses protections, tracé de moins de 20 m", "1 350 à 1 700 €"),
-    ("Pose seule d’une borne fournie par le client, jusqu’à 3,7 kW, avec protections, tracé de moins de 20 m", "700 à 850 €"),
+    ("Recharge véhicule électrique : prise renforcée 16 A fournie et posée, tracé de moins de 20 m — protection différentielle type A déjà libre, ou à créer", "500 à 600 € ; 720 à 900 €"),
+    ("Recharge véhicule électrique : borne murale jusqu’à 3,7 kW fournie et posée avec ses protections, tracé de moins de 20 m — pose seule d’une borne fournie par le client", "1 350 à 1 700 € ; 700 à 850 €"),
     ("Fourreau télécom privatif : repérage du blocage", "169 € jusqu’à 1 h 30"),
     ("Fourreau télécom privatif : repérage et débouchage simple", "249 € au total jusqu’à 2 h"),
 ]
@@ -155,7 +153,7 @@ def main() -> None:
 <h2>Comment le prix est établi</h2>
 <ul>
 <li>L’établissement du devis est gratuit.</li>
-<li>Les prix affichés concernent la main-d’œuvre ; les fournitures éventuelles sont chiffrées à part.</li>
+<li>Les prix affichés concernent la main-d’œuvre ; les fournitures éventuelles sont chiffrées à part, sauf pour la recharge véhicule électrique où la prise ou la borne est comprise dans la ligne.</li>
 <li>Le forfait de recherche de panne électrique est de 135 € jusqu’à 2 h. Au-delà, le temps supplémentaire est facturé à 70 € par heure, après votre accord.</li>
 <li>Le tarif dès 95 € concerne le remplacement standard d’un appareil sur un point existant, hors fournitures.</li>
 <li>Pour les interventions au taux horaire, le temps passé sur place est facturé au prorata, sans arrondi à l’heure supérieure.</li>
