@@ -54,3 +54,14 @@ html { scroll-padding-top: 6rem; }
 .footer .footer-qr img{width:112px;height:112px;display:block}
 .footer .footer-qr p{margin:0;font-size:.82rem;line-height:1.4;color:#cbd5e1}
 .footer .footer-qr strong{color:#fff}
+
+/* Bandeau sur une seule ligne entre 992 px et 1248 px (evite le retour a la ligne). */
+.bar .nav { flex-wrap: nowrap; min-width: 0; }
+@media (min-width: 62.01rem) and (max-width: 78rem) {
+  .bar .wrap { gap: .35rem .7rem; }
+  .bar .nav { gap: 0; }
+  .bar .nav a { font-size: .85rem; padding: .34rem .4rem; }
+  .bar .brand { font-size: 1.12rem; gap: .45rem; }
+  .bar .brand-mark { width: 30px; height: auto; }
+  .bar .header-quote { font-size: .9rem; padding: .72rem 1rem; }
+}
