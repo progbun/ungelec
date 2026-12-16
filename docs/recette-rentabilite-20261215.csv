@@ -1,7 +1,7 @@
-prestation;prix_affiche_eur;duree_h;materiel_eur;net_par_heure_eur;plancher_net_h_eur;prix_minimum_pour_plancher_eur;ecart_eur;verdict;statut_15_12
+﻿prestation;prix_affiche_eur;duree_h;materiel_eur;net_par_heure_eur;plancher_net_h_eur;prix_minimum_pour_plancher_eur;ecart_eur;verdict;statut_15_12
 Taux horaire electricite;70.0;1.0;0.0;54.95;60.0;76.43;6.43;SOUS PLANCHER;prix maintenu, objectif de remuneration revu a la baisse
 Taux horaire bricolage/multiservices;50.0;1.0;0.0;39.25;60.0;76.43;26.43;SOUS PLANCHER;prix maintenu, objectif de remuneration revu a la baisse
 Forfait recherche de panne (2 h);135.0;2.0;0.0;52.99;60.0;152.87;17.87;SOUS PLANCHER;prix maintenu, objectif de remuneration revu a la baisse
 Heure supplementaire au-dela du forfait;70.0;1.0;0.0;54.95;60.0;76.43;6.43;SOUS PLANCHER;prix maintenu, objectif de remuneration revu a la baisse
-Prise electrique posee (main d'oeuvre seule ~0,5 h, mat. 20 EUR);95.0;0.5;20.0;112.71;60.0;65.96;-29.04;OK;prix maintenu, objectif de remuneration revu a la baisse
-Point lumineux (0,33 h, mat. 15 EUR);95.0;0.3333;15.0;182.75;60.0;46.28;-48.72;OK;prix maintenu, objectif de remuneration revu a la baisse
+Prise electrique posee (main d'oeuvre seule ~0,5 h, mat. 20 EUR);95.0;0.5;20.0;117.75;60.0;58.22;36.78;OK;prix maintenu, objectif de remuneration revu a la baisse
+Point lumineux (0,33 h, mat. 15 EUR);95.0;0.3333;15.0;188.42;60.0;40.48;54.52;OK;prix maintenu, objectif de remuneration revu a la baisse
