@@ -19,6 +19,7 @@ from __future__ import annotations
 import argparse
 import csv
 import glob
+import html as _html
 import os
 import re
 import sys
@@ -44,7 +45,7 @@ NOT_TARIFF = {120: "seuil de consommation pour la prime, mention commerciale"}
 
 def money_set(html):
     """Montants en euros d'une page HTML : balises retirees, milliers fusionnes."""
-    txt = re.sub(r"<[^>]+>", " ", html).replace("\xa0", " ").replace("\u202f", " ")
+    txt = _html.unescape(re.sub(r"<[^>]+>", " ", html)).replace("\xa0", " ").replace("\u202f", " ")
     out = set()
     for m in re.finditer(r"(\d{1,3}(?:[ ]\d{3})+|\d{1,5})\s*€", txt):
         out.add(float(m.group(1).replace(" ", "")))
