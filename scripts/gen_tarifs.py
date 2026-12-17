@@ -26,7 +26,7 @@ CATEGORIES = [
     ], ''),
     ("tarifs-recharge", "Borne de recharge et prise renforcée (IRVE)", [
         ("Prise renforcée 16&nbsp;A fournie et posée, tracé de moins de 20&nbsp;m — protection différentielle type&nbsp;A déjà libre", "À partir de 600&nbsp;€"),
-        ("Idem, protection différentielle type&nbsp;A à créer dans le tableau", "À partir de 820&nbsp;€"),
+        ("Prise renforcée 16&nbsp;A fournie et posée, tracé de moins de 20&nbsp;m — protection différentielle type&nbsp;A à créer dans le tableau", "À partir de 820&nbsp;€"),
         ("Borne murale jusqu’à 3,7&nbsp;kW fournie et posée avec ses protections, tracé de moins de 20&nbsp;m", "À partir de 1 590&nbsp;€"),
         ("Pose seule d’une borne fournie par le client", "À partir de 810&nbsp;€"),
     ], '<p class="note"><a href="recharge-electrique.html">Temps de charge et périmètre détaillé</a></p>'),
