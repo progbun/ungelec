@@ -71,6 +71,7 @@ def shell(*, title, description, canonical, main, jsonld, og_type="website", rob
 <meta name="theme-color" content="#132238">
 {ICONS}
 <link rel="stylesheet" href="pages.css">
+<link rel="stylesheet" href="navigation.css">
 <script type="application/ld+json">
 {jsonld}
 </script>
