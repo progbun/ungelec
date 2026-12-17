@@ -15,6 +15,9 @@ create table if not exists private.dd_anomalies_20261214 (
   motif text not null
 );
 
+-- id est GENERATED ALWAYS : on retire l'identite pour pouvoir recopier les id d'origine.
+alter table private.dd_anomalies_20261214 alter column id drop identity if exists;
+
 with cible as (
   delete from public.demandes_devis d
   where btrim(coalesce(d.telephone, '')) = ''
@@ -24,6 +27,7 @@ with cible as (
   returning d.*
 )
 insert into private.dd_anomalies_20261214
+overriding system value
 select c.*, now(), 'champs structurants vides' from cible c;
 
 commit;
