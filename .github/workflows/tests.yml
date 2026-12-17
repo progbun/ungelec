@@ -33,6 +33,9 @@ jobs:
       - name: Bloc de redirections à jour
         run: python scripts/gen_redirects.py --check
 
+      - name: Header et footer harmonisés (Espace Pro après FAQ)
+        run: python scripts/gen_layout.py --check
+
       - name: Recette du validateur de demandes de devis
         run: python -m unittest discover -s tests -p "test_*.py" -v
 

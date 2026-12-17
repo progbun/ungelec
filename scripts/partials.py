@@ -19,23 +19,18 @@ VILLES_LIEES = [
     ("electricien-macon.html", "Mâcon"),
 ]
 
-HEADER = """<header class="bar"><div class="wrap">
-<a class="brand" href="index.html" aria-label="UNGÉLEC, accueil"><img class="brand-mark" src="logo.svg" width="36" height="40" alt="">UNGÉLEC</a>
-<button type="button" class="btn outline nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button>
-<nav class="nav" id="main-nav" aria-label="Navigation principale">
-<a href="index.html#accueil">Accueil</a><a href="index.html#services">Services</a><a href="tarifs.html">Tarifs</a><a href="index.html#zone">Zone d’intervention</a><a href="index.html#realisations">Réalisations</a><a href="index.html#faq">FAQ</a>
-</nav><a class="btn dark header-quote" href="index.html#contact">Demander un devis</a>
-</div></header>"""
+import sys
+from pathlib import Path as _Path
+
+sys.path.insert(0, str(_Path(__file__).resolve().parent))
+# Header et footer communs a toutes les pages : source unique scripts/gen_layout.py (issue #94).
+from gen_layout import FOOTER_SECONDAIRE as FOOTER, HEADER_SECONDAIRE as HEADER  # noqa: E402
 
 VILLES_FOOTER = "".join(
     f'<li><a href="{fichier}">{nom}</a></li>' for fichier, nom in VILLES_LIEES
 )
 
-FOOTER = f"""<footer class="footer"><div class="wrap">
-<div><strong>UNGÉLEC</strong><p>Bunly Ung · Malafretaz (01340)</p><div class="footer-qr"><a href="/carte/" aria-label="Ouvrir ma carte de visite numérique"><img src="/carte/qr.svg" width="112" height="112" alt="QR code vers la carte de visite UNGÉLEC"></a><p><strong>Ajoutez-moi à vos contacts</strong><br>Scannez ce code pour partager UNGÉLEC.</p></div><p>SIREN 824 533 103 · SIRET 824 533 103 00027</p></div>
-<div><strong>Contact</strong><p><a href="tel:{TEL}">{TEL_AFFICHE}</a><br><a href="mailto:{MAIL}">{MAIL}</a></p><p>Lun, mar, jeu, ven 8 h–19 h<br>Mer, sam 8 h–12 h</p><a class="btn whatsapp" href="{WHATSAPP}">WhatsApp</a> <a class="btn whatsapp" href="{FACEBOOK}" rel="noopener">Page Facebook</a></div>
-<div><strong>Informations</strong><p><a href="tarifs.html">Tarifs</a><br><a href="index.html#services">Prestations</a><br><a href="mentions-legales.html">Mentions légales</a><br><a href="politique-confidentialite.html">Confidentialité</a></p></div>
-</div></footer>"""
+
 
 MOBILE = f"""<div class="mobile-actions" id="mobile-actions"><div class="wrap">
 <a class="btn outline" href="tel:{TEL}">Appeler</a>
