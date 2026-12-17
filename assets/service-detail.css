@@ -48,3 +48,11 @@
 .service-why>summary{display:list-item;list-style-position:inside;cursor:pointer;font-weight:700;line-height:1.45;min-height:44px;padding:.65rem .8rem;box-sizing:border-box;color:#132238;background:transparent;border-radius:.5rem}
 .service-why>summary:hover{background:#f0f5f9}.service-why>summary:focus-visible{outline:2px solid #185a91;outline-offset:2px}.service-why[open]>summary{border-bottom:1px solid #cbd9e4}
 .service-why-body{padding:.75rem .8rem;line-height:1.55}.service-why-body p{margin:0 0 .55rem!important;color:#263b51}.service-why-body p:last-child{margin-bottom:0!important}.service-why-body a{overflow-wrap:anywhere}
+
+/* Réponses enrichies : lecture mobile et encarts contextuels. */
+.service-why > summary { white-space: normal; overflow-wrap: anywhere; }
+.service-why-body { min-width: 0; overflow-wrap: anywhere; }
+.service-why-body strong { color: #132238; }
+.service-why-body .service-why-note { padding: .65rem .75rem; border-inline-start: 3px solid #185a91; background: #f0f5f9; border-radius: .25rem; }
+.service-why-body .service-why-source { font-size: .9em; }
+@media (max-width: 40rem) { .service-why > summary, .service-why-body { padding-inline: .65rem; } }
