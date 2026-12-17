@@ -57,7 +57,38 @@ python -m unittest tests.test_validate_lead -v   # 3 tests, 46 cas
 - [x] Honeypot + recette Playwright (3 tests, voir `tests/lead-honeypot.spec.js`)
 - [x] Migration SQL redigee, sauvegarde et rollback inclus
 - [x] Validateur serveur + 40 cas de recette
-- [ ] Migration appliquee en production : necessite l'acces Supabase, a faire
-      avec `supabase db push` ou le SQL editor, puis rejouer la recette.
+- [x] Migration appliquee en production le 2026-12-16 (projet
+      `eogxfiacbvohferjwfif`) : 60 lignes non conformes deplacees dans
+      `private.dd_anomalies_20261214`, 1 lead reel conserve.
+- [x] Recette rejouee contre l'API en production (12/12)
 - [ ] Endpoint serveur qui remplace l'insertion navigateur : a decider
       (PHP sur l'hebergement actuel, ou Edge Function Supabase).
+
+## Recette de production (2026-12-16)
+
+Insertion anonyme (`anon`) contre `POST /rest/v1/demandes_devis` :
+
+| Cas | Attendu | Obtenu |
+| --- | --- | --- |
+| Demande valide | 201 | 201 |
+| Commune vide | 400 `dd_commune` | 400 `dd_commune` |
+| Besoin vide | 400 `dd_besoin` | 400 `dd_besoin` |
+| Prenom 71 caracteres | 400 `dd_len_prenom` | 400 `dd_len_prenom` |
+| E-mail invalide | 400 `dd_email` | 400 `dd_email` |
+| Besoin 1501 caracteres | 400 `dd_len_besoin` | 400 `dd_len_besoin` |
+| Secteur 121 caracteres | 400 `dd_len_secteur` | 400 `dd_len_secteur` |
+| Doublon meme telephone < 10 min | 409 | 409 |
+| `SELECT` anonyme | 401 | 401 (42501) |
+| `UPDATE` anonyme | 401 | 401 (42501) |
+| `DELETE` anonyme | 401 | 401 (42501) |
+
+Cablage du site en production : depuis `https://ungelec.fr/`, le `submit` du
+formulaire declenche bien `POST /rest/v1/demandes_devis` (ligne creee puis
+supprimee apres verification). Les lignes de recette ont ete purgees ; la table
+ne contient que des demandes reelles.
+
+Note d'execution : `private.dd_anomalies_20261214.id` est une colonne
+`GENERATED ALWAYS`. La copie des identifiants d'origine exige
+`overriding system value` (et la suppression de l'identite sur la table
+d'anomalies), sinon PostgreSQL refuse l'`INSERT`.
+
