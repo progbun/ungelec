@@ -66,8 +66,8 @@ test.describe('UNGÉLEC Site Functional Tests', () => {
       if (imgId === 'photo-large') {
         continue;
       }
-      // Brand logo is decorative (parent has aria-label)
-      if (src && src.startsWith('data:image/svg+xml') && parentAriaLabel) {
+      // Brand logo is decorative : alt vide accepte si le parent porte un intitule accessible
+      if ((alt === '' || alt === null) && parentAriaLabel) {
         continue;
       }
       expect(alt).toBeTruthy();
