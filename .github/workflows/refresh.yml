@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 jobs:
   refresh:
@@ -23,6 +24,7 @@ jobs:
       - name: Regenerate llms.txt
         run: python scripts/gen_llms.py
       - name: Commit and push if changed
+        id: push
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
@@ -32,4 +34,14 @@ jobs:
           else
             git commit -m "chore: auto-refresh sitemap and llms.txt"
             git push
+            echo "changed=1" >> "$GITHUB_OUTPUT"
           fi
+      # Un push fait avec GITHUB_TOKEN ne declenche aucun autre workflow : sans
+      # cette etape, les fichiers regeneres restaient dans le depot et n'etaient
+      # jamais envoyes sur OVH (constate le 17/12/2026 : llms-full.txt en ligne
+      # contenait encore l'ancien texte et nfc.html n'etait pas la redirection).
+      - name: Déployer si les fichiers ont changé
+        if: steps.push.outputs.changed == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --ref main
