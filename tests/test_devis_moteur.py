@@ -1,0 +1,280 @@
+# -*- coding: utf-8 -*-
+"""Recette de la grille tarifaire validée le 18/12/2026 (issue #100).
+
+Lancer : python -m unittest discover -s tests -p "test_*.py" -v
+"""
+import sys
+import unittest
+from decimal import Decimal
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
+
+import devis_moteur as dm  # noqa: E402
+
+
+def devis(visites):
+    return dm.calculer({"visites": visites})
+
+
+def total(visites):
+    return devis(visites)["prix_net_total"]
+
+
+def visite(distance, *prestations):
+    return {"distance_km": distance, "prestations": list(prestations)}
+
+
+class RecettePoseSeule(unittest.TestCase):
+    """Pose seule : 1er point 95 EUR, chaque point supplémentaire 55 EUR, même visite, même adresse."""
+
+    def test_quantites_a_30_km(self):
+        attendus = {1: 95, 2: 150, 3: 205, 4: 260, 5: 315, 10: 590}
+        for n, attendu in attendus.items():
+            with self.subTest(points=n):
+                d = devis([visite(10, {"type": "pose_seule", "quantite": n})])
+                self.assertEqual(d["prix_net_total"], attendu)
+                self.assertFalse(d["prix_net_total_partiel"])
+
+    def test_deux_points_a_35_ou_40_km(self):
+        for km in (35, 40):
+            with self.subTest(km=km):
+                self.assertEqual(
+                    total([visite(km, {"type": "pose_seule", "quantite": 2})]), 175)
+
+    def test_deux_points_a_40_01_ou_50_km(self):
+        for km in (40.01, 50):
+            with self.subTest(km=km):
+                self.assertEqual(
+                    total([visite(km, {"type": "pose_seule", "quantite": 2})]), 195)
+
+    def test_deux_points_a_50_01_km_sur_devis_sans_total_invente(self):
+        d = devis([visite(50.01, {"type": "pose_seule", "quantite": 2})])
+        self.assertTrue(d["prix_net_total_partiel"])
+        dep = [l for l in d["lignes"] if l["type"] == "deplacement"][0]
+        self.assertIsNone(dep["montant_net"])
+        self.assertIsNone(dep["prix_unitaire_net"])
+        # Seules les prestations chiffrées sont totalisées : 95 + 55 = 150, aucun montant de déplacement.
+        self.assertEqual(d["prix_net_total"], 150)
+        self.assertTrue(any("au-delà de 50 km" in m for m in d["mentions_a_confirmer"]))
+
+    def test_deux_visites_distinctes_un_point_chacune(self):
+        self.assertEqual(total([
+            visite(12, {"type": "pose_seule", "quantite": 1}),
+            visite(28, {"type": "pose_seule", "quantite": 1}),
+        ]), 190)
+
+    def test_pose_seule_a_40_km(self):
+        self.assertEqual(total([visite(40, {"type": "pose_seule", "quantite": 1})]), 120)
+
+    def test_pas_de_double_facturation_ni_de_minimum_en_double(self):
+        d = devis([visite(30, {"type": "pose_seule", "quantite": 2})])
+        self.assertEqual(d["prix_net_total"], 150)
+        self.assertEqual(len([l for l in d["lignes"] if l["type"] == "deplacement"]), 1)
+        self.assertFalse([l for l in d["lignes"] if l["type"] == "minimum_intervention"])
+        self.assertFalse([l for l in d["lignes"] if l["type"] == "deplacement"
+                          and l["montant_net"] not in (0.0,)])
+
+    def test_points_repartis_sur_plusieurs_lignes_meme_visite(self):
+        # 1 + 2 points dans la même visite : 95 + 55 + 55 = 205 (pas 95 + 95 + 55).
+        self.assertEqual(total([visite(10, {"type": "pose_seule", "quantite": 1},
+                                       {"type": "pose_seule", "quantite": 2})]), 205)
+
+
+class RecetteHorairesEtPanne(unittest.TestCase):
+    def test_bricolage_1h_a_35_km(self):
+        self.assertEqual(total([visite(35, {"type": "bricolage", "duree_h": 1})]), 95)
+
+    def test_panne_2h30_a_10_km(self):
+        d = dm.calculer({"visites": [visite(10, {
+            "type": "panne", "quantite": 1, "duree_h": 2.5, "accord_heure_sup": True})]})
+        self.assertEqual(d["prix_net_total"], 205)
+        self.assertFalse(d["prix_net_total_partiel"])
+
+    def test_panne_jusqua_2h_plus_pose_a_35_km(self):
+        self.assertEqual(total([visite(35,
+            {"type": "panne", "quantite": 1, "duree_h": 2},
+            {"type": "pose_seule", "quantite": 1})]), 255)
+
+    def test_electricite_1h30_a_10_km(self):
+        self.assertEqual(total([visite(10, {"type": "electricite", "duree_h": 1.5})]), 105)
+
+    def test_prorata_sans_arrondi_a_lheure_superieure(self):
+        # 1 h 45 à 70 EUR/h = 122,50 EUR (aucun arrondi à 2 h).
+        self.assertEqual(total([visite(10, {"type": "electricite", "duree_h": 1.75})]), 122.5)
+        self.assertEqual(total([visite(10, {"type": "bricolage", "duree_h": 3.2})]), 160)
+
+    def test_prorata_sous_le_minimum_ramene_a_95(self):
+        # 1 h 15 d'électricité = 87,50 EUR -> minimum d'intervention 95 EUR déplacement inclus.
+        d = devis([visite(10, {"type": "electricite", "duree_h": 1.25})])
+        self.assertEqual(d["prix_net_total"], 95)
+        compl = [l for l in d["lignes"] if l["type"] == "minimum_intervention"]
+        self.assertEqual(len(compl), 1)
+        self.assertEqual(compl[0]["montant_net"], 7.5)
+
+    def test_panne_heure_supplementaire_entamee(self):
+        # 2 h 01 -> 1 heure supplémentaire entamée = 70 EUR.
+        d = dm.calculer({"visites": [visite(10, {
+            "type": "panne", "quantite": 1, "duree_h": 2.01, "accord_heure_sup": True})]})
+        self.assertEqual(d["prix_net_total"], 205)
+        # 4 h -> 2 heures supplémentaires entamées = 140 EUR.
+        d = dm.calculer({"visites": [visite(10, {
+            "type": "panne", "quantite": 1, "duree_h": 4, "accord_heure_sup": True})]})
+        self.assertEqual(d["prix_net_total"], 275)
+
+    def test_panne_au_dela_de_2h_sans_accord_reste_a_confirmer(self):
+        d = dm.calculer({"visites": [visite(10, {
+            "type": "panne", "quantite": 1, "duree_h": 2.5})]})
+        self.assertTrue(d["prix_net_total_partiel"])
+        self.assertEqual(d["prix_net_total"], 135)
+        self.assertTrue(any("accord" in m for m in d["mentions_a_confirmer"]))
+
+    def test_minimum_intervention_95_deplacement_inclus(self):
+        # 1 h de bricolage à 10 km = 50 EUR -> complément 45 EUR pour atteindre 95 EUR.
+        d = devis([visite(10, {"type": "bricolage", "duree_h": 1})])
+        self.assertEqual(d["prix_net_total"], 95)
+        compl = [l for l in d["lignes"] if l["type"] == "minimum_intervention"]
+        self.assertEqual(len(compl), 1)
+        self.assertEqual(compl[0]["montant_net"], 45.0)
+
+
+class RecetteDeplacement(unittest.TestCase):
+    def test_limites_exactes_et_immediatement_superieures(self):
+        # (distance, déplacement attendu, statut)
+        cas = [
+            (0, 0, "offert"),
+            (30, 0, "offert"),
+            (30.01, 25, "facture"),
+            (40, 25, "facture"),
+            (40.01, 45, "facture"),
+            (50, 45, "facture"),
+        ]
+        for km, attendu, statut in cas:
+            with self.subTest(km=km):
+                montant, st = dm.deplacement_du_km(km)
+                self.assertEqual(st, statut)
+                self.assertEqual(float(montant), attendu)
+        for km in (50.01, 51, 120):
+            with self.subTest(km=km):
+                montant, st = dm.deplacement_du_km(km)
+                self.assertIsNone(montant)
+                self.assertEqual(st, "a_confirmer")
+
+    def test_un_seul_deplacement_par_visite(self):
+        d = devis([visite(45, {"type": "electricite", "duree_h": 2},
+                          {"type": "pose_seule", "quantite": 2},
+                          {"type": "bricolage", "duree_h": 1})])
+        deps = [l for l in d["lignes"] if l["type"] == "deplacement"]
+        self.assertEqual(len(deps), 1)
+        self.assertEqual(deps[0]["montant_net"], 45.0)
+        # 140 + 150 + 50 + 45 = 385, aucune dégressivité, un seul déplacement.
+        self.assertEqual(d["prix_net_total"], 385)
+
+    def test_deux_visites_deux_deplacements_distincts(self):
+        d = devis([
+            visite(45, {"type": "pose_seule", "quantite": 1}),
+            visite(35, {"type": "pose_seule", "quantite": 1}),
+        ])
+        deps = [l for l in d["lignes"] if l["type"] == "deplacement"]
+        self.assertEqual([x["montant_net"] for x in deps], [45.0, 25.0])
+        self.assertEqual(d["prix_net_total"], 95 + 45 + 95 + 25)
+
+
+class NonDegressiviteFourniPose(unittest.TestCase):
+    def test_fourni_pose_unitaire_constant(self):
+        for n, attendu in ((1, 110), (2, 220), (3, 330), (5, 550), (10, 1100)):
+            with self.subTest(points=n):
+                d = devis([visite(10, {"type": "fourni_posee_standard", "quantite": n})])
+                self.assertEqual(d["prix_net_total"], attendu)
+                self.assertFalse(d["prix_net_total_partiel"])
+
+    def test_fourni_pose_jamais_inferieur_a_110_par_point(self):
+        d = devis([visite(10, {"type": "fourni_posee_standard", "quantite": 4})])
+        for l in d["lignes"]:
+            if l["type"] == "fourni_posee_standard":
+                self.assertEqual(l["prix_unitaire_net"], 110.0)
+
+    def test_melange_pose_seule_et_fourni_pose(self):
+        # 2 pose seule + 1 fourni-posé à 30 km : 95 + 55 + 110 = 260.
+        self.assertEqual(total([visite(10,
+            {"type": "pose_seule", "quantite": 2},
+            {"type": "fourni_posee_standard", "quantite": 1})]), 260)
+
+
+class CasNonStandardEtInvalides(unittest.TestCase):
+    def test_prestations_hors_grille_jamais_chiffrees(self):
+        for typ in ("creation_circuit", "modification_circuit", "reparation_imprevue",
+                    "acces_complexe", "sur_devis"):
+            with self.subTest(typ=typ):
+                d = devis([visite(10, {"type": typ})])
+                self.assertTrue(d["prix_net_total_partiel"])
+                self.assertEqual(d["prix_net_total"], 0.0)  # aucun montant inventé
+                self.assertTrue(d["mentions_a_confirmer"])
+
+    def test_type_inconnu_bloque(self):
+        with self.assertRaises(dm.BlocageDevis) as ctx:
+            devis([visite(10, {"type": "forgeage", "quantite": 1})])
+        self.assertEqual(ctx.exception.code, "prix_inconnu")
+
+    def test_quantites_invalides(self):
+        for qte in (0, -1, 1.5, "abc", None, True):
+            with self.subTest(qte=qte):
+                with self.assertRaises(dm.BlocageDevis):
+                    devis([visite(10, {"type": "pose_seule", "quantite": qte})])
+
+    def test_durees_invalides(self):
+        for duree in (0, -2, None, "x", True):
+            with self.subTest(duree=duree):
+                with self.assertRaises(dm.BlocageDevis):
+                    devis([visite(10, {"type": "electricite", "duree_h": duree})])
+
+    def test_panne_quantite_unique(self):
+        for qte in (2, 0.5, 0):
+            with self.subTest(qte=qte):
+                with self.assertRaises(dm.BlocageDevis) as ctx:
+                    devis([visite(10, {"type": "panne", "quantite": qte})])
+                self.assertIn(ctx.exception.code, ("panne_quantite", "quantite_invalide"))
+
+    def test_distance_manquante_ou_negative(self):
+        with self.assertRaises(dm.BlocageDevis) as ctx:
+            dm.calculer({"visites": [{"prestations": [{"type": "pose_seule", "quantite": 1}]}]})
+        self.assertEqual(ctx.exception.code, "distance_manquante")
+        with self.assertRaises(dm.BlocageDevis) as ctx:
+            devis([visite(-1, {"type": "pose_seule", "quantite": 1})])
+        self.assertEqual(ctx.exception.code, "distance_negative")
+
+    def test_prix_saisi_interdit(self):
+        with self.assertRaises(dm.BlocageDevis) as ctx:
+            devis([visite(10, {"type": "pose_seule", "quantite": 1, "prix": 12})])
+        self.assertEqual(ctx.exception.code, "champ_prix_interdit")
+        with self.assertRaises(dm.BlocageDevis):
+            dm.calculer({"total": 10, "visites": []})
+
+    def test_prestations_ou_visites_vides(self):
+        for entree in ({"visites": []}, {"visites": [{"distance_km": 10, "prestations": []}]}, {}):
+            with self.subTest(entree=entree):
+                with self.assertRaises(dm.BlocageDevis):
+                    dm.calculer(entree)
+
+
+class MentionsEtDeterminisme(unittest.TestCase):
+    def test_mention_tva_obligatoire_et_aucun_ttc(self):
+        d = devis([visite(10, {"type": "pose_seule", "quantite": 1})])
+        self.assertEqual(d["mention_tva"], "TVA non applicable — article 293 B du CGI")
+        self.assertEqual(d["tva"], d["mention_tva"])
+        texte = dm.rendre_texte(d).lower()
+        self.assertNotIn("ttc", texte)
+        self.assertNotIn("taux de tva", texte)
+        self.assertNotIn("20 %", texte)
+        self.assertIn("devis gratuit", texte)
+        self.assertIsNone(d.get("total_ttc"))
+        self.assertIsNone(d.get("tva_taux_pct"))
+
+    def test_determinisme(self):
+        entree = {"visites": [visite(42, {"type": "pose_seule", "quantite": 3})]}
+        self.assertEqual(dm.calculer_json(entree), dm.calculer_json(entree))
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
