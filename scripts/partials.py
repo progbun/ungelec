@@ -1,10 +1,12 @@
 """Fragments HTML partagés par les pages secondaires (charte v50)."""
 
-TEL = "+33681924029"
-TEL_AFFICHE = "06 81 92 40 29"
-MAIL = "contact@ungelec.fr"
-WHATSAPP = "https://wa.me/33681924029?text=Bonjour%20UNG%C3%89LEC%2C%20je%20souhaite%20un%20devis."
-FACEBOOK = "https://www.facebook.com/people/Ung%C3%A9lec/61596509217699/"
+import sys
+from pathlib import Path as _Path
+
+sys.path.insert(0, str(_Path(__file__).resolve().parent))
+
+# Coordonnees et JSON-LD : source unique scripts/jsonld_business.py (site-new#41).
+from jsonld_business import FACEBOOK, MAIL, TEL, TEL_AFFICHE, WHATSAPP  # noqa: E402
 
 VILLES_LIEES = [
     ("electricien-montrevel.html", "Montrevel-en-Bresse"),
@@ -19,10 +21,6 @@ VILLES_LIEES = [
     ("electricien-macon.html", "Mâcon"),
 ]
 
-import sys
-from pathlib import Path as _Path
-
-sys.path.insert(0, str(_Path(__file__).resolve().parent))
 # Header et footer communs a toutes les pages : source unique scripts/gen_layout.py (issue #94).
 from gen_layout import FOOTER_SECONDAIRE as FOOTER, HEADER_SECONDAIRE as HEADER  # noqa: E402
 
@@ -34,7 +32,7 @@ VILLES_FOOTER = "".join(
 
 MOBILE = f"""<div class="mobile-actions" id="mobile-actions"><div class="wrap">
 <a class="btn outline" href="tel:{TEL}">Appeler</a>
-<a class="btn dark" href="index.html#contact">Demander un devis</a>
+<a class="btn dark" href="/#contact">Demander un devis</a>
 </div></div>"""
 
 SCRIPT = """<script src="pages.js" defer></script>"""

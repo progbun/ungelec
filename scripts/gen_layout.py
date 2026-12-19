@@ -1,9 +1,12 @@
-"""Harmonise le header et le footer sur toutes les pages publiques (issue #94).
+"""Harmonise le header, le footer et le bloc JSON-LD #business des pages publiques.
 
-Source canonique unique : les constantes HEADER / FOOTER ci-dessous.
+Header/footer : source canonique unique, constantes HEADER / FOOTER (issue #94).
+JSON-LD : source canonique unique, scripts/jsonld_business.py (site-new#41) ;
+          le bloc https://ungelec.fr/#business est identique sur toutes les pages
+          qui portent l'entite, et /carte/ recoit son JSON-LD minimal.
 Usage :
     python scripts/gen_layout.py --check   # ne modifie rien, code retour 1 si ecart
-    python scripts/gen_layout.py --apply    # reecrit les blocs header/footer
+    python scripts/gen_layout.py --apply    # reecrit header/footer et JSON-LD
 """
 from __future__ import annotations
 
@@ -13,6 +16,9 @@ import sys
 from pathlib import Path
 
 RACINE = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(RACINE / "scripts"))
+
+from jsonld_business import carte_avec_jsonld, harmoniser_html  # noqa: E402
 
 # Pages exclues : page carte NFC autonome (hors sitemap, sans header/footer).
 EXCLUES = {"nfc.html", "google774b4583880205f7.html"}
@@ -87,10 +93,10 @@ ACTIF = {
 
 # Variantes "page secondaire" (hors accueil) : utilisees par scripts/partials.py.
 HEADER_SECONDAIRE = HEADER.format(
-    home="index.html#accueil", services="index.html#services", tarifs="index.html#tarifs",
-    contact="index.html#contact", zone="index.html#zone",
-    realisations="index.html#realisations", faq="index.html#faq")
-FOOTER_SECONDAIRE = FOOTER.format(home="index.html#accueil")
+    home="/#accueil", services="/#services", tarifs="/#tarifs",
+    contact="/#contact", zone="/#zone",
+    realisations="/#realisations", faq="/#faq")
+FOOTER_SECONDAIRE = FOOTER.format(home="/#accueil")
 
 
 def header_pour(page: str) -> str:
@@ -100,7 +106,7 @@ def header_pour(page: str) -> str:
             "contact": "#contact", "zone": "#zone", "realisations": "#realisations",
             "faq": "#faq"}.items()}
     else:
-        liens = {k: "index.html#" + k for k in
+        liens = {k: "/#" + k for k in
                  ("accueil", "services", "tarifs", "contact", "zone", "realisations", "faq")}
         liens = {"home": liens["accueil"], "services": liens["services"], "tarifs": liens["tarifs"],
                  "contact": liens["contact"], "zone": liens["zone"],
@@ -113,7 +119,7 @@ def header_pour(page: str) -> str:
 
 
 def footer_pour(page: str) -> str:
-    home = "#accueil" if page == "index.html" else "index.html#accueil"
+    home = "#accueil" if page == "index.html" else "/#accueil"
     return FOOTER.format(home=home)
 
 
@@ -138,7 +144,7 @@ def main() -> int:
     ap.add_argument("--check", action="store_true")
     args = ap.parse_args()
 
-    ecarts, sans_bloc = [], []
+    ecarts, sans_bloc, ecarts_ld = [], [], []
     for page in pages_publiques():
         brut = page.read_text(encoding="utf-8")
         attendu_h, attendu_f = header_pour(page.name), footer_pour(page.name)
@@ -150,16 +156,38 @@ def main() -> int:
             continue
         if test != brut:
             ecarts.append(page.name)
+        apres_ld, _ = harmoniser_html(test)
+        if apres_ld != test:
+            ecarts_ld.append(page.name)
+            test = apres_ld
+        if test != brut and args.apply:
+            page.write_text(test, encoding="utf-8", newline="")
+
+    # Page autonome /carte/ (hors pages_publiques, sans header/footer) : JSON-LD minimal.
+    carte = RACINE / "carte" / "index.html"
+    ecarts_carte = []
+    if carte.exists():
+        brut = carte.read_text(encoding="utf-8")
+        apres, change = carte_avec_jsonld(brut)
+        if change:
+            ecarts_carte.append("carte/index.html")
             if args.apply:
-                page.write_text(test, encoding="utf-8", newline="")
+                carte.write_text(apres, encoding="utf-8", newline="")
+
     total = len(pages_publiques())
     print(f"pages publiques: {total} | conformes: {total - len(ecarts) - len(sans_bloc)}"
           f" | a corriger: {len(ecarts)} | sans header/footer: {len(sans_bloc)}")
+    print(f"jsonld #business: pages a corriger: {len(ecarts_ld)} | /carte/: "
+          f"{'a corriger' if ecarts_carte else 'conforme'}")
     if ecarts:
         print("a corriger:", ", ".join(ecarts))
+    if ecarts_ld:
+        print("jsonld a corriger:", ", ".join(ecarts_ld))
+    if ecarts_carte:
+        print("jsonld /carte/ a corriger:", ", ".join(ecarts_carte))
     if sans_bloc:
         print("sans bloc:", ", ".join(sans_bloc))
-    if args.check and ecarts:
+    if args.check and (ecarts or ecarts_ld or ecarts_carte):
         return 1
     return 0
 
