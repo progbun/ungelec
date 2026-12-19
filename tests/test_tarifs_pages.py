@@ -386,7 +386,7 @@ class IdempotenceDesGenerateurs(unittest.TestCase):
         self._rejouer("gen_llms.py", "llms-full.txt")
 
     def test_gen_tarifs_preserve_aria_current(self):
-        self.assertIn('<a href="index.html#tarifs" aria-current="page">Tarifs</a>', lire("tarifs.html"))
+        self.assertIn('<a href="/#tarifs" aria-current="page">Tarifs</a>', lire("tarifs.html"))
         self.assertRegex(lire("tarifs.html"), r'aria-current="page">Tarifs</a>')
 
 
