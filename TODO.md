@@ -1,6 +1,6 @@
 # TODO — UNGÉLEC
 
-> Dernière mise à jour : 4 décembre 2026 (commit `f4a61b4`).
+> Dernière mise à jour : 19 décembre 2026 (grille tarifaire validée le 18/12, PR #101).
 > Le site est en v50 sur OVH (`https://ungelec.fr/`) et sur le miroir GitHub Pages
 > (`https://progbun.github.io/ungelec/`). Ce fichier liste ce qui reste.
 
@@ -8,9 +8,17 @@
 
 - [x] Charte v50 sur tout le site : accueil (SPA), 14 pages villes, tarifs, conseils,
       3 articles conseil, mentions légales, confidentialité, 404, merci.
-- [x] Barème unique partout : déplacement offert jusqu'à 30 km par la route
-      (Bourg-en-Bresse et Mâcon inclus), 25 € de 30 à 40 km, 45 € de 40 à 50 km,
-      devis au-delà de 50 km.
+- [x] Barème unique partout : déplacement offert jusqu'à 30 km par la route depuis
+      Malafretaz (Bourg-en-Bresse se situe à environ 16 km ; pour Mâcon, la gratuité
+      dépend de l'adresse réelle — le centre de Mâcon est à environ 27 km, zone
+      détaillée sur `zone.html`), 25 € de 30 à 40 km, 45 € de 40 à 50 km, devis au-delà
+      de 50 km. Minimum d'intervention 95 € déplacement inclus, un seul déplacement par
+      visite ; pose seule 95 € le premier point puis 55 € par point standard
+      supplémentaire (même visite, même adresse) ; fourni-posé dès 110 € par point, sans
+      dégressivité ; électricité 70 €/h, bricolage 50 €/h au prorata ; recherche de panne
+      135 € jusqu'à 2 h puis 70 € par heure supplémentaire entamée après accord.
+      Grille validée le 18/12/2026 (issue #100) et appliquée par la PR #101 : ce fichier
+      interne ne fait que reprendre les montants validés, aucun montant nouveau.
 - [x] IRVE 3,7 kW présente sur l'accueil, les services, les tarifs, le formulaire
       et les 14 pages villes.
 - [x] Faits obsolètes retirés : « acompte 30 % », « 110 € », « vidéosurveillance »,
