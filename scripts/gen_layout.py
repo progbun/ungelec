@@ -87,10 +87,10 @@ ACTIF = {
 
 # Variantes "page secondaire" (hors accueil) : utilisees par scripts/partials.py.
 HEADER_SECONDAIRE = HEADER.format(
-    home="index.html#accueil", services="index.html#services", tarifs="index.html#tarifs",
-    contact="index.html#contact", zone="index.html#zone",
-    realisations="index.html#realisations", faq="index.html#faq")
-FOOTER_SECONDAIRE = FOOTER.format(home="index.html#accueil")
+    home="/#accueil", services="/#services", tarifs="/#tarifs",
+    contact="/#contact", zone="/#zone",
+    realisations="/#realisations", faq="/#faq")
+FOOTER_SECONDAIRE = FOOTER.format(home="/#accueil")
 
 
 def header_pour(page: str) -> str:
@@ -100,7 +100,7 @@ def header_pour(page: str) -> str:
             "contact": "#contact", "zone": "#zone", "realisations": "#realisations",
             "faq": "#faq"}.items()}
     else:
-        liens = {k: "index.html#" + k for k in
+        liens = {k: "/#" + k for k in
                  ("accueil", "services", "tarifs", "contact", "zone", "realisations", "faq")}
         liens = {"home": liens["accueil"], "services": liens["services"], "tarifs": liens["tarifs"],
                  "contact": liens["contact"], "zone": liens["zone"],
@@ -113,7 +113,7 @@ def header_pour(page: str) -> str:
 
 
 def footer_pour(page: str) -> str:
-    home = "#accueil" if page == "index.html" else "index.html#accueil"
+    home = "#accueil" if page == "index.html" else "/#accueil"
     return FOOTER.format(home=home)
 
 
