@@ -9,6 +9,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+from gen_layout import HEADER_SECONDAIRE, header_pour
 from partials import MAIL, TEL, TEL_AFFICHE, WHATSAPP, shell
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -150,7 +151,7 @@ FAQ = [
     ),
     (
         "Comment est facturé le déplacement ?",
-        "Il est offert jusqu’à 30 km par la route en aller simple depuis Malafretaz. Bourg-en-Bresse se situe à environ 16 km. Pour Mâcon, la gratuité dépend de l’adresse réelle (environ 27 km jusqu’au centre) : elle est confirmée sur la carte. De plus de 30 à 40 km, le déplacement est de 25 € ; de plus de 40 à 50 km, de 45 € ; au-delà de 50 km, il est chiffré sur devis. Un seul déplacement est compté par visite et le minimum d’intervention de 95 € le comprend.",
+        "Il est offert jusqu’à 30 km par la route en aller simple depuis Malafretaz. Bourg-en-Bresse se situe à environ 16 km. Pour Mâcon, la gratuité dépend de l’adresse réelle (environ 27 km jusqu’au centre) : elle est confirmée sur la carte, zone détaillée sur la page Zone. De plus de 30 à 40 km, le déplacement est de 25 € ; de plus de 40 à 50 km, de 45 € ; au-delà de 50 km, il est chiffré sur devis. Un seul déplacement est compté par visite et le minimum d’intervention de 95 € le comprend.",
     ),
     (
         "Comment est facturé le temps passé ?",
@@ -238,7 +239,7 @@ def main() -> None:
 </div>
 <aside class="callout">
 <h2>Déplacement offert</h2>
-<p>Jusqu’à 30 km par la route en aller simple depuis Malafretaz. Bourg-en-Bresse se situe à environ 16 km ; pour Mâcon, la gratuité dépend de l’adresse réelle, confirmée sur la carte.</p>
+<p>Jusqu’à 30 km par la route en aller simple depuis Malafretaz. Bourg-en-Bresse se situe à environ 16 km ; pour Mâcon, la gratuité dépend de l’adresse réelle, confirmée sur la carte (zone détaillée sur la page Zone).</p>
 <p>Au-delà de 30 km, consultez le barème ci-dessous. Un seul déplacement est compté par visite. Le montant est confirmé par écrit avant accord.</p>
 <div class="actions"><a class="btn" href="{ZONE_URL}">Voir la zone</a></div>
 </aside>
@@ -331,6 +332,10 @@ def main() -> None:
         main=main_html,
         jsonld=json.dumps(jsonld, ensure_ascii=False, indent=1),
     )
+    # Même mécanisme que les autres générateurs (scripts/gen_layout.py, header_pour) :
+    # l'ancre active « Tarifs » du header commun porte aria-current="page".
+    # Sans cela, rejouer ce générateur supprimait l'attribut et cassait l'idempotence.
+    html = html.replace(HEADER_SECONDAIRE, header_pour("tarifs.html"))
     (ROOT / "tarifs.html").write_text(html, encoding="utf-8", newline="\r\n")
     print(f"tarifs.html : {len(html)} caractères")
 

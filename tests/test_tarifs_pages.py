@@ -245,5 +245,150 @@ class CoherenceAvecLeMoteur(unittest.TestCase):
         self.assertEqual(dm.MENTION_TVA, MENTION_TVA)
 
 
+class MaconJamaisDeclareInclusSansNuance(unittest.TestCase):
+    """Aucune page publique ne doit affirmer Mâcon inclus dans la zone gratuite sans nuance.
+
+    Le centre de Mâcon est à environ 27 km de Malafretaz : la gratuité dépend de l'adresse
+    réelle. Une phrase qui nomme Mâcon et une gratuité (inclus, compris, offert, gratuit,
+    sans supplément, zone offerte) doit donc porter une nuance (« adresse », « dépend »,
+    « page Zone ») ou être une question. Adapté aux formulations réellement publiées.
+    """
+
+    NUANCES = ("adresse", "dépend", "depend", "page zone")
+    MOTS_GRATUITE = ("inclus", "incluse", "compris", "comprise", "offert", "offerte",
+                     "gratuit", "gratuite", "sans supplément", "zone offerte")
+
+    @staticmethod
+    def _phrases(t):
+        """Découpe un texte en phrases en conservant la ponctuation finale."""
+        t = " ".join(t.splitlines())
+        for ponct in ('?"', '?":', '? :', '?,'):
+            t = t.replace(ponct, "? ")
+        parts = re.split(r"([.!?;:]) ", t)
+        out = []
+        for i in range(0, len(parts), 2):
+            p = parts[i].strip()
+            if i + 1 < len(parts):
+                p += parts[i + 1]
+            if p:
+                out.append(p)
+        return out
+
+    def test_aucune_phrase_affirme_macon_inclus_sans_nuance(self):
+        fichiers = [p.name for p in sorted(ROOT.glob("*.html"))] + [
+            "llms.txt", "llms-full.txt",
+            "scripts/gen_tarifs.py", "scripts/villes_data.py",
+            "scripts/gen_villes.py", "scripts/seo_home_patch.py",
+        ]
+        for nom in fichiers:
+            brut = lire(nom).replace("\\u2019", "’")
+            t = texte(nom) if nom.endswith(".html") else brut
+            for phrase in self._phrases(t):
+                bas = phrase.lower()
+                if ("mâcon" not in bas and "macon" not in bas):
+                    continue
+                if not any(m in bas for m in self.MOTS_GRATUITE):
+                    continue
+                with self.subTest(fichier=nom, phrase=phrase[:140]):
+                    nuance = any(n in bas for n in self.NUANCES) or phrase.rstrip().endswith("?")
+                    self.assertTrue(nuance, f"{nom} affirme Mâcon inclus sans nuance : {phrase!r}")
+
+    def test_tarifs_et_faq_renvoient_a_la_page_zone(self):
+        self.assertIn("zone détaillée sur la page Zone", texte("tarifs.html"))
+        self.assertIn("zone détaillée sur la page Zone", texte("faq.html"))
+        self.assertIn("déplacement gratuit dépend de l’adresse réelle", texte("faq.html"))
+
+
+class PointMetierOuvertForfaitsSousLeMinimum(unittest.TestCase):
+    """POINT MÉTIER OUVERT — non tranché ici, aucun montant modifié ni inventé.
+
+    La grille validée du 18/12/2026 pose un minimum d'intervention de 95 €, déplacement
+    inclus. Or « tarifs.html » (table « Petit bricolage ») et « index.html » affichent
+    encore des forfaits « dès X € » inférieurs à 95 €. Ces montants sont PRÉ-EXISTANTS
+    (présents sur main avant la PR #101) : la PR ne les a ni ajoutés ni modifiés, et ils
+    ne doivent pas être changés sans décision métier.
+
+    Question posée à l'utilisateur dans l'issue #100 :
+        le minimum universel de 95 € (déplacement inclus) s'applique-t-il aussi aux
+        forfaits bricolage « dès 45 € » à « dès 90 € » ?
+
+    Ce test est un garde-mémoire documentaire (il passe aujourd'hui). Il n'énonce aucune
+    règle commerciale : il liste les montants concernés et échoue si l'un d'eux change
+    sans que cette liste et la question ouverte soient mises à jour.
+    """
+
+    MONTANTS_TARIFS = [
+        ("Montage de mobilier en kit", "dès 60 € par meuble"),
+        ("Suspension de TV sur support fourni", "dès 90 €, jusqu’à 1 h 30"),
+        ("Fixation de miroir ou de tableau", "dès 55 €"),
+        ("Réfection de joint de silicone (douche, cuisine)", "dès 90 € par zone"),
+        ("Réglage de porte coulissante", "dès 75 €"),
+        ("Pose de moustiquaire", "dès 45 € par fenêtre (hors fournitures)"),
+        ("Débouchage de siphon ou d’évier", "dès 89 €"),
+        ("Installation d’électroménager (four, micro-ondes encastrable, hotte)", "dès 90 €"),
+    ]
+    MONTANTS_ACCUEIL = [
+        "montage de meuble dès 60 €",
+        "suspension de TV dès 90 €",
+        "miroir ou tableau dès 55 €",
+        "dès 90 € par zone",
+        "débouchage de siphon dès 89 €",
+        "électroménager encastrable dès 90 €",
+        "moustiquaire dès 45 €",
+    ]
+
+    def test_forfaits_bricolage_preexistants_sous_le_minimum_95(self):
+        t = texte("tarifs.html")
+        for libelle, montant in self.MONTANTS_TARIFS:
+            with self.subTest(libelle=libelle):
+                self.assertIn(f"{libelle} {montant}", t)
+        ti = texte("index.html")
+        for frag in self.MONTANTS_ACCUEIL:
+            with self.subTest(fragment=frag):
+                self.assertIn(frag, ti)
+        # Aucun de ces montants n'est un montant validé de la grille : ils restent
+        # inférieurs au minimum de 95 € tant que la question métier n'est pas tranchée.
+        self.assertTrue(all(montant.startswith("dès ") for _, montant in self.MONTANTS_TARIFS))
+
+
+class IdempotenceDesGenerateurs(unittest.TestCase):
+    """Rejouer un générateur sur une copie hors dépôt ne doit produire aucun écart.
+
+    Attendu : sortie identique au fichier versionné (git diff vide). Régression
+    historique : scripts/gen_tarifs.py supprimait aria-current="page" sur le lien
+    de navigation « Tarifs » à chaque régénération.
+    """
+
+    def _rejouer(self, script, cible):
+        import shutil
+        import subprocess
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            shutil.copytree(ROOT / "scripts", tmp / "scripts",
+                            ignore=shutil.ignore_patterns("__pycache__"))
+            for page in ROOT.glob("*.html"):
+                shutil.copy2(page, tmp / page.name)
+            r = subprocess.run([sys.executable, str(tmp / "scripts" / script)],
+                               cwd=str(tmp), capture_output=True, text=True)
+            self.assertEqual(r.returncode, 0, f"{script} a échoué : {r.stderr}")
+            produit = (tmp / cible).read_text(encoding="utf-8")
+
+        attendu = (ROOT / cible).read_text(encoding="utf-8")
+        self.assertEqual(attendu, produit,
+                         f"{script} n'est pas idempotent sur {cible} : le rejouer modifie le fichier")
+
+    def test_gen_tarifs_idempotent(self):
+        self._rejouer("gen_tarifs.py", "tarifs.html")
+
+    def test_gen_llms_idempotent(self):
+        self._rejouer("gen_llms.py", "llms-full.txt")
+
+    def test_gen_tarifs_preserve_aria_current(self):
+        self.assertIn('<a href="index.html#tarifs" aria-current="page">Tarifs</a>', lire("tarifs.html"))
+        self.assertRegex(lire("tarifs.html"), r'aria-current="page">Tarifs</a>')
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
