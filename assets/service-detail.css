@@ -57,3 +57,10 @@
 .service-why-body .service-why-source { font-size: .9em; }
 @media (max-width: 40rem) { .service-why > summary, .service-why-body { padding-inline: .65rem; } }
 .nw { white-space: nowrap; }
+
+/* Accueil : « Pourquoi ? » presente comme le reste de la carte, sans encadre */
+#accueil .service-why { border: 0; border-top: 1px solid #e6edf3; border-radius: 0; background: transparent; margin: .9rem 0 0; }
+#accueil .service-why > summary { padding: .55rem 0 .35rem; min-height: 40px; color: #185a91; }
+#accueil .service-why > summary:hover { background: transparent; color: #0f3f66; }
+#accueil .service-why[open] > summary { border-bottom: 0; }
+#accueil .service-why-body { padding: .1rem 0 .2rem; }
