@@ -75,7 +75,7 @@ function repondre(int $code, array $charge): never
             . '</head><body><main><h1>' . htmlspecialchars($titre, ENT_QUOTES, 'UTF-8') . '</h1>'
             . ($message !== '' ? '<p>' . htmlspecialchars($message, ENT_QUOTES, 'UTF-8') . '</p>' : '')
             . ($reference !== '' ? '<p>Référence : <code>' . htmlspecialchars($reference, ENT_QUOTES, 'UTF-8') . '</code></p>' : '')
-            . '<p><a href="https://ungelec.fr/">Retour au site</a> · <a href="tel:+336****4029">Nous appeler</a></p>'
+            . '<p><a href="https://ungelec.fr/">Retour au site</a> · <a href="tel:+33681924029">Nous appeler</a></p>'
             . '</main></body></html>';
         exit;
     }
@@ -235,7 +235,7 @@ if ($erreurs_pieces !== []) {
 }
 
 // ---- Piège à robots : un humain ne remplit jamais ce champ ----------------
-if (champ($donnees, '_honey') !== '' || champ($donnees, 'site_web_bis') !== '') {
+if (champ($donnees, '_honey') !== '' || champ($donnees, 'site_web_bis') !== '' || champ($donnees, 'site_web') !== '') {
     repondre(200, ['success' => true, 'reference' => 'PRO-000000-0000', 'accuse_envoye' => false]);
 }
 
@@ -346,7 +346,7 @@ $libelles = [
     'consentement'  => 'Consentement RGPD',
 ];
 $ignores = ['reference', '_replyto', '_autoresponse', '_subject', '_template', '_captcha',
-            '_next', '_honey', 'site_web_bis', 'page'];
+            '_next', '_honey', 'site_web_bis', 'site_web', 'page'];
 
 $lignes = [];
 $paires = [];

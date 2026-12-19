@@ -125,7 +125,7 @@ async function showTravelMap() {
       icon:businessIcon, title:'UNGÉLEC — centre de la zone d’intervention à Malafretaz',
       alt:'UNGÉLEC — centre de la zone d’intervention', keyboard:true, zIndexOffset:1000
     }).addTo(travelMap);
-    businessMarker.bindPopup('<strong>UNGÉLEC</strong><p>Départ de la zone d’intervention : Malafretaz. Interventions chez le client jusqu’à 50 km par la route ; au-delà sur devis.</p><a href="index.html#contact">Demander un devis</a>');
+    businessMarker.bindPopup('<strong>UNGÉLEC</strong><p>Départ de la zone d’intervention : Malafretaz. Interventions chez le client jusqu’à 50 km par la route ; au-delà sur devis.</p><a href="/#contact">Demander un devis</a>');
     const motorwaysExcluded = {constraintType:'banned', key:'wayType', operator:'=', value:'autoroute'};
     const distanceFormat = new Intl.NumberFormat('fr-FR', {maximumFractionDigits:2});
     let destination;

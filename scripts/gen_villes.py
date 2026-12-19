@@ -15,10 +15,10 @@ from villes_data import VILLES, palier
 ROOT = Path(__file__).resolve().parent.parent
 BASE = "https://ungelec.fr/"
 
-DEVIS_URL = "index.html#contact"
-TARIFS_URL = "index.html#tarifs"
-ZONE_URL = "index.html#zone/bareme-deplacement"
-SERVICES_URL = "index.html#services"
+DEVIS_URL = "/#contact"
+TARIFS_URL = "/#tarifs"
+ZONE_URL = "/#zone/bareme-deplacement"
+SERVICES_URL = "/#services"
 
 
 def fmt_km(distance: float) -> str:
@@ -218,7 +218,7 @@ def render_ville(ville: dict) -> str:
         ],
     }
 
-    main = f"""<div class="wrap"><nav class="crumbs" aria-label="Fil d’Ariane"><a href="index.html">Accueil</a> <span aria-hidden="true">›</span> <span aria-current="page">Électricien à {nom}</span></nav></div>
+    main = f"""<div class="wrap"><nav class="crumbs" aria-label="Fil d’Ariane"><a href="/">Accueil</a> <span aria-hidden="true">›</span> <span aria-current="page">Électricien à {nom}</span></nav></div>
 <section class="section">
 <div class="wrap stack">
 <header class="section__head">
