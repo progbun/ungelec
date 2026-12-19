@@ -235,7 +235,7 @@ if ($erreurs_pieces !== []) {
 }
 
 // ---- Piège à robots : un humain ne remplit jamais ce champ ----------------
-if (champ($donnees, '_honey') !== '' || champ($donnees, 'site_web_bis') !== '') {
+if (champ($donnees, '_honey') !== '' || champ($donnees, 'site_web_bis') !== '' || champ($donnees, 'site_web') !== '') {
     repondre(200, ['success' => true, 'reference' => 'PRO-000000-0000', 'accuse_envoye' => false]);
 }
 
@@ -346,7 +346,7 @@ $libelles = [
     'consentement'  => 'Consentement RGPD',
 ];
 $ignores = ['reference', '_replyto', '_autoresponse', '_subject', '_template', '_captcha',
-            '_next', '_honey', 'site_web_bis', 'page'];
+            '_next', '_honey', 'site_web_bis', 'site_web', 'page'];
 
 $lignes = [];
 $paires = [];
