@@ -13,8 +13,8 @@ from partials import MAIL, TEL, TEL_AFFICHE, WHATSAPP, shell
 
 ROOT = Path(__file__).resolve().parent.parent
 BASE = "https://ungelec.fr/"
-DEVIS_URL = "index.html#contact"
-ZONE_URL = "index.html#zone"
+DEVIS_URL = "/#contact"
+ZONE_URL = "/#zone"
 
 CATEGORIES = [
     ("tarifs-electricite", "Électricité", [
@@ -224,7 +224,7 @@ def main() -> None:
         ],
     }
 
-    main_html = f"""<div class="wrap"><nav class="crumbs" aria-label="Fil d’Ariane"><a href="index.html">Accueil</a> <span aria-hidden="true">›</span> <span aria-current="page">Tarifs</span></nav></div>
+    main_html = f"""<div class="wrap"><nav class="crumbs" aria-label="Fil d’Ariane"><a href="/">Accueil</a> <span aria-hidden="true">›</span> <span aria-current="page">Tarifs</span></nav></div>
 <section class="section">
 <div class="wrap split">
 <div class="stack">
@@ -247,7 +247,7 @@ def main() -> None:
 
 <section class="section tint" id="prestations">
 <div class="wrap">
-<div class="section-title"><h2>Prestations</h2><a href="index.html#services">Détail des prestations</a></div>
+<div class="section-title"><h2>Prestations</h2><a href="/#services">Détail des prestations</a></div>
 <p class="lead">Les tarifs sont regroupés par catégorie de prestation. Les montants sont indicatifs et concernent la main-d’œuvre, sauf mention contraire ; le devis écrit fixe le prix applicable.</p>
 <div class="stack">
 {categories}

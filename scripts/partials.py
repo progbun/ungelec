@@ -34,7 +34,7 @@ VILLES_FOOTER = "".join(
 
 MOBILE = f"""<div class="mobile-actions" id="mobile-actions"><div class="wrap">
 <a class="btn outline" href="tel:{TEL}">Appeler</a>
-<a class="btn dark" href="index.html#contact">Demander un devis</a>
+<a class="btn dark" href="/#contact">Demander un devis</a>
 </div></div>"""
 
 SCRIPT = """<script src="pages.js" defer></script>"""
