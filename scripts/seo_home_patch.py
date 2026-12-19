@@ -100,8 +100,8 @@ JSONLD = """<script type="application/ld+json">
         },
         {
           "@type": "Question",
-          "name": "Le déplacement est-il offert à Bourg-en-Bresse et Mâcon ?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Oui, dans ces deux communes. Ailleurs, il est offert jusqu'à 30 km de route en aller simple depuis Malafretaz." }
+          "name": "Le déplacement est-il offert à Bourg-en-Bresse et à Mâcon ?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Bourg-en-Bresse se situe à environ 16 km : le déplacement y est offert. Pour Mâcon (environ 27 km jusqu'au centre), la gratuité dépend de l'adresse réelle, confirmée sur la carte. Partout, le déplacement est offert jusqu'à 30 km par la route en aller simple depuis Malafretaz, puis 25 € de plus de 30 à 40 km, 45 € de plus de 40 à 50 km, sur devis au-delà de 50 km." }
         },
         {
           "@type": "Question",

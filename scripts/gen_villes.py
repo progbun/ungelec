@@ -158,7 +158,7 @@ def render_ville(ville: dict) -> str:
         f"<p>{phrase_deplacement(nom, distance, ville['route'])}</p>"
         f"<p>Autour de {nom}, je passe aussi par {ville['voisines']}, souvent dans le même déplacement.</p>"
         '<p>Le barème est simple : offert jusqu’à 30 km par la route, 25 € de 30 à 40 km, '
-        "45 € de 40 à 50 km, puis sur devis. Bourg-en-Bresse et Mâcon sont dans la zone offerte.</p>"
+        "45 € de 40 à 50 km, puis sur devis. Bourg-en-Bresse se situe à environ 16 km ; pour Mâcon, la gratuité dépend de l’adresse réelle.</p>"
     )
 
     jsonld = {
