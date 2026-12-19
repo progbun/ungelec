@@ -18,3 +18,13 @@
 - [Tarifs](https://ungelec.fr/tarifs.html)
 - [Contact](https://ungelec.fr/contact.html)
 - [Zone](https://ungelec.fr/#zone)
+
+## Tarifs (prix nets — TVA non applicable — article 293 B du CGI)
+- Devis gratuit. Minimum d’intervention 95 €, déplacement inclus, un seul déplacement par visite.
+- Remplacement standard prise ou interrupteur sur point existant, pose seule : 95 € le premier point, puis 55 € par point standard supplémentaire dans la même visite et à la même adresse (hors fournitures). Hors création ou modification de circuit, réparation imprévue ou accès complexe : sur devis.
+- Fourni-posé standard (appareillage Legrand) sur point existant : dès 110 € par point, sans dégressivité.
+- Électricité 70 €/h, petit bricolage 50 €/h, au prorata.
+- Recherche de panne : 135 € jusqu’à 2 h, puis 70 € par heure supplémentaire entamée après accord.
+- Déplacement routier aller simple depuis Malafretaz : ≤ 30 km offert, > 30 à ≤ 40 km 25 €, > 40 à ≤ 50 km 45 €, au-delà sur devis.
+- Les montants non validés restent sur devis. Prix nets, aucune taxe ajoutée.
+

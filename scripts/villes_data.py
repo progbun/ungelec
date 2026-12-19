@@ -128,7 +128,7 @@ VILLES = [
         "distance": 15.9,
         "route": "par la D1079",
         "voisines": "Bourg-en-Bresse, Viriat, Polliat, Buellas",
-        "intro": "Saint-Denis-lès-Bourg est à 16 km de Malafretaz, par la D1079. Déplacement offert : la commune est desservie sans supplément, comme Bourg-en-Bresse et Mâcon.",
+        "intro": "Saint-Denis-lès-Bourg est à 16 km de Malafretaz, par la D1079. Déplacement offert : la commune est desservie sans supplément, comme Bourg-en-Bresse.",
         "local": [
             "Saint-Denis-lès-Bourg est une commune résidentielle, avec un centre ancien, des lotissements et quelques entreprises le long de la D1079. Les demandes portent souvent sur des maisons des années 1970-90 dont l’installation n’a pas suivi les rénovations successives.",
             "Je vérifie en priorité la terre, les différentiels et la séparation des circuits sensibles (cuisine, salle d’eau, chauffage) avant de proposer des ajouts.",
@@ -156,7 +156,7 @@ VILLES = [
         "distance": 27.3,
         "route": "par la D975 et la D906",
         "voisines": "Vonnas, Pont-de-Vaux, Crêches-sur-Saône, Chaintré",
-        "intro": "Mâcon est à 27 km de Malafretaz, par la D975 et la D906. Le déplacement est offert : Mâcon fait partie des communes explicitement couvertes par la zone des 30 km.",
+        "intro": "Le centre de Mâcon est à environ 27 km de Malafretaz, par la D975 et la D906. Le déplacement est offert si l’adresse se situe à 30 km ou moins par la route ; au-delà, le barème s’applique (25 € jusqu’à 40 km). Le montant est confirmé selon l’adresse réelle.",
         "local": [
             "Le bâti mâconnais est varié : immeubles anciens du centre, autour des rues piétonnes et de Saint-Vincent, pavillons sur les hauteurs et lotissements récents en périphérie. Chaque configuration a ses contraintes propres.",
             "Dans les immeubles du centre, l’installation date souvent des années 1960-80 : je reprends les circuits un par un, avec des goulottes discrètes quand l’encastrement abîmerait les finitions. En périphérie, les demandes portent plutôt sur des ajouts : circuits pour une cuisine ouverte, prises extérieures, éclairage de terrasse.",
@@ -168,7 +168,7 @@ VILLES = [
         ],
         "faq_extra": [
             ("Intervenez-vous dans les appartements en copropriété ?", "Oui, pour la partie privative du logement. Si des parties communes doivent être ouvertes, j’intervins après accord du syndic et je vous indique ce qui relève de la copropriété."),
-            ("Comment se passe un déplacement à Mâcon ?", "Je regroupe si possible plusieurs interventions du secteur sur la même journée. Le déplacement reste offert jusqu’à 30 km par la route, donc pour Mâcon il n’y a pas de supplément."),
+            ("Comment se passe un déplacement à Mâcon ?", "Je regroupe si possible plusieurs interventions du secteur sur la même journée. Le déplacement est offert jusqu’à 30 km par la route en aller simple depuis Malafretaz ; le centre de Mâcon est à environ 27 km, donc selon l’adresse exacte il peut être offert ou facturé 25 € (plus de 30 à 40 km). Le montant est confirmé avant accord."),
         ],
     },
 ]
