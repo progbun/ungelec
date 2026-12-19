@@ -10,6 +10,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from partials import MAIL, TEL, TEL_AFFICHE, WHATSAPP, shell
+from jsonld_business import business
 from villes_data import VILLES, palier
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -177,26 +178,8 @@ def render_ville(ville: dict) -> str:
                 ],
             },
             {
-                "@type": ["Electrician", "HomeAndConstructionBusiness", "LocalBusiness"],
-                "@id": f"{BASE}#business",
-                "name": "UNGÉLEC",
-                "url": BASE,
-                "telephone": TEL,
-                "email": MAIL,
-                "image": f"{BASE}og-cover.png",
-                "address": {
-                    "@type": "PostalAddress",
-                    "streetAddress": "370 route du Costal",
-                    "addressLocality": "Malafretaz",
-                    "postalCode": "01340",
-                    "addressRegion": "Ain",
-                    "addressCountry": "FR",
-                },
-                "geo": {"@type": "GeoCoordinates", "latitude": 46.3247, "longitude": 5.1475},
-                "areaServed": [
-                    {"@type": "City", "name": "Malafretaz"},
-                    {"@type": "City", "name": nom},
-                ],
+                # Bloc #business canonique (scripts/jsonld_business.py) : identique partout.
+                **business(),
             },
             {
                 "@type": "Service",
