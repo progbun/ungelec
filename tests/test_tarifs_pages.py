@@ -283,14 +283,21 @@ class MaconJamaisDeclareInclusSansNuance(unittest.TestCase):
         for nom in fichiers:
             brut = lire(nom).replace("\\u2019", "’")
             t = texte(nom) if nom.endswith(".html") else brut
-            for phrase in self._phrases(t):
+            # Fichiers texte (llms.txt, scripts) : une phrase = une ligne, pas une
+            # liste markdown entiere collee en un seul bloc par _phrases().
+            phrases = self._phrases(t) if nom.endswith(".html") else [
+                l for l in t.splitlines() if l.strip()
+            ]
+            for phrase in phrases:
                 bas = phrase.lower()
                 if ("mâcon" not in bas and "macon" not in bas):
                     continue
                 if not any(m in bas for m in self.MOTS_GRATUITE):
                     continue
                 with self.subTest(fichier=nom, phrase=phrase[:140]):
-                    nuance = any(n in bas for n in self.NUANCES) or phrase.rstrip().endswith("?")
+                    # Une question (meme suivie de "," ou d'un guillemet en fin de ligne JS) est nuancee.
+                    fin = phrase.rstrip(' \t\r\n"\'»,;:.')
+                    nuance = any(n in bas for n in self.NUANCES) or fin.endswith("?")
                     self.assertTrue(nuance, f"{nom} affirme Mâcon inclus sans nuance : {phrase!r}")
 
     def test_tarifs_et_faq_renvoient_a_la_page_zone(self):
