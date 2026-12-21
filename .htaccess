@@ -57,6 +57,12 @@ Options -MultiViews
   RewriteEngine On
   RewriteRule ^(assistance\-informatique|avis|contact|depannage\-electrique|domotique|eclairage|electricien\-attignat|electricien\-bourg\-en\-bresse|electricien\-ceyzeriat|electricien\-jayat|electricien\-macon|electricien\-marsonnas|electricien\-montrevel|electricien\-polliat|electricien\-saint\-denis\-les\-bourg|electricien\-viriat|electricite|faq|fourreau\-telecom|interphone\-visiophone|mentions\-legales|merci|multiservices|politique\-confidentialite|pro\-partenariats|realisations|recharge\-electrique|renovation\-electrique|services|tableau\-electrique|tarifs|zone)/?$ https://ungelec.fr/$1.html [R=301,L]
   RewriteRule ^nfc/?$ https://ungelec.fr/carte/ [R=301,L]
+  # Sous-chemins NFC stables (issue #25) -> destinations fonctionnelles
+  RewriteRule ^nfc/contact/?$ https://ungelec.fr/carte/contact.vcf [R=301,L]
+  RewriteRule ^nfc/avis/?$ https://g.page/r/CTxR1ZUKkInJEBQ [R=301,L]
+  RewriteRule ^nfc/devis/?$ https://ungelec.fr/?prestation=electricite#contact [R=301,L,NE]
+  RewriteRule ^nfc/services/?$ https://ungelec.fr/services.html [R=301,L]
+  RewriteRule ^nfc/flyer/?$ https://ungelec.fr/carte/ [R=301,L]
   RewriteRule ^ai/?$ https://ungelec.fr/ai.txt [R=301,L]
   RewriteRule ^llms/?$ https://ungelec.fr/llms.txt [R=301,L]
   RewriteRule ^robots/?$ https://ungelec.fr/robots.txt [R=301,L]
