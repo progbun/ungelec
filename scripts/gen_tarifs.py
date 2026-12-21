@@ -4,6 +4,7 @@
 Usage : python scripts/gen_tarifs.py
 """
 import json
+import re
 from pathlib import Path
 import sys
 
@@ -306,6 +307,11 @@ def main() -> None:
 </section>"""
 
     main_html = main_html.replace(" : ", "\u00a0: ")
+    # Tarifs insecables (S09) : un nombre et son € ne se coupent pas en fin de
+    # ligne sur mobile. 320 px : sans cette normalisation, « 1 590 € » devient
+    # « 1 / 590 € » et « 95 € » devient « 95 / € ».
+    main_html = re.sub(r"(\d) €", r"\1&nbsp;€", main_html)
+    main_html = re.sub(r"(\d) (\d{3})&nbsp;€", r"\1&nbsp;\2&nbsp;€", main_html)
 
     html = shell(
         title="Tarifs et déplacements — UNGÉLEC, électricien à Malafretaz",
