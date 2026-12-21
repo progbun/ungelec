@@ -95,7 +95,7 @@ class TestJsonLdValide(unittest.TestCase):
 
 
 class TestBlocBusinessIdentique(unittest.TestCase):
-    PAGES_ATTENDUES = 20  # 19 pages + /carte/ ; google774... et nfc.html n'ont pas d'entite
+    PAGES_ATTENDUES = 25  # 24 pages + /carte/ (5 pages Conseils ajoutees par S05) ; google774... et nfc.html n'ont pas d'entite
 
     def test_pages_porteuses(self):
         pages = [rel for rel in HTML if business_de(rel) is not None]

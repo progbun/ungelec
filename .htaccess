@@ -33,9 +33,8 @@ AddType text/plain .txt
   RewriteRule ^mentions/?$ https://ungelec.fr/mentions-legales.html [R=301,L]
   RewriteRule ^nfc\.html$ https://ungelec.fr/carte/ [R=301,L]
   RewriteRule ^(www|site|pages)(/.*)?$ https://ungelec.fr/ [R=301,L]
-  # Rubrique Conseils retiree (temporaire) : anciennes URLs -> accueil
-  RewriteRule ^conseils\.html$ https://ungelec.fr/ [R=301,L,NE]
-  RewriteRule ^conseil-(habilitation-electrique|mise-aux-normes|prix-tableau-electrique)\.html$ https://ungelec.fr/ [R=301,L,NE]
+  # Rubrique Conseils rétablie (lot S05) : anciennes URLs -> sommaire des conseils
+  RewriteRule ^conseil-(habilitation-electrique|mise-aux-normes|prix-tableau-electrique)\.html$ https://ungelec.fr/conseils.html [R=301,L]
   # Flux RSS supprime avec la rubrique Conseils : le fichier peut subsister sur l'hebergement
   RewriteRule ^feed\.xml$ / [R=410,L,NE]
 
@@ -55,7 +54,7 @@ AddType text/plain .txt
 Options -MultiViews
 <IfModule mod_rewrite.c>
   RewriteEngine On
-  RewriteRule ^(assistance\-informatique|avis|contact|depannage\-electrique|domotique|eclairage|electricien\-attignat|electricien\-bourg\-en\-bresse|electricien\-ceyzeriat|electricien\-jayat|electricien\-macon|electricien\-marsonnas|electricien\-montrevel|electricien\-polliat|electricien\-saint\-denis\-les\-bourg|electricien\-viriat|electricite|faq|fourreau\-telecom|interphone\-visiophone|mentions\-legales|merci|multiservices|politique\-confidentialite|pro\-partenariats|realisations|recharge\-electrique|renovation\-electrique|services|tableau\-electrique|tarifs|zone)/?$ https://ungelec.fr/$1.html [R=301,L]
+  RewriteRule ^(assistance\-informatique|avis|conseil\-budget\-borne\-recharge|conseil\-fourreau\-bouche\-fibre|conseil\-mise\-aux\-normes\-electrique|conseil\-prix\-electricien\-ain|conseils|contact|depannage\-electrique|domotique|eclairage|electricien\-attignat|electricien\-bourg\-en\-bresse|electricien\-ceyzeriat|electricien\-jayat|electricien\-macon|electricien\-marsonnas|electricien\-montrevel|electricien\-polliat|electricien\-saint\-denis\-les\-bourg|electricien\-viriat|electricite|faq|fourreau\-telecom|interphone\-visiophone|mentions\-legales|merci|multiservices|politique\-confidentialite|pro\-partenariats|realisations|recharge\-electrique|renovation\-electrique|services|tableau\-electrique|tarifs|zone)/?$ https://ungelec.fr/$1.html [R=301,L]
   RewriteRule ^nfc/?$ https://ungelec.fr/carte/ [R=301,L]
   RewriteRule ^ai/?$ https://ungelec.fr/ai.txt [R=301,L]
   RewriteRule ^llms/?$ https://ungelec.fr/llms.txt [R=301,L]
