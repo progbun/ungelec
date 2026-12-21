@@ -63,7 +63,7 @@ Options -MultiViews
   RewriteRule ^sitemap/?$ https://ungelec.fr/sitemap.xml [R=301,L]
   RewriteRule ^nfc/contact/?$ https://ungelec.fr/carte/contact.vcf [R=301,L]
   RewriteRule ^nfc/avis/?$ https://g.page/r/CTxR1ZUKkInJEBQ [R=301,L]
-  RewriteRule ^nfc/devis/?$ https://ungelec.fr/?prestation=electricite#contact [R=301,L],NE
+  RewriteRule ^nfc/devis/?$ https://ungelec.fr/?prestation=electricite#contact [R=301,L,NE]
   RewriteRule ^nfc/services/?$ https://ungelec.fr/services.html [R=301,L]
   RewriteRule ^nfc/flyer/?$ https://ungelec.fr/carte/ [R=301,L]
 </IfModule>
