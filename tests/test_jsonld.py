@@ -237,5 +237,22 @@ class TestGenerateur(unittest.TestCase):
         self.assertIn("/carte/: conforme", res.stdout)
 
 
+class TestGeoIndexation(unittest.TestCase):
+    """GEO/SEO : llms.txt couvre le sitemap, /carte/ porte ses balises OG."""
+
+    def test_llms_txt_couvre_toutes_les_urls_du_sitemap(self):
+        sitemap = read("sitemap.xml")
+        llms = read("llms.txt")
+        urls = re.findall(r"<loc>([^<]+)</loc>", sitemap)
+        self.assertTrue(urls)
+        manquantes = [u for u in urls if u not in llms]
+        self.assertEqual(manquantes, [], "URLs du sitemap absentes de llms.txt")
+
+    def test_carte_balises_og(self):
+        head = read(os.path.join("carte", "index.html")).split("</head>")[0]
+        for prop in ("og:type", "og:title", "og:description", "og:url", "og:image"):
+            self.assertIn(f'property="{prop}"', head)
+
+
 if __name__ == "__main__":
     unittest.main()

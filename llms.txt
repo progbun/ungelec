@@ -17,7 +17,28 @@
 - [Petits travaux et multiservices](https://ungelec.fr/multiservices.html)
 - [Tarifs](https://ungelec.fr/tarifs.html)
 - [Contact](https://ungelec.fr/contact.html)
-- [Zone](https://ungelec.fr/#zone)
+- [Zone d’intervention et frais de déplacement](https://ungelec.fr/zone.html)
+- [Avis clients](https://ungelec.fr/avis.html)
+- [Questions fréquentes](https://ungelec.fr/faq.html)
+- [Réalisations](https://ungelec.fr/realisations.html)
+- [Espace Pro et partenariats](https://ungelec.fr/pro-partenariats.html)
+- [Carte de visite numérique](https://ungelec.fr/carte/)
+
+## Pages locales
+- [Électricien à Attignat](https://ungelec.fr/electricien-attignat.html)
+- [Électricien à Bourg-en-Bresse](https://ungelec.fr/electricien-bourg-en-bresse.html)
+- [Électricien à Ceyzériat](https://ungelec.fr/electricien-ceyzeriat.html)
+- [Électricien à Jayat](https://ungelec.fr/electricien-jayat.html)
+- [Électricien à Mâcon](https://ungelec.fr/electricien-macon.html)
+- [Électricien à Marsonnas](https://ungelec.fr/electricien-marsonnas.html)
+- [Électricien à Montrevel-en-Bresse](https://ungelec.fr/electricien-montrevel.html)
+- [Électricien à Polliat](https://ungelec.fr/electricien-polliat.html)
+- [Électricien à Saint-Denis-lès-Bourg](https://ungelec.fr/electricien-saint-denis-les-bourg.html)
+- [Électricien à Viriat](https://ungelec.fr/electricien-viriat.html)
+
+## Informations légales
+- [Mentions légales](https://ungelec.fr/mentions-legales.html)
+- [Politique de confidentialité](https://ungelec.fr/politique-confidentialite.html)
 
 ## Tarifs (prix nets — TVA non applicable — article 293 B du CGI)
 - Devis gratuit. Minimum d’intervention 95 €, déplacement inclus, un seul déplacement par visite.
