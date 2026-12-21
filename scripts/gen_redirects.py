@@ -31,6 +31,14 @@ SKIP_STEMS = {"index", "404", "google774b4583880205f7", "nfc"}
 SITE = "https://ungelec.fr"
 RESOURCES = {"sitemap": "sitemap.xml", "robots": "robots.txt", "ai": "ai.txt", "llms": "llms.txt"}
 SPECIAL = {"nfc": "/carte/"}
+# Sous-chemins /nfc/... demandes par l'issue #25 : 301 vers des destinations reelles.
+NFC_SUBPATHS = [
+    ("nfc/contact", f"{SITE}/carte/contact.vcf"),
+    ("nfc/avis", "https://g.page/r/CTxR1ZUKkInJEBQ"),
+    ("nfc/devis", f"{SITE}/?prestation=electricite#contact"),
+    ("nfc/services", f"{SITE}/services.html"),
+    ("nfc/flyer", f"{SITE}/carte/"),
+]
 
 
 def page_slugs() -> list[str]:
@@ -57,6 +65,9 @@ def build_block() -> str:
         lines.append(f"  RewriteRule ^{slug}/?$ {SITE}{target} [R=301,L]")
     for slug, target in sorted(RESOURCES.items()):
         lines.append(f"  RewriteRule ^{slug}/?$ {SITE}/{target} [R=301,L]")
+    # Sous-chemins NFC stables (issue site-new #25) : destinations fonctionnelles
+    for path, target in NFC_SUBPATHS:
+        lines.append(f"  RewriteRule ^{path}/?$ {target} [R=301,L]" + (",NE" if "#" in target else ""))
     lines.append("</IfModule>")
     lines.append(END)
     return "\n".join(lines)
