@@ -67,7 +67,8 @@ def build_block() -> str:
         lines.append(f"  RewriteRule ^{slug}/?$ {SITE}/{target} [R=301,L]")
     # Sous-chemins NFC stables (issue site-new #25) : destinations fonctionnelles
     for path, target in NFC_SUBPATHS:
-        lines.append(f"  RewriteRule ^{path}/?$ {target} [R=301,L]" + (",NE" if "#" in target else ""))
+        flags = "R=301,L,NE" if "#" in target else "R=301,L"
+        lines.append(f"  RewriteRule ^{path}/?$ {target} [{flags}]")
     lines.append("</IfModule>")
     lines.append(END)
     return "\n".join(lines)
