@@ -75,6 +75,40 @@ ICONS = {
 
 DEFAULT_ICON = ICONS["remplacement"]
 
+# Photo par prestation (extraites des maquettes ChatGPT du client, WebP).
+PHOTO_ROW = {
+    "remplacement standard": ("img/illustre/prise-remplacement.webp", "Prise à remplacer sur un mur clair au-dessus d'un meuble"),
+    "point standard supplémentaire": ("img/illustre/prise-fourni-pose.webp", "Double prise encastrée sur mur avec étagère"),
+    "interrupteur ou prise, fourni": ("img/illustre/prise-fourni-pose.webp", "Appareillage Legrand fourni et posé sur mur"),
+    "recherche de panne": ("img/illustre/recherche-panne.webp", "Multimètre pour recherche de panne électrique"),
+    "tableau, mise en sécurité": ("img/illustre/tableau-electrique.webp", "Tableau électrique modulaire"),
+    "easy charge": ("img/illustre/prise-renforcee.webp", "Prise renforcée étanche fournie et posée"),
+    "green up avec compteur": ("img/illustre/protections-compteur.webp", "Disjoncteur différentiel type A et protections au tableau"),
+    "borne murale": ("img/illustre/borne-murale.webp", "Borne murale de recharge compacte"),
+    "pose seule d'une borne": ("img/illustre/borne-murale.webp", "Borne murale de recharge posée seule"),
+    "ampoules, prises, capteurs": ("img/illustre/domotique-scenarios.webp", "Mur connecté piloté par télécommande domotique"),
+    "intégration multi": ("img/illustre/domotique-multiequip.webp", "Écran tactile domotique dans une cuisine"),
+    "pose et configuration d'une caméra": ("img/illustre/camera-detecteur.webp", "Caméra de surveillance posée sur un mur extérieur"),
+    "interphone ou d'un visiophone": ("img/illustre/interphone-visiophone.webp", "Visiophone avec écran couleur et portail"),
+    "installation complète": ("img/illustre/installation-complete.webp", "Détecteur et centrale d'alarme installés"),
+    "repérage et débouchage": ("img/illustre/fourreau-debouchage.webp", "Fourreau télécom débouché dans la dalle"),
+    "ordinateur, tablette": ("img/illustre/info-multimedia.webp", "Box internet et Wi-Fi multimédia"),
+    "montage de mobilier": ("img/illustre/mobilier-kit.webp", "Bibliothèque de rangement montée"),
+    "suspension de tv": ("img/illustre/tv-murale.webp", "TV suspendue au mur au-dessus du meuble"),
+}
+
+
+def media_for(libelle):
+    """<img> si une photo existe, sinon pictogramme SVG."""
+    low = libelle.replace("’", "'").lower()
+    for cle, (src, alt) in PHOTO_ROW.items():
+        k = cle.replace("’", "'").lower()
+        if low.startswith(k) or f" {k}" in f" {low}":
+            return (
+                f'<img src="{src}" alt="{alt}" width="96" height="96" loading="lazy">'
+            )
+    return icon_for(libelle)
+
 
 def icon_for(libelle):
     low = libelle.replace("’", "'").lower()
@@ -91,10 +125,11 @@ def main():
         photo, alt = PHOTO[cid]
         cards = "".join(
             '<article class="card">'
-            + icon_for(lib)
+            + media_for(lib)
+            + "<div class=\"card-txt\">"
             + f"<h3>{lib}</h3>"
             + f'<p class="prix"><b>{prix}</b></p>'
-            + "</article>"
+            + "</div></article>"
             for lib, prix in rows
         )
         note_html = f'<p class="note">{note}</p>' if note else ""
@@ -150,10 +185,13 @@ section {{ margin:2.25rem 0 0; }}
 h2 {{ font-size:clamp(1.25rem,2.6vw,1.7rem); margin:0 0 .25rem;
   line-height:1.2; }}
 .grid {{ display:grid; gap:1rem; margin-top:1rem;
-  grid-template-columns:repeat(auto-fill,minmax(15rem,1fr)); }}
+  grid-template-columns:repeat(auto-fill,minmax(19rem,1fr)); }}
 .card {{ background:#fff; border:1px solid var(--border); border-radius:1rem;
-  padding:1rem; display:flex; flex-direction:column; gap:.35rem; }}
-.card .pic {{ border-radius:.75rem; }}
+  padding:1rem; display:grid; grid-template-columns:96px minmax(0,1fr);
+  gap:.8rem; align-items:center; }}
+.card img, .card .pic {{ width:96px; height:96px; object-fit:cover;
+
+  border-radius:.85rem; }}
 .card h3 {{ font-size:1rem; margin:0; line-height:1.35; }}
 .prix {{ margin:.25rem 0 0; color:var(--muted); font-size:1.05rem; }}
 .prix b {{ color:var(--ink); white-space:nowrap; }}
