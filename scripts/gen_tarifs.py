@@ -30,11 +30,12 @@ CATEGORIES = [
         ("Tableau, mise en sécurité, rénovation, circuit spécialisé", "Sur devis"),
     ], ''),
     ("tarifs-recharge", "Borne de recharge et prise renforcée (IRVE)", [
-        ("Prise renforcée 16&nbsp;A fournie et posée, tracé de moins de 20&nbsp;m — protection différentielle type&nbsp;A déjà libre", "À partir de 600&nbsp;€"),
-        ("Prise renforcée 16&nbsp;A fournie et posée, tracé de moins de 20&nbsp;m — protection différentielle type&nbsp;A à créer dans le tableau", "À partir de 820&nbsp;€"),
-        ("Borne murale jusqu’à 3,7&nbsp;kW fournie et posée avec ses protections, tracé de moins de 20&nbsp;m", "À partir de 1 590&nbsp;€"),
+        ("Easy&nbsp;Charge — prise renforcée 16&nbsp;A fournie et posée, cheminement de câble inclus (5&nbsp;m maximum) — protection différentielle type&nbsp;A déjà libre au tableau", "À partir de 459&nbsp;€"),
+        ("Green’Up — prise renforcée 16&nbsp;A fournie et posée, cheminement de câble inclus (5&nbsp;m maximum) — protection différentielle type&nbsp;A à créer au tableau", "À partir de 519&nbsp;€"),
+        ("Green’Up avec compteur — fournie, posée et raccordée au tableau, cheminement de câble inclus (5&nbsp;m maximum)", "À partir de 659&nbsp;€"),
+        ("Borne murale 3,7&nbsp;kW fournie et posée avec ses protections, cheminement de câble inclus (5&nbsp;m maximum)", "À partir de 1&nbsp;690&nbsp;€"),
         ("Pose seule d’une borne fournie par le client", "À partir de 810&nbsp;€"),
-    ], '<p class="note"><a href="recharge-electrique.html">Temps de charge et périmètre détaillé</a></p>'),
+    ], '<p class="note">Puissance maximale&nbsp;: 3,7&nbsp;kW. Cheminement de câble inclus&nbsp;: 5&nbsp;m maximum&nbsp;; longueur supplémentaire et travaux complémentaires sur devis. <a href="recharge-electrique.html">Temps de charge et périmètre détaillé</a></p>'),
     ("tarifs-domotique", "Domotique et maison connectée", [
         ("Ampoules, prises, capteurs, scénarios et applications associés", "Sur devis"),
         ("Intégration multi-équipements ou reprise complète après changement de box", "Sur devis"),

@@ -160,6 +160,55 @@ class MaconNePasSurvendreLaGratuite(unittest.TestCase):
         self.assertIn("adresse réelle", texte("zone.html"))
 
 
+class GrilleIrve20261225(unittest.TestCase):
+    """Grille IRVE validée le 25/12/2026 : Easy Charge 459 €, Green'Up 519 €,
+    Green'Up avec compteur 659 €, borne 3,7 kW 1 690 €, pose seule 810 €.
+    Restrictions : 3,7 kW max, câble 5 m inclus, surplus sur devis,
+    aucune offre >3,7 kW, aucune revendication de qualification IRVE détenue."""
+
+    PAGES = ["index.html", "tarifs.html", "recharge-electrique.html", "llms-full.txt"]
+
+    def test_montants_valides_partout(self):
+        attendus = ["459", "519", "659", "1 690", "810"]
+        for nom in self.PAGES:
+            t = texte(nom) if nom.endswith(".html") else lire(nom)
+            t2 = t.replace("\u00a0", " ")
+            for m in attendus:
+                with self.subTest(page=nom, montant=m):
+                    self.assertIn(m, t2, f"{m} absent de {nom}")
+
+    def test_anciens_montants_absents(self):
+        for nom in self.PAGES:
+            t = texte(nom) if nom.endswith(".html") else lire(nom)
+            t2 = t.replace("\u00a0", " ")
+            with self.subTest(page=nom):
+                self.assertNotIn("600 €", t2, nom)
+                self.assertNotIn("820 €", t2, nom)
+                self.assertNotIn("1 590 €", t2, nom)
+
+    def test_restrictions_affichees(self):
+        for nom in ["tarifs.html", "recharge-electrique.html"]:
+            t = texte(nom)
+            with self.subTest(page=nom):
+                self.assertIn("3,7 kW", t)
+                self.assertIn("5 m maximum", t)
+                self.assertRegex(t, r"(?i)longueur suppl(?:é|e)mentaire")
+                self.assertRegex(t, r"sur devis")
+
+    def test_aucune_offre_superieure_a_37_kw(self):
+        for nom in self.PAGES:
+            t = texte(nom) if nom.endswith(".html") else lire(nom)
+            with self.subTest(page=nom):
+                self.assertNotRegex(t, r"(?:borne|offre)[^.]{0,80}(?:7,4 kW|11 kW|22 kW)[^.]{0,60}(?:à partir de|dès)", nom)
+
+    def test_aucune_revendication_qualification_irve(self):
+        for nom in self.PAGES:
+            t = texte(nom) if nom.endswith(".html") else lire(nom)
+            with self.subTest(page=nom):
+                self.assertNotRegex(t, r"installateur qualifié IRVE moi")
+                self.assertNotRegex(t, r"je suis qualifi(?:é|ée) IRVE", nom)
+
+
 class DonneesStructurees(unittest.TestCase):
     def test_jsonld_valide_partout(self):
         for p in sorted(ROOT.glob("*.html")):
