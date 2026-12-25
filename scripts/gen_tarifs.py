@@ -334,8 +334,11 @@ def main() -> None:
     html = shell(
         title="Tarifs et déplacements — UNGÉLEC, électricien à Malafretaz",
         description=(
-            "Tarifs UNGÉLEC, prix nets : électricité 70 €/h, bricolage 50 €/h, pose seule 95 € puis 55 € par point, "
-            "fourni-posé dès 110 €/point, panne 135 €. Déplacement offert 30 km, devis gratuit."
+            # Meta bornée : version 153c reprise verbatim du dépôt miroir privé
+        # (progbun/site-new, PR #50 fusionnée) — la version longue (185c) viole
+        # le garde-fou meta ≤170c du miroir et n'a jamais atteint la production.
+        "Tarifs UNGÉLEC : électricité 70 €/h, bricolage 50 €/h, pose seule dès 55 €/"
+        "point, panne 135 €. Déplacement offert 30 km depuis Malafretaz, devis gratuit."
         ),
         canonical=f"{BASE}tarifs.html",
         main=main_html,
