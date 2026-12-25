@@ -75,33 +75,38 @@ ICONS = {
 
 DEFAULT_ICON = ICONS["remplacement"]
 
-# Photo par prestation (extraites des maquettes ChatGPT du client, WebP).
-PHOTO_ROW = {
-    "remplacement standard": ("img/illustre/prise-remplacement.webp", "Prise à remplacer sur un mur clair au-dessus d'un meuble"),
-    "point standard supplémentaire": ("img/illustre/prise-fourni-pose.webp", "Double prise encastrée sur mur avec étagère"),
-    "interrupteur ou prise, fourni": ("img/illustre/prise-fourni-pose.webp", "Appareillage Legrand fourni et posé sur mur"),
-    "recherche de panne": ("img/illustre/recherche-panne.webp", "Multimètre pour recherche de panne électrique"),
-    "tableau, mise en sécurité": ("img/illustre/tableau-electrique.webp", "Tableau électrique modulaire"),
-    "easy charge": ("img/illustre/prise-renforcee.webp", "Prise renforcée étanche fournie et posée"),
-    "green up avec compteur": ("img/illustre/protections-compteur.webp", "Disjoncteur différentiel type A et protections au tableau"),
-    "borne murale": ("img/illustre/borne-murale.webp", "Borne murale de recharge compacte"),
-    "pose seule d'une borne": ("img/illustre/borne-murale.webp", "Borne murale de recharge posée seule"),
-    "ampoules, prises, capteurs": ("img/illustre/domotique-scenarios.webp", "Mur connecté piloté par télécommande domotique"),
-    "intégration multi": ("img/illustre/domotique-multiequip.webp", "Écran tactile domotique dans une cuisine"),
-    "pose et configuration d'une caméra": ("img/illustre/camera-detecteur.webp", "Caméra de surveillance posée sur un mur extérieur"),
-    "interphone ou d'un visiophone": ("img/illustre/interphone-visiophone.webp", "Visiophone avec écran couleur et portail"),
-    "installation complète": ("img/illustre/installation-complete.webp", "Détecteur et centrale d'alarme installés"),
-    "repérage et débouchage": ("img/illustre/fourreau-debouchage.webp", "Fourreau télécom débouché dans la dalle"),
-    "ordinateur, tablette": ("img/illustre/info-multimedia.webp", "Box internet et Wi-Fi multimédia"),
-    "montage de mobilier": ("img/illustre/mobilier-kit.webp", "Bibliothèque de rangement montée"),
-    "suspension de tv": ("img/illustre/tv-murale.webp", "TV suspendue au mur au-dessus du meuble"),
+# Illustration par prestation : SVG originaux du zip client (maquette).
+ILLUSTRATION = {
+    "taux horaire": ("img/illustre-svg/outil.svg", "Outils d'électricien"),
+    "remplacement standard": ("img/illustre-svg/prise.svg", "Prise et interrupteur"),
+    "point standard supplémentaire": ("img/illustre-svg/prise.svg", "Prise encastrée supplémentaire"),
+    "interrupteur ou prise, fourni": ("img/illustre-svg/prise.svg", "Appareillage fourni et posé"),
+    "recherche de panne": ("img/illustre-svg/outil.svg", "Recherche de panne électrique"),
+    "création ou modification de circuit": ("img/illustre-svg/cable.svg", "Câble cheminé en fourreau"),
+    "tableau, mise en sécurité": ("img/illustre-svg/tableau.svg", "Tableau électrique modulaire"),
+    "easy charge": ("img/illustre-svg/prise.svg", "Prise renforcée pour recharge"),
+    "green’up —": ("img/illustre-svg/prise.svg", "Prise renforcée Green'Up"),
+    "green’up avec compteur": ("img/illustre-svg/tableau.svg", "Recharge avec protections au tableau"),
+    "borne murale": ("img/illustre-svg/borne.svg", "Borne murale de recharge"),
+    "pose seule d'une borne": ("img/illustre-svg/borne.svg", "Borne murale posée seule"),
+    "ampoules, prises, capteurs": ("img/illustre-svg/lampe.svg", "Éclairage connecté"),
+    "intégration multi": ("img/illustre-svg/ecran.svg", "Écran de contrôle domotique"),
+    "pose et configuration d'une caméra": ("img/illustre-svg/camera.svg", "Caméra de surveillance"),
+    "interphone ou d'un visiophone": ("img/illustre-svg/ecran.svg", "Visiophone avec écran"),
+    "installation complète": ("img/illustre-svg/capteur.svg", "Capteurs et centrale d'alarme"),
+    "repérage du blocage": ("img/illustre-svg/outil.svg", "Repérage du fourreau télécom"),
+    "repérage et débouchage": ("img/illustre-svg/cable.svg", "Déblocage du fourreau télécom"),
+    "ordinateur, tablette": ("img/illustre-svg/ordinateur.svg", "Dépannage informatique"),
+    "montage de mobilier": ("img/illustre-svg/meuble.svg", "Meuble monté en kit"),
+    "suspension de tv": ("img/illustre-svg/ecran.svg", "TV suspendue au mur"),
+    "fixation de miroir ou de tableau": ("img/illustre-svg/etagere.svg", "Fixation au mur"),
+    "réglage de porte coulissante": ("img/illustre-svg/volet.svg", "Porte coulissante"),
 }
 
-
 def media_for(libelle):
-    """<img> si une photo existe, sinon pictogramme SVG."""
-    low = libelle.replace("’", "'").lower()
-    for cle, (src, alt) in PHOTO_ROW.items():
+    """<img> SVG par prestation, sinon pictogramme."""
+    low = libelle.replace("’", "'").lower().replace('\\xa0', ' ').replace('&nbsp;', ' ')
+    for cle, (src, alt) in ILLUSTRATION.items():
         k = cle.replace("’", "'").lower()
         if low.startswith(k) or f" {k}" in f" {low}":
             return (
@@ -111,7 +116,7 @@ def media_for(libelle):
 
 
 def icon_for(libelle):
-    low = libelle.replace("’", "'").lower()
+    low = libelle.replace("’", "'").lower().replace('\\xa0', ' ').replace('&nbsp;', ' ')
     for cle, path in ICONS.items():
         k = cle.replace("’", "'").lower()
         if low.startswith(k) or f" {k}" in f" {low}":
@@ -194,7 +199,7 @@ h2 {{ font-size:clamp(1.25rem,2.6vw,1.7rem); margin:0 0 .25rem;
   border-radius:.85rem; }}
 .card h3 {{ font-size:1rem; margin:0; line-height:1.35; }}
 .prix {{ margin:.25rem 0 0; color:var(--muted); font-size:1.05rem; }}
-.prix b {{ color:var(--ink); white-space:nowrap; }}
+.prix b {{ color:var(--ink); }}
 .note {{ color:var(--muted); background:#fff; border-left:4px solid var(--yellow);
   padding:.6rem .9rem; border-radius:0 .6rem .6rem 0; font-size:.92rem;
   margin:1rem 0 0; }}
