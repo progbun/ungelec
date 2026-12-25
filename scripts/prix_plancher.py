@@ -30,9 +30,9 @@ FLAT_SERVICE = "--flat" in sys.argv
 
 # Prix affiches sur le site ("a partir de"), pour comparaison
 AFFICHE = {
-    0: 600,
-    1: 820,
-    2: 1590,
+    0: 459,
+    1: 519,
+    2: 1690,
     3: 810,
 }
 

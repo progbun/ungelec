@@ -67,9 +67,9 @@ PRIX_ACTUELS = {
 }
 # Prix plancher affiche sur le site, calcules par scripts/prix_plancher.py
 PROPOSES = {
-    0: 600,
-    1: 820,
-    2: 1590,
+    0: 459,
+    1: 519,
+    2: 1690,
     3: 810,
 }
 
