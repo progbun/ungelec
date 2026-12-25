@@ -27,7 +27,6 @@ CATEGORIES = [
         ("Interrupteur ou prise, fourni et posé (appareillage standard Legrand) sur point existant", "dès 110&nbsp;€ / point, sans dégressivité"),
         ("Recherche de panne électrique", "135 € forfait jusqu’à 2 h, puis 70 € par heure supplémentaire entamée après accord"),
         ("Création ou modification de circuit, réparation imprévue, accès complexe", "Sur devis"),
-        ("Minimum d’intervention (déplacement inclus, un seul déplacement par visite)", "95&nbsp;€"),
         ("Tableau, mise en sécurité, rénovation, circuit spécialisé", "Sur devis"),
     ], ''),
     ("tarifs-recharge", "Borne de recharge et prise renforcée (IRVE)", [
@@ -54,6 +53,7 @@ CATEGORIES = [
     ], ''),
     ("tarifs-bricolage", "Petit bricolage", [
         ("Taux horaire", "50 € / h"),
+        ("Minimum d’intervention (déplacement inclus, un seul déplacement par visite)", "95&nbsp;€"),
         ("Montage de mobilier en kit", "dès 60 € par meuble"),
         ("Suspension de TV sur support fourni", "dès 90 €, jusqu’à 1 h 30"),
         ("Fixation de miroir ou de tableau", "dès 55 €"),
