@@ -223,6 +223,7 @@ def main() -> None:
 <a class="btn" href="{DEVIS_URL}">Demander un devis</a>
 <a class="btn outline" href="tel:{TEL}">{TEL_AFFICHE}</a>
 <a class="btn whatsapp" href="{WHATSAPP}" target="_blank" rel="noopener">WhatsApp</a>
+<a class="btn outline" href="tarifs-prestations.html">Vue illustrée</a>
 </div>
 </div>
 <aside class="callout">
