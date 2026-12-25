@@ -109,7 +109,7 @@ def media_for(libelle):
         k = cle.replace("’", "'").lower()
         if low.startswith(k) or f" {k}" in f" {low}":
             return (
-                f'<img src="{src}" alt="{alt}" width="96" height="96" loading="lazy">'
+                f'<img src="{src}?v=26" alt="{alt}" width="96" height="96" loading="lazy">'
             )
     return icon_for(libelle)
 
