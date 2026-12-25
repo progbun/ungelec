@@ -307,11 +307,29 @@ def main() -> None:
 </section>"""
 
     main_html = main_html.replace(" : ", "\u00a0: ")
-    # Tarifs insecables (S09) : un nombre et son € ne se coupent pas en fin de
-    # ligne sur mobile. 320 px : sans cette normalisation, « 1 590 € » devient
-    # « 1 / 590 € » et « 95 € » devient « 95 / € ».
+    # Tarifs insecables (S09, complété par l'issue #34) : un montant entier et
+    # sa devise ne se coupent jamais sur mobile (« À partir de 1 » / « 590 € »,
+    # capture Android constatée) ni devant l'euro (« 95 » / « € »).
+    # - U+00A0 (&nbsp;) entre le montant et la devise ;
+    # - U+202F (&#8239;, espace insécable étroite) comme séparateur de milliers ;
+    # - chaque montant est enveloppé dans un span white-space:nowrap : seul le
+    #   montant est insécable, une durée (« jusqu'à 2 h ») peut toujours passer
+    #   à la ligne après le montant ; ponctuation ou unité accolée (€, ou €/h)
+    #   vit dans le span : le texte extrait (llms) garde « 95 €, déplacement »
+    #   et « 50 €/h » sans espace parasite.
+    # - le libellé « À partir de » n'est pas insécable du montant : il passe
+    #   naturellement à la ligne avant, le montant reste d'un seul tenant
+    #   (« À partir de » / « 1 590 € »), sans troncature ni scroll horizontal.
     main_html = re.sub(r"(\d) €", r"\1&nbsp;€", main_html)
-    main_html = re.sub(r"(\d) (\d{3})&nbsp;€", r"\1&nbsp;\2&nbsp;€", main_html)
+    main_html = re.sub(r"(\d) (\d{3})&nbsp;€", r"\1&#8239;\2&nbsp;€", main_html)
+    span_nb = '<span style="white-space:nowrap">'
+    # Lookbehind (largeur fixe) : un montant déjà enveloppé n'est pas
+    # réenveloppé — relancer gen_tarifs.py reste idempotent.
+    main_html = re.sub(
+        r"(?<!%s)(\d(?:\d|&#8239;)*&nbsp;€(?:[.,;:]|/h)?)" % re.escape(span_nb),
+        span_nb + r"\1</span>",
+        main_html,
+    )
 
     html = shell(
         title="Tarifs et déplacements — UNGÉLEC, électricien à Malafretaz",

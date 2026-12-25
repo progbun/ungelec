@@ -17,7 +17,7 @@ import unittest
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 
 HTML = sorted(
-    [f for f in os.listdir(ROOT) if f.endswith(".html")]
+    [f for f in os.listdir(ROOT) if f.endswith(".html") and not f.endswith("-preview.html")]
     + [os.path.join("carte", "index.html")]
 )
 

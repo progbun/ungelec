@@ -17,8 +17,14 @@ def strip_tags(s):
     s = re.sub(r"\s+", " ", s).strip()
     return s
 
+# Pages « Aperçu » locales (drafts : -preview.html, absentes du dépôt et du
+# sitemap.xml committé). Une regen faite depuis un checkout sale ne doit pas
+# les consolider dans llms-full.txt — sinon les sections Aperçu réapparaissent
+# à chaque commit local, ce que le refresh CI (checkout propre) annule.
+
 for p in sorted(root.glob("*.html")):
-    if p.name in skip or (p.name.startswith("google") and p.name.endswith(".html")):
+    if (p.name in skip or p.name.endswith("-preview.html")
+            or (p.name.startswith("google") and p.name.endswith(".html"))):
         continue
     raw = p.read_text(encoding="utf-8")
     # Les stubs noindex (redirections) ne sont pas du contenu : les ignorer.
