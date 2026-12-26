@@ -105,7 +105,10 @@ GRILLE_VALIDEE = [
      {"visites": [_v(10, {"type": "panne", "quantite": 1, "duree_h": 2.5, "accord_heure_sup": True})]}, 205.0, False),
     ("panne 2 h 30 a 10 km sans accord : heures sup non facturees, total partiel",
      {"visites": [_v(10, {"type": "panne", "quantite": 1, "duree_h": 2.5})]}, 135.0, True),
-    # Taux horaires au prorata.
+    # Taux horaires au prorata : aucun minimum en électricité.
+    ("electricite 0,5 h a 10 km", {"visites": [_v(10, {"type": "electricite", "duree_h": 0.5})]}, 35.0, False),
+    ("electricite 1 h a 10 km", {"visites": [_v(10, {"type": "electricite", "duree_h": 1})]}, 70.0, False),
+    ("electricite 0,5 h a 35 km", {"visites": [_v(35, {"type": "electricite", "duree_h": 0.5})]}, 60.0, False),
     ("electricite 1 h 30 a 10 km (70 EUR/h)", {"visites": [_v(10, {"type": "electricite", "duree_h": 1.5})]}, 105.0, False),
     ("electricite 2 h a 50 km (140 + 45)", {"visites": [_v(50, {"type": "electricite", "duree_h": 2})]}, 185.0, False),
     ("bricolage 1 h a 35 km (50 + 25 -> minimum 95)",
@@ -136,7 +139,7 @@ GRILLE_PUBLIEE = {
         "95 €", "55 € / point", "dès 110 € / point, sans dégressivité",
         "70 € / h", "50 € / h",
         "135 € forfait jusqu’à 2 h, puis 70 € par heure supplémentaire entamée après accord",
-        "Minimum d’intervention (déplacement inclus, un seul déplacement par visite)",
+        "Minimum d’intervention en petit bricolage et multiservices (déplacement inclus, un seul déplacement par visite)",
         "1 point 95 €, 2 points 150 €, 3 points 205 €, 5 points 315 €",
         "Jusqu’à 30 km par la route", "Plus de 30 km et jusqu’à 40 km", "25 €",
         "Plus de 40 km et jusqu’à 50 km", "45 €", "Au-delà de 50 km", "Sur devis",
