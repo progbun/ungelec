@@ -29,13 +29,11 @@ CATEGORIES = [
         ("Création ou modification de circuit, réparation imprévue, accès complexe", "Sur devis"),
         ("Tableau, mise en sécurité, rénovation, circuit spécialisé", "Sur devis"),
     ], ''),
-    ("tarifs-recharge", "Borne de recharge et prise renforcée (IRVE)", [
-        ("Easy&nbsp;Charge — prise renforcée 16&nbsp;A fournie et posée, cheminement de câble inclus (5&nbsp;m maximum) — protection différentielle type&nbsp;A déjà libre au tableau", "À partir de 459&nbsp;€"),
-        ("Green’Up — prise renforcée 16&nbsp;A fournie et posée, cheminement de câble inclus (5&nbsp;m maximum) — protection différentielle type&nbsp;A à créer au tableau", "À partir de 519&nbsp;€"),
-        ("Green’Up avec compteur — fournie, posée et raccordée au tableau, cheminement de câble inclus (5&nbsp;m maximum)", "À partir de 659&nbsp;€"),
-        ("Borne murale 3,7&nbsp;kW fournie et posée avec ses protections, cheminement de câble inclus (5&nbsp;m maximum)", "À partir de 1&nbsp;690&nbsp;€"),
-        ("Pose seule d’une borne fournie par le client", "À partir de 810&nbsp;€"),
-    ], '<p class="note">Puissance maximale&nbsp;: 3,7&nbsp;kW. Cheminement de câble inclus&nbsp;: 5&nbsp;m maximum&nbsp;; longueur supplémentaire et travaux complémentaires sur devis. <a href="recharge-electrique.html">Temps de charge et périmètre détaillé</a></p>'),
+    ("tarifs-recharge", "Borne de recharge et prise renforcée", [
+        ("Prise renforcée fournie et posée&nbsp;— 16&nbsp;A, recharge jusqu’à 3,7&nbsp;kW, protection différentielle dédiée et câble de liaison jusqu’à 5&nbsp;m compris, pour un tableau accessible et un tracé simple. Au-delà de 5&nbsp;m ou en cas de reprise du tableau, supplément chiffré au devis gratuit avant accord", "dès 699&nbsp;€"),
+        ("Pose seule — borne ou prise renforcée fournie par vos soins, jusqu’à 3,7&nbsp;kW, protection différentielle dédiée et câble de liaison jusqu’à 5&nbsp;m compris, pour un tableau accessible et un tracé simple. Matériel non conforme ou incomplet&nbsp;: devis avant intervention", "dès 650&nbsp;€"),
+        ("Borne fournie et posée sur devis — borne de recharge jusqu’à 3,7&nbsp;kW fournie et posée, prix selon modèle, protections et longueur de câble, après visite technique et devis gratuit", "Sur devis"),
+    ], '<p class="note">Déplacement offert jusqu’à 30&nbsp;km. Prix nets, TVA non applicable — article 293&nbsp;B du CGI. <a href="recharge-electrique.html">Temps de charge et périmètre détaillé</a></p>'),
     ("tarifs-domotique", "Domotique et maison connectée", [
         ("Ampoules, prises, capteurs, scénarios et applications associés", "Sur devis"),
         ("Intégration multi-équipements ou reprise complète après changement de box", "Sur devis"),

@@ -160,16 +160,16 @@ class MaconNePasSurvendreLaGratuite(unittest.TestCase):
         self.assertIn("adresse réelle", texte("zone.html"))
 
 
-class GrilleIrve20261225(unittest.TestCase):
-    """Grille IRVE validée le 25/12/2026 : Easy Charge 459 €, Green'Up 519 €,
-    Green'Up avec compteur 659 €, borne 3,7 kW 1 690 €, pose seule 810 €.
-    Restrictions : 3,7 kW max, câble 5 m inclus, surplus sur devis,
+class GrilleIrve20261226(unittest.TestCase):
+    """Grille IRVE validée le 26/12/2026 : prise renforcée fournie et posée
+    dès 699 €, pose seule dès 650 €, borne fournie et posée sur devis.
+    Restrictions : 3,7 kW max, câble 5 m compris, surplus sur devis,
     aucune offre >3,7 kW, aucune revendication de qualification IRVE détenue."""
 
     PAGES = ["index.html", "tarifs.html", "recharge-electrique.html", "llms-full.txt"]
 
     def test_montants_valides_partout(self):
-        attendus = ["459", "519", "659", "1 690", "810"]
+        attendus = ["699", "650"]
         for nom in self.PAGES:
             t = texte(nom) if nom.endswith(".html") else lire(nom)
             t2 = t.replace("\u00a0", " ")
@@ -182,17 +182,16 @@ class GrilleIrve20261225(unittest.TestCase):
             t = texte(nom) if nom.endswith(".html") else lire(nom)
             t2 = t.replace("\u00a0", " ")
             with self.subTest(page=nom):
-                self.assertNotIn("600 €", t2, nom)
-                self.assertNotIn("820 €", t2, nom)
-                self.assertNotIn("1 590 €", t2, nom)
+                for ancien in ["459", "519", "659", "600 €", "820 €", "1 590", "1 690", "810", "Easy Charge"]:
+                    self.assertNotIn(ancien, t2, nom)
 
     def test_restrictions_affichees(self):
         for nom in ["tarifs.html", "recharge-electrique.html"]:
             t = texte(nom)
             with self.subTest(page=nom):
-                self.assertIn("3,7 kW", t)
-                self.assertIn("5 m maximum", t)
-                self.assertRegex(t, r"(?i)longueur suppl(?:é|e)mentaire")
+                self.assertIn("3,7", t)
+                self.assertRegex(t, r"5\s?m")
+                self.assertRegex(t, r"(?i)reprise du tableau")
                 self.assertRegex(t, r"sur devis")
 
     def test_aucune_offre_superieure_a_37_kw(self):

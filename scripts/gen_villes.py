@@ -44,7 +44,7 @@ SERVICES = [
         "Décrire mes travaux",
     ),
     (
-        "Borne de recharge (IRVE)",
+        "Borne de recharge",
         "Installation et mise en service d’une borne jusqu’à 3,7 kW sur une installation existante : contrôle de la puissance disponible, circuit dédié protégé, essai de charge.",
         "Demander un devis borne",
     ),
@@ -76,7 +76,7 @@ TARIFS = [
     ("Remplacement standard d’une prise ou d’un interrupteur", "Dès 95 €"),
     ("Recherche de panne électrique", "135 € jusqu’à 2 h"),
     ("Fourreau télécom privatif", "169 € ou 249 €"),
-    ("Tableau, IRVE, domotique, caméras, informatique", "Sur devis"),
+    ("Tableau, recharge, domotique, caméras, informatique", "Sur devis"),
 ]
 
 
@@ -94,7 +94,7 @@ def render_ville(ville: dict) -> str:
             badge_deplacement,
             "Devis gratuit",
             "Artisan local",
-            "IRVE jusqu’à 3,7 kW",
+            "recharge jusqu’à 3,7 kW",
         )
     )
 
@@ -135,7 +135,7 @@ def render_ville(ville: dict) -> str:
         (
             f"Quels travaux faites-vous à {nom} ?",
             "Électricité (éclairage, prises et interrupteurs, recherche de panne, tableau et mise en sécurité sur devis), "
-            "borne de recharge IRVE jusqu’à 3,7 kW, domotique, caméras et interphonie, débouchage de fourreau télécom, "
+            "borne de recharge recharge jusqu’à 3,7 kW, domotique, caméras et interphonie, débouchage de fourreau télécom, "
             "petit bricolage et aide informatique.",
         ),
         (
@@ -280,7 +280,7 @@ def render_ville(ville: dict) -> str:
     title = f"Électricien à {nom} ({cp}) — UNGÉLEC"
     description = (
         f"Électricien et multi-services à {nom} ({cp}) : dépannage, éclairage, prises, "
-        f"IRVE 3,7 kW, domotique. {badge_deplacement}, devis gratuit."
+        f"recharge 3,7 kW, domotique. {badge_deplacement}, devis gratuit."
     )
 
     return shell(
