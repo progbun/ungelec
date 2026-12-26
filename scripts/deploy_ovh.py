@@ -5,17 +5,24 @@ Utilisable à la main (`python scripts/deploy_ovh.py`) et par le workflow
 .github/workflows/deploy.yml : chaque push sur `main` met ainsi OVH à jour.
 
 Règles :
-- envoi uniquement, aucune suppression de fichier distant ;
+- sauvegarde intégrale du site hors www, ZIP relu et vérifié avant tout transfert ;
+- aucun effacement de fichier distant ;
 - identifiants lus dans l'environnement (CI) ou dans le fichier secret local ;
 - contrôle de taille après chaque envoi, code de sortie 1 en cas d'écart.
 """
 from __future__ import annotations
 
 import ftplib
+import hashlib
+import io
+import json
 import os
 import pathlib
 import sys
 import time
+import tempfile
+import uuid
+import zipfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DEFAULT_HOST = "ftp.cluster129.hosting.ovh.net"
@@ -84,12 +91,94 @@ def ensure_dir(ftp: ftplib.FTP, name: str) -> None:
         ftp.cwd(origin)
 
 
+def remote_inventory(ftp: ftplib.FTP, prefix: str = "") -> list[tuple[str, int]]:
+    """Inventaire strict : refuser une entrée non reconnue plutôt que l'omettre."""
+    entries = list(ftp.mlsd(facts=["type", "size"]))
+    result: list[tuple[str, int]] = []
+    for name, facts in entries:
+        kind = facts.get("type", "").lower()
+        if kind in {"cdir", "pdir"} or name in {".", ".."}:
+            continue
+        if not name or "/" in name or "\\" in name or "\r" in name or "\n" in name:
+            raise RuntimeError("Nom FTP non sûr dans le site")
+        rel = f"{prefix}/{name}" if prefix else name
+        if kind == "dir":
+            here = ftp.pwd()
+            try:
+                ftp.cwd(name)
+                result.extend(remote_inventory(ftp, rel))
+            finally:
+                ftp.cwd(here)
+        elif kind == "file":
+            size = facts.get("size")
+            if size is None:
+                raise RuntimeError(f"Taille absente pour {rel}")
+            result.append((rel, int(size)))
+        else:
+            raise RuntimeError(f"Type FTP non géré : {rel}")
+    return sorted(result)
+
+
+def backup_current_site(ftp: ftplib.FTP) -> str:
+    """Archive complète et relue hors www avant le premier envoi public."""
+    root = ftp.pwd()
+    if pathlib.PurePosixPath(root).name != "www":
+        raise RuntimeError("Le dossier courant n'est pas www ; transfert interdit")
+    inventory = remote_inventory(ftp)
+    if not {"index.html", "tarifs.html"}.issubset({name for name, _ in inventory}):
+        raise RuntimeError("Inventaire incomplet : pages principales absentes")
+    records = []
+    with tempfile.TemporaryFile() as archive:
+        with zipfile.ZipFile(archive, "w", compression=zipfile.ZIP_DEFLATED) as z:
+            for rel, expected_size in inventory:
+                data = io.BytesIO()
+                ftp.retrbinary("RETR " + rel, data.write)
+                payload = data.getvalue()
+                if len(payload) != expected_size:
+                    raise RuntimeError(f"Fichier modifié pendant la sauvegarde : {rel}")
+                z.writestr("www/" + rel, payload)
+                records.append({"path": rel, "size": len(payload), "sha256": hashlib.sha256(payload).hexdigest()})
+            if remote_inventory(ftp) != inventory:
+                raise RuntimeError("Inventaire modifié pendant la sauvegarde")
+            z.writestr("manifest.json", json.dumps({"root": root, "files": records}, ensure_ascii=False))
+        archive.seek(0)
+        with zipfile.ZipFile(archive) as z:
+            if z.testzip() is not None:
+                raise RuntimeError("Archive locale invalide")
+        archive.seek(0)
+        digest = hashlib.file_digest(archive, "sha256").hexdigest()
+        archive.seek(0)
+        name = f"www-{time.strftime('%Y%m%d-%H%M%S', time.gmtime())}-{uuid.uuid4().hex[:12]}.zip"
+        try:
+            ftp.cwd("..")
+            if ftp.pwd() == root:
+                raise RuntimeError("Impossible de sauvegarder hors du dossier public")
+            try:
+                ftp.cwd("ungelec-backups")
+            except ftplib.error_perm:
+                ftp.mkd("ungelec-backups")
+                ftp.cwd("ungelec-backups")
+            if pathlib.PurePosixPath(ftp.pwd()).parent != pathlib.PurePosixPath(root).parent:
+                raise RuntimeError("Emplacement de sauvegarde inattendu")
+            ftp.storbinary("STOR " + name, archive, blocksize=65536)
+            remote_digest = hashlib.sha256()
+            ftp.retrbinary("RETR " + name, remote_digest.update)
+            if remote_digest.hexdigest() != digest:
+                raise RuntimeError("SHA-256 de la sauvegarde distante incorrect")
+            backup_path = ftp.pwd().rstrip("/") + "/" + name
+        finally:
+            ftp.cwd(root)
+    print(f"SAUVEGARDE OVH VERIFIEE : {len(records)} fichiers ; SHA-256={digest} ; {backup_path}")
+    return backup_path
+
+
 def main() -> int:
     host, user, password = credentials()
     files = files_to_deploy()
     ftp = connect(host, user, password)
     failures: list[str] = []
     try:
+        backup_current_site(ftp)
         for rel in files:
             local = ROOT / rel
             remote = rel.as_posix()
