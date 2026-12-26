@@ -8,7 +8,7 @@ Règles VALIDÉES uniquement :
     (hors création/modification de circuit, réparation imprévue ou accès complexe : sur devis)
   - fourni-posé standard (appareillage Legrand) sur point existant ................................. dès 110 EUR / point,
     AUCUNE dégressivité fourni-posé validée : le prix unitaire ne baisse jamais avec la quantité
-  - minimum d'intervention 95 EUR, déplacement inclus ; un seul déplacement par visite
+  - minimum 95 EUR uniquement en petit bricolage/multiservices, déplacement inclus ; aucun minimum en électricité ; un seul déplacement par visite
   - déplacement routier aller simple depuis Malafretaz :
       <= 30 km : offert | > 30 et <= 40 km : 25 EUR | > 40 et <= 50 km : 45 EUR | > 50 km : sur devis (non chiffré)
   - électricité 70 EUR / h, bricolage 50 EUR / h, au prorata, sans arrondi à l'heure supérieure
@@ -223,7 +223,7 @@ def _verifier_ligne(p, i):
 
 
 def calculer_visite(visite, index=1):
-    """Calcule une visite (un seul déplacement, minimum d'intervention appliqué à la visite)."""
+    """Calcule une visite (un seul déplacement, minimum réservé au petit bricolage/multiservices)."""
     if not isinstance(visite, dict):
         raise BlocageDevis("visite_invalide", f"Visite {index} illisible.", {"visite": index})
     for interdit in ("prix", "montant", "total", "tarif", "deplacement_eur"):
@@ -373,12 +373,16 @@ def calculer_visite(visite, index=1):
             "montant_net": _num(dep_net),
         })
 
-    # 4) Minimum d'intervention 95 EUR, déplacement inclus, par visite.
+    # 4) Minimum 95 EUR uniquement en petit bricolage/multiservices, déplacement inclus.
     ajustement = Decimal("0.00")
-    if sous_total > 0 and (sous_total + dep_net) < MINIMUM_INTERVENTION:
+    types = {p["type"] for p in prestations}
+    sous_minimum = sous_total > 0 and (sous_total + dep_net) < MINIMUM_INTERVENTION
+    if "bricolage" in types and sous_minimum and types != {"bricolage"}:
+        a_confirmer.append(f"Visite {index} : application du minimum sur visite mixte à confirmer.")
+    if types == {"bricolage"} and sous_minimum and not a_confirmer:
         ajustement = _euros(MINIMUM_INTERVENTION - (sous_total + dep_net))
         lignes.append({
-            "designation": "Complément pour atteindre le minimum d’intervention de 95 € (déplacement inclus)",
+            "designation": "Complément pour atteindre le minimum d’intervention en petit bricolage de 95 € (déplacement inclus)",
             "type": "minimum_intervention",
             "quantite": 1,
             "unite": "forfait",

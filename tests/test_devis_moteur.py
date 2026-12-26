@@ -105,13 +105,18 @@ class RecetteHorairesEtPanne(unittest.TestCase):
         self.assertEqual(total([visite(10, {"type": "electricite", "duree_h": 1.75})]), 122.5)
         self.assertEqual(total([visite(10, {"type": "bricolage", "duree_h": 3.2})]), 160)
 
-    def test_prorata_sous_le_minimum_ramene_a_95(self):
-        # 1 h 15 d'électricité = 87,50 EUR -> minimum d'intervention 95 EUR déplacement inclus.
-        d = devis([visite(10, {"type": "electricite", "duree_h": 1.25})])
-        self.assertEqual(d["prix_net_total"], 95)
-        compl = [l for l in d["lignes"] if l["type"] == "minimum_intervention"]
-        self.assertEqual(len(compl), 1)
-        self.assertEqual(compl[0]["montant_net"], 7.5)
+    def test_electricite_sans_minimum(self):
+        for duree, attendu in ((0.5, 35), (1, 70), (1.25, 87.5)):
+            with self.subTest(duree=duree):
+                d = devis([visite(10, {"type": "electricite", "duree_h": duree})])
+                self.assertEqual(d["prix_net_total"], attendu)
+                self.assertFalse([l for l in d["lignes"] if l["type"] == "minimum_intervention"])
+        self.assertEqual(total([visite(35, {"type": "electricite", "duree_h": 0.5})]), 60)
+
+    def test_visite_mixte_sous_95_a_confirmer(self):
+        d = devis([visite(10, {"type": "electricite", "duree_h": 0.5}, {"type": "bricolage", "duree_h": 0.5})])
+        self.assertTrue(d["prix_net_total_partiel"])
+        self.assertTrue(any("mixte" in m for m in d["mentions_a_confirmer"]))
 
     def test_panne_heure_supplementaire_entamee(self):
         # 2 h 01 -> 1 heure supplémentaire entamée = 70 EUR.
