@@ -52,7 +52,7 @@ CATEGORIES = [
     ], ''),
     ("tarifs-bricolage", "Petit bricolage", [
         ("Taux horaire", "50 € / h"),
-        ("Minimum d’intervention (déplacement inclus, un seul déplacement par visite)", "95&nbsp;€"),
+        ("Minimum d’intervention en petit bricolage et multiservices (déplacement inclus, un seul déplacement par visite)", "95&nbsp;€"),
         ("Montage de mobilier en kit", "dès 60 € par meuble"),
         ("Suspension de TV sur support fourni", "dès 90 €, jusqu’à 1 h 30"),
         ("Fixation de miroir ou de tableau", "dès 55 €"),
@@ -62,7 +62,7 @@ CATEGORIES = [
         ("Pose de moustiquaire", "dès 45 € par fenêtre (hors fournitures)"),
         ("Débouchage de siphon ou d’évier", "dès 89 €"),
         ("Installation d’électroménager (four, micro-ondes encastrable, hotte)", "dès 90 €"),
-    ], ''),
+    ], '<p class="note">Les tarifs unitaires inférieurs à 95 € ne constituent pas le prix d’une intervention isolée : le minimum applicable au petit bricolage et aux multiservices reste de 95 €, déplacement inclus.</p>'),
 ]
 
 
@@ -126,10 +126,10 @@ OFFERS_JSONLD = [
     },
     {
         "@type": "Offer",
-        "name": "Minimum d’intervention, déplacement inclus",
+        "name": "Minimum d’intervention en petit bricolage et multiservices, déplacement inclus",
         "price": "95.00",
         "priceCurrency": "EUR",
-        "itemOffered": {"@type": "Service", "name": "Minimum d’intervention par visite"},
+        "itemOffered": {"@type": "Service", "name": "Minimum d’intervention en petit bricolage et multiservices par visite"},
     },
 ]
 
@@ -152,7 +152,7 @@ FAQ = [
     ),
     (
         "Comment est facturé le déplacement ?",
-        "Il est offert jusqu’à 30 km par la route en aller simple depuis Malafretaz. Bourg-en-Bresse se situe à environ 16 km. Pour Mâcon, la gratuité dépend de l’adresse réelle (environ 27 km jusqu’au centre) : elle est confirmée sur la carte, zone détaillée sur la page Zone. De plus de 30 à 40 km, le déplacement est de 25 € ; de plus de 40 à 50 km, de 45 € ; au-delà de 50 km, il est chiffré sur devis. Un seul déplacement est compté par visite et le minimum d’intervention de 95 € le comprend.",
+        "Il est offert jusqu’à 30 km par la route en aller simple depuis Malafretaz. Bourg-en-Bresse se situe à environ 16 km. Pour Mâcon, la gratuité dépend de l’adresse réelle (environ 27 km jusqu’au centre) : elle est confirmée sur la carte, zone détaillée sur la page Zone. De plus de 30 à 40 km, le déplacement est de 25 € ; de plus de 40 à 50 km, de 45 € ; au-delà de 50 km, il est chiffré sur devis. Un seul déplacement est compté par visite. En petit bricolage et multiservices, le minimum d’intervention de 95 € le comprend ; en électricité, il n’y a pas de minimum.",
     ),
     (
         "Comment est facturé le temps passé ?",
@@ -250,7 +250,7 @@ def main() -> None:
 <li>L’établissement du devis est gratuit.</li>
 <li>Les prix affichés sont des prix nets de main-d’œuvre ; les fournitures éventuelles sont chiffrées à part, sauf pour la recharge véhicule électrique où la prise ou la borne est comprise dans la ligne.</li>
 <li>Prix nets : TVA non applicable — article 293 B du CGI (franchise en base). Aucune taxe n’est ajoutée au devis : le montant affiché est le prix payé.</li>
-<li>Le minimum d’intervention est de 95 €, déplacement inclus, pour une visite à une adresse donnée. Un seul déplacement est compté par visite.</li>
+<li>En petit bricolage et multiservices, le minimum d’intervention est de 95 €, déplacement inclus, pour une visite à une adresse donnée. En électricité, il n’y a pas de minimum : seuls les forfaits et taux affichés s’appliquent. Un seul déplacement est compté par visite.</li>
 <li>Remplacement standard d’un appareil sur point existant en pose seule, hors fournitures : 95 € pour le premier point, puis 55 € par point standard supplémentaire dans la même visite et à la même adresse. Hors création ou modification de circuit, réparation imprévue ou accès complexe : sur devis.</li>
 <li>Fourni-posé standard (appareillage Legrand) sur point existant : dès 110 € par point, sans dégressivité.</li>
 <li>Le forfait de recherche de panne électrique est de 135 € jusqu’à 2 h. Au-delà, chaque heure supplémentaire entamée est facturée 70 €, après votre accord.</li>

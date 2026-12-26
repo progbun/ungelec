@@ -3,7 +3,7 @@
 
 Vérifie que les pages publiées portent la grille validée le 18/12/2026 :
 pose seule 95 EUR le 1er point puis 55 EUR par point supplémentaire, fourni-posé dès 110 EUR
-sans dégressivité, minimum 95 EUR déplacement inclus, barème de déplacement inchangé,
+sans dégressivité, minimum 95 EUR uniquement en petit bricolage, aucun minimum électrique, barème de déplacement inchangé,
 mention TVA exacte, ni TTC ni taux de TVA, aucune affirmation que Mâcon entier est offert.
 
 Lancer : python -m unittest discover -s tests -p "test_*.py" -v
@@ -102,13 +102,17 @@ class GrilleDansLesPages(unittest.TestCase):
         self.assertIn("sans dégressivité", lire("llms.txt"))
 
     def test_minimum_intervention_et_un_seul_deplacement(self):
-        for nom in ("index.html", "tarifs.html", "electricite.html", "depannage-electrique.html",
-                    "multiservices.html", "faq.html", "zone.html", "llms.txt"):
+        for nom in ("index.html", "tarifs.html", "faq.html", "zone.html", "llms.txt"):
             with self.subTest(page=nom):
-                t = texte(nom) if nom.endswith(".html") else lire(nom)
-                self.assertIn("95 €", t)
-                self.assertIn("minimum d’intervention", t.lower())
-                self.assertIn("un seul déplacement", t.lower())
+                t = (texte(nom) if nom.endswith(".html") else lire(nom)).lower()
+                self.assertIn("petit bricolage et multiservices", t)
+                self.assertIn("pas de minimum", t)
+                self.assertIn("un seul déplacement", t)
+        for nom in ("electricite.html", "depannage-electrique.html", "services.html", *[p.name for p in ROOT.glob("electricien-*.html")]):
+            with self.subTest(page=nom):
+                self.assertIn("en électricité, il n’y a pas de minimum", texte(nom).lower())
+        self.assertIn("minimum d’intervention est de 95 €", texte("multiservices.html").lower())
+        self.assertIn("les tarifs unitaires inférieurs à 95 €", texte("tarifs.html").lower())
 
     def test_bareme_deplacement_inchange(self):
         t = texte("tarifs.html")
