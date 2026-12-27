@@ -42,7 +42,7 @@ NFC_SUBPATHS = [
 
 
 def page_slugs() -> list[str]:
-    return [f.stem for f in sorted(ROOT.glob("*.html")) if f.stem not in SKIP_STEMS]
+    return [f.stem for f in sorted(ROOT.glob("*.html")) if f.stem not in SKIP_STEMS and not f.stem.endswith("-preview")]
 
 
 def build_block() -> str:
