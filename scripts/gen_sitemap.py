@@ -4,7 +4,7 @@ today = datetime.date.today().isoformat()
 skip = {"404.html", "merci.html", "nfc.html"}
 pages = []
 for p in sorted(root.glob("*.html")):
-    if p.name in skip or (p.name.startswith("google") and p.name.endswith(".html")):
+    if p.name in skip or p.stem.endswith("-preview") or (p.name.startswith("google") and p.name.endswith(".html")):
         continue
     # Une page noindex (stub de redirection, page technique) n'a rien a faire
     # dans le sitemap : sinon le job refresh la reinjecte a chaque passage.
