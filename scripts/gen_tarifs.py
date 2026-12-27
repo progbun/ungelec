@@ -30,10 +30,11 @@ CATEGORIES = [
         ("Tableau, mise en sécurité, rénovation, circuit spécialisé", "Sur devis"),
     ], ''),
     ("tarifs-recharge", "Borne de recharge et prise renforcée", [
-        ("Prise renforcée fournie et posée&nbsp;— 16&nbsp;A, recharge jusqu’à 3,7&nbsp;kW, protection différentielle dédiée et câble de liaison jusqu’à 5&nbsp;m compris, pour un tableau accessible et un tracé simple. Au-delà de 5&nbsp;m ou en cas de reprise du tableau, supplément chiffré au devis gratuit avant accord", "dès 699&nbsp;€"),
-        ("Pose seule — borne ou prise renforcée fournie par vos soins, jusqu’à 3,7&nbsp;kW, protection différentielle dédiée et câble de liaison jusqu’à 5&nbsp;m compris, pour un tableau accessible et un tracé simple. Matériel non conforme ou incomplet&nbsp;: devis avant intervention", "dès 650&nbsp;€"),
-        ("Borne fournie et posée sur devis — borne de recharge jusqu’à 3,7&nbsp;kW fournie et posée, prix selon modèle, protections et longueur de câble, après visite technique et devis gratuit", "Sur devis"),
-    ], '<p class="note">Déplacement offert jusqu’à 30&nbsp;km. Prix nets, TVA non applicable — article 293&nbsp;B du CGI. <a href="recharge-electrique.html">Temps de charge et périmètre détaillé</a></p>'),
+        ("Prise renforcée fournie et posée&nbsp;— 16&nbsp;A, recharge jusqu’à 3,7&nbsp;kW, protection différentielle dédiée (NF C 15-100-7-722) et câble de liaison jusqu’à 5&nbsp;m compris, pour un tableau accessible et un tracé simple. Au-delà de 5&nbsp;m ou en cas de reprise du tableau, supplément chiffré au devis gratuit avant accord", "dès 699&nbsp;€"),
+        ("Pose seule — borne ou prise renforcée fournie par vos soins, jusqu’à 3,7&nbsp;kW, protection différentielle dédiée (NF C 15-100-7-722) et câble de liaison jusqu’à 5&nbsp;m compris, pour un tableau accessible et un tracé simple. Matériel non conforme ou incomplet&nbsp;: devis avant intervention", "dès 650&nbsp;€"),
+        ("Borne fournie et posée sur devis — borne de recharge jusqu’à 3,7&nbsp;kW fournie et posée, prix selon modèle, protections NF C 15-100-7-722 et longueur de câble, après visite technique et devis gratuit", "Sur devis"),
+    ], '<p class="note">Déplacement offert jusqu’à 30&nbsp;km. Prix nets, TVA non applicable — article 293&nbsp;B du CGI. <a href="recharge-electrique.html">Temps de charge et périmètre détaillé</a></p>'
+    '<p class="note"><strong>Norme au 1er janvier 2027 :</strong> une borne installée ou remplacée à partir de cette date doit être conforme à la NF C 15-100-7-722 (circuit dédié et protection différentielle adaptés au véhicule) et pouvoir communiquer avec la voiture selon la norme europeenne EN ISO 15118-20 — recharge pilotée, authentification, délestage. Une borne déjà posée reste utilisable ; une prise renforcée n’est pas concernée par cette exigence de communication. Le matériel proposé est choisi conforme à la date de la pose.</p>'),
     ("tarifs-domotique", "Domotique et maison connectée", [
         ("Ampoules, prises, capteurs, scénarios et applications associés", "Sur devis"),
         ("Intégration multi-équipements ou reprise complète après changement de box", "Sur devis"),

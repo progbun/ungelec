@@ -18,7 +18,7 @@ def strip_tags(s):
     return s
 
 for p in sorted(root.glob("*.html")):
-    if p.name in skip or (p.name.startswith("google") and p.name.endswith(".html")):
+    if p.name in skip or p.name.endswith("-preview.html") or (p.name.startswith("google") and p.name.endswith(".html")):
         continue
     raw = p.read_text(encoding="utf-8")
     # Les stubs noindex (redirections) ne sont pas du contenu : les ignorer.
