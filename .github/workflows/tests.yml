@@ -41,3 +41,6 @@ jobs:
 
       - name: Tests Playwright (SEO, accessibilité)
         run: npx playwright test
+
+      - name: Controles confidentialite / securite (RGPD, blocking)
+        run: python scripts/verif_confidentialite.py
