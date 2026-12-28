@@ -52,16 +52,38 @@ test.describe('Formulaire de devis — honeypot', () => {
     expect(await page.evaluate(() => document.getElementById('compose').open)).toBe(false);
   });
 
-  test('honeypot vide : la demande part bien vers Supabase', async ({ page }) => {
+  test('honeypot vide : preparation sans envoi, lead differe a la confirmation (ENV-4)', async ({ page }) => {
     const posted = [];
     await page.addInitScript(blockMailto);
     await watchSupabase(page, posted);
     await page.goto(baseURL + '/#contact', { waitUntil: 'networkidle' });
     await fillRequired(page);
     await page.click('#request button[type="submit"]');
+    // Aucune donnee transmise a la preparation : abandon possible sans fiche Supabase.
+    await page.waitForTimeout(800);
+    expect(posted.length).toBe(0);
+    await expect(page.locator('#compose')).toHaveAttribute('open', '');
+    // Abandon du dialogue : toujours aucune donnee envoyee.
+    await page.click('#quote-close');
+    await page.waitForTimeout(400);
+    expect(posted.length).toBe(0);
+  });
+
+  test('honeypot vide : confirmation utilisateur declenche l envoi unique', async ({ page }) => {
+    const posted = [];
+    await page.addInitScript(blockMailto);
+    await watchSupabase(page, posted);
+    await page.goto(baseURL + '/#contact', { waitUntil: 'networkidle' });
+    await fillRequired(page);
+    await page.click('#request button[type="submit"]');
+    expect(posted.length).toBe(0);
+    await page.click('#quote-open');
+    await page.click('#quote-confirm');
     await expect.poll(() => posted.length).toBe(1);
     expect(posted[0].commune).toBe('Malafretaz');
     expect(posted[0].telephone).toBe('0612345678');
-    await expect(page.locator('#compose')).toHaveAttribute('open', '');
+    // Minimisation : ni user_agent ni referer dans la fiche envoyee.
+    expect(posted[0]).not.toHaveProperty('user_agent');
+    expect(posted[0]).not.toHaveProperty('referer');
   });
 });
