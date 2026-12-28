@@ -5,10 +5,12 @@
   var PUBLIC_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVvZ3hmaWFjYnZvaGZlcmp3ZmlmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2NTczOTQsImV4cCI6MjExMjIzMzM5NH0.DK_4KkLw_Zou7YDUiO25nMLULXOBIktU3JDFe9rviYs';
   /* Aligne sur les contraintes CHECK de public.demandes_devis (sql/20261214_demandes_devis_hardening.sql) :
      au-dela, l'API repond 400 et la demande serait perdue silencieusement. */
+// ENV-4 : envoi declenche uniquement a la confirmation utilisateur (index.html) ;
+// user_agent et referer supprimes (minimisation, non necessaires au devis).
   var LIMITS = {
     prenom: 70, telephone: 25, email: 254, commune: 90, secteur: 120,
     prestation: 200, materiel: 240, besoin: 1500, creneau: 120,
-    page: 300, referer: 500, user_agent: 500
+    page: 300
   };
 
   window.ungelecLead = function (fields) {

@@ -1,0 +1,4 @@
+# Données personnelles du formulaire (pieces/, demandes-*.jsonl, depot.json) :
+# aucune lecture HTTP. envoi-devis.php accède au dossier en local via PHP,
+# stocké par défaut HORS arbre web (../donnees-hors-web).
+Require all denied
