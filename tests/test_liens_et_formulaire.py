@@ -101,15 +101,21 @@ class TestFormulaireAccueil(unittest.TestCase):
             self.assertNotIn("disabled", bouton.group(0), "bouton %s desactive" % canal)
 
     def test_gestionnaire_js_inline_inchange(self):
-        # Le mecanisme reel de l'accueil reste : dialogue #compose + Supabase + honeypot.
+        # Mecanisme reel de l'accueil : dialogue #compose + honeypot + lead Supabase
+        # DiffeRre (ENV-4 2026-12-28 : aucun envoi Supabase a la preparation).
         self.assertIn("const form = document.getElementById('request');", self.html)
         self.assertIn("compose.showModal();", self.html)
-        self.assertIn("window.ungelecLead(lead)", self.html)
+        # La preparation ne declenche pas d'envoi Supabase :
+        submit_zone = self.html[self.html.find("form.addEventListener('submit'"):self.html.find("compose.showModal();")]
+        self.assertNotIn("window.ungelecLead(", submit_zone, "lead envoye a la preparation (abandon possible)")
+        # La confirmation utilisateur declenche l'envoi du lead differ�.
+        confirm = self.html[self.html.find("confirmSent.addEventListener"):]
+        self.assertIn("preparedRequest.lead && window.ungelecLead", confirm)
+        self.assertNotIn("lead.user_agent", self.html)
+        self.assertNotIn("lead.referer", self.html)
+        self.assertNotIn("navigator.userAgent", submit_zone + confirm)
         self.assertIn('<script src="supabase-leads.js"></script>', self.html)
         self.assertIn("data.get('site_web')", self.html)
-        guard = self.html.find("data.get('site_web')")
-        insert = self.html.find("window.ungelecLead(lead)")
-        self.assertLess(guard, insert)
 
     def test_honeypot_reconnu_par_le_php(self):
         php = read("envoi-devis.php")

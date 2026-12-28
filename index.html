@@ -820,7 +820,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 <section class="page" id="confidentialite" data-page data-title="Confidentialité" aria-labelledby="titre-confidentialite" hidden>
 <div class="intro"><div class="wrap"><h2 id="titre-confidentialite">Confidentialité</h2></div></div><div class="wrap section legal">
 <article><h2>Responsable et finalité du traitement</h2><p>Bunly Ung, EI (UNGÉLEC), traite les coordonnées et informations que vous lui communiquez pour répondre à votre demande, établir un devis à votre initiative et, le cas échéant, suivre la prestation. Ces opérations relèvent des démarches précontractuelles demandées par le client ou de l’exécution du contrat.</p></article>
-<article><h2>Formulaire et destinataires</h2><p>Le formulaire prépare le message dans votre navigateur. Le numéro de téléphone, l’adresse e-mail, la commune ou le code postal, le type de prestation et la description sont nécessaires pour préparer la demande. Les autres champs et les pièces jointes sont facultatifs. Les fichiers sélectionnés restent dans votre navigateur pendant la préparation du message.</p><p>Les messages envoyés à contact@ungelec.fr sont redirigés vers la boîte Hotmail d’UNGÉLEC, fournie par Microsoft. Si vous ouvrez le bouton WhatsApp après avoir préparé une demande, le texte prérempli est communiqué à WhatsApp à l’ouverture du lien. Les fichiers restent dans votre navigateur jusqu’à ce que vous les joigniez et les envoyiez depuis votre messagerie. La recherche d’adresse sur la carte envoie l’adresse ou la commune saisie à l’IGN. Le calcul du trajet lui transmet les coordonnées de la destination choisie. Si vous choisissez « Utiliser ma position », le navigateur demande votre autorisation. La position obtenue sert uniquement à estimer le déplacement depuis Malafretaz. Les services de messagerie peuvent traiter des données en dehors de l’Espace économique européen selon les conditions et garanties décrites dans les politiques de <a href="https://www.microsoft.com/fr-fr/privacy/privacystatement">Microsoft</a> et de <a href="https://www.whatsapp.com/legal/privacy-policy-eea">WhatsApp</a>.</p></article>
+<article><h2>Formulaire et destinataires</h2><p>Le formulaire prépare le message dans votre navigateur. Le numéro de téléphone, l’adresse e-mail, la commune ou le code postal, le type de prestation et la description sont nécessaires pour préparer la demande. Les autres champs et les pièces jointes sont facultatifs. Les fichiers sélectionnés restent dans votre navigateur pendant la préparation du message.</p><p>Les messages envoyés à contact@ungelec.fr sont redirigés vers la boîte Hotmail d’UNGÉLEC, fournie par Microsoft. Si vous ouvrez le bouton WhatsApp après avoir préparé une demande, le texte prérempli est communiqué à WhatsApp à l’ouverture du lien. Les fichiers restent dans votre navigateur jusqu’à ce que vous les joigniez et les envoyiez depuis votre messagerie. Pour les envois sans JavaScript, le formulaire est transmis à l’hébergement OVH, qui envoie le message et garde une copie de secours de votre demande et de ses pièces jointes dans un dossier non servi au public ; ces copies et un journal technique mentionnant votre demande sont effacés au bout de 12 mois. Une fiche de votre demande est aussi enregistrée dans la base Supabase (Supabase Inc., États-Unis), dont l’accès public est limité à l’écriture ; elle est effacée au bout de 12 mois. La recherche d’adresse sur la carte envoie l’adresse ou la commune saisie à l’IGN. Le calcul du trajet lui transmet les coordonnées de la destination choisie. Si vous choisissez « Utiliser ma position », le navigateur demande votre autorisation. La position obtenue sert uniquement à estimer le déplacement depuis Malafretaz. Les services de messagerie peuvent traiter des données en dehors de l’Espace économique européen selon les conditions et garanties décrites dans les politiques de <a href="https://www.microsoft.com/fr-fr/privacy/privacystatement">Microsoft</a> et de <a href="https://www.whatsapp.com/legal/privacy-policy-eea">WhatsApp</a>.</p></article>
 <article><h2>Conservation</h2><p>Les demandes sans suite et leurs pièces jointes sont conservées 12 mois après le dernier échange. Les devis acceptés et les échanges contractuels sont conservés 5 ans, sauf délai légal spécifique. Les contrats conclus par voie électronique avec un consommateur pour un montant d’au moins 120 € sont conservés selon les règles d’archivage applicables, notamment pendant 10 ans à compter de l’exécution de la prestation. Les factures et les autres pièces comptables sont conservées 10 ans à compter de la clôture de l’exercice.</p></article>
 <article><h2>Cookies et liens externes</h2><p>Cette version du site ne dépose aucun cookie publicitaire ou traceur d’audience. Les sites externes accessibles depuis un lien appliquent leurs propres règles de confidentialité.</p></article>
 <article><h2>Vos droits</h2><p>Vous pouvez demander l’accès à vos données, leur rectification, leur effacement, la limitation de leur traitement et, lorsque les conditions sont réunies, leur portabilité. Écrivez à <a href="mailto:contact@ungelec.fr">contact@ungelec.fr</a>. Vous pouvez également <a href="https://www.cnil.fr/fr/adresser-une-plainte">adresser une réclamation à la CNIL</a>.</p></article>
@@ -1087,6 +1087,7 @@ openChannel.addEventListener('click', () => {
 });
 confirmSent.addEventListener('click', () => {
   if (!preparedRequest) return;
+  if (preparedRequest.lead && window.ungelecLead) window.ungelecLead(preparedRequest.lead);
   composeTitle.textContent = 'Déclaration d’envoi enregistrée';
   composeInstructions.textContent = 'Vous avez indiqué avoir envoyé votre demande. Le site ne peut pas vérifier sa réception par UNGÉLEC.';
   composePending.hidden = true;
@@ -1120,18 +1121,18 @@ form.addEventListener('submit', event => {
   }
   const fields = [['Prénom','prenom'],['Téléphone','telephone'],['Adresse e-mail','email'],['Commune ou code postal','commune'],['Rue ou quartier du chantier','secteur'],['Prestation','prestation'],['Matériel souhaité','materiel'],['Besoin','besoin'],['Créneau souhaité','creneau'],['Comment avez-vous connu UNGÉLEC ?','origine']];
   const lines = fields.map(([label, name]) => [label, String(data.get(name)).trim()]).filter(([, value]) => value);
-  if (window.ungelecLead) {
-    const lead = Object.fromEntries(fields.map(([, name]) => [name, String(data.get(name) ?? '')]));
-    lead.page = location.hash || '#accueil';
-    lead.referer = document.referrer;
-    lead.user_agent = navigator.userAgent;
-    window.ungelecLead(lead);
-  }
+  // ENV-4 : le lead n'est plus enregistré à la préparation (un abandon du
+  // compose dialog créait une fiche Supabase pour un envoi non réalisé).
+  // Il est envoyé uniquement quand l'utilisateur confirme avoir envoyé.
+  // user_agent et referer ne sont plus collectés (minimisation).
+  const lead = window.ungelecLead
+    ? Object.fromEntries(fields.map(([, name]) => [name, String(data.get(name) ?? '')]))
+    : null;
   const message = 'Bonjour UNGÉLEC,\n\n' + lines.map(([label, value]) => label + ' : ' + value).join('\n') + '\n\nMerci.';
   const files = Array.from(form.elements.pieces.files);
   const isWhatsApp = event.submitter?.dataset.quoteChannel === 'whatsapp';
   const emailWithAttachments = !isWhatsApp && files.length > 0;
-  preparedRequest = {message, files};
+  preparedRequest = {message, files, lead};
   attachmentSelection.textContent = files.map(file => file.name).join(' · ');
   attachmentSelection.hidden = files.length === 0;
   draftButton.hidden = !emailWithAttachments;

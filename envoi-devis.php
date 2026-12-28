@@ -31,7 +31,8 @@ const PIECES_TOTAL_MAX = 125829120;  // 120 Mio au total (garde-fou serveur)
 const PIECES_EXT       = ['jpg', 'jpeg', 'png', 'webp', 'heic', 'heif', 'pdf'];
 const PIECES_MIME      = ['image/jpeg', 'image/png', 'image/webp', 'image/heic', 'image/heif', 'application/pdf'];
 
-$dossier_donnees = __DIR__ . '/donnees';
+// Stockage des donnees personnelle HORS du dossier web (www) : demande RGPD P0.
+$dossier_donnees = __DIR__ . '/../donnees-hors-web';
 
 $origines_autorisees = [
     'https://ungelec.fr',
@@ -239,6 +240,16 @@ if (champ($donnees, '_honey') !== '' || champ($donnees, 'site_web_bis') !== '' |
     repondre(200, ['success' => true, 'reference' => 'PRO-000000-0000', 'accuse_envoye' => false]);
 }
 
+// Ceinture supplémentaire anti-CSRF (ENV-6) : si un Referer est envoyé, il doit
+// venir du site. Sans Referer on laisse passer (navigateurs sans JavaScript).
+$referer = (string) ($_SERVER['HTTP_REFERER'] ?? '');
+if ($referer !== '') {
+    $hote_referer = parse_url($referer, PHP_URL_HOST);
+    if ($hote_referer !== null && !in_array($hote_referer, ['ungelec.fr', 'www.ungelec.fr'], true)) {
+        repondre(403, ['success' => false, 'message' => 'Origine du formulaire refusée.']);
+    }
+}
+
 // ---- Champs normalisés ----------------------------------------------------
 $email     = champ($donnees, 'email', 254);
 $nom       = premier($donnees, ['interlocuteur', 'prenom', 'nom', 'name'], 90);
@@ -265,8 +276,10 @@ if ($erreurs !== []) {
 }
 
 // ---- Limitation de débit par IP ------------------------------------------
-$ip = $_SERVER['HTTP_X_FORWARDED_FOR'] ?? $_SERVER['REMOTE_ADDR'] ?? 'inconnue';
-$ip = trim(explode(',', $ip)[0]);
+// Sur l'hébergement OVH mutualisé, REMOTE_ADDR est l'IP client réelle.
+// L'ancien code lisait d'abord HTTP_X_FORWARDED_FOR, forgeable : il permettait
+// de contourner la limitation de débit (audit ENV-6).
+$ip = $_SERVER['REMOTE_ADDR'] ?? 'inconnue';
 $cle_ip = hash('sha256', $ip);
 
 if (!is_dir($dossier_donnees) && !@mkdir($dossier_donnees, 0750, true) && !is_dir($dossier_donnees)) {
@@ -289,6 +302,33 @@ foreach ($depots as $k => $horodatages) {
 }
 if (count($depots[$cle_ip] ?? []) >= LIMITE_PAR_IP) {
     repondre(429, ['success' => false, 'message' => 'Trop de demandes envoyées récemment. Merci de nous appeler.']);
+}
+
+// ---- Purge des copies serveur de plus de 12 mois (ENV-2/ENV-3) ------------
+// La politique de confidentialité annonce 12 mois pour les demandes sans suite :
+// cette purge aligne les fichiers stockés sur la durée annoncée. Déclenchée au
+// plus une fois par heure.
+function purger_anciennes(string $dossier, int $age_secondes, string $motif = '*'): void
+{
+    foreach ((glob($dossier . '/' . $motif) ?: []) as $chemin) {
+        $mtime = (int) (@filemtime($chemin) ?: 0);
+        if ($mtime === 0 || $mtime > time() - $age_secondes) {
+            continue;
+        }
+        if (is_dir($chemin)) {
+            foreach ((glob($chemin . '/*') ?: []) as $fichier) { @unlink($fichier); }
+            @rmdir($chemin);
+        } elseif (is_file($chemin)) {
+            @unlink($chemin);
+        }
+    }
+}
+const RETENTION_SECONDES = 31536000; // 12 mois
+$marqueur_purge = $dossier_donnees . '/derniere-purge';
+if (!is_file($marqueur_purge) || time() - (int) @filemtime($marqueur_purge) > 3600) {
+    @touch($marqueur_purge);
+    purger_anciennes($dossier_donnees . '/pieces', RETENTION_SECONDES);
+    purger_anciennes($dossier_donnees, RETENTION_SECONDES, 'demandes-*.jsonl');
 }
 
 // ---- Référence + contenu du mail -----------------------------------------
@@ -343,7 +383,6 @@ $libelles = [
     'delai'         => 'Délai souhaité',
     'surface'       => 'Surface',
     'adresse'       => 'Adresse du chantier',
-    'consentement'  => 'Consentement RGPD',
 ];
 $ignores = ['reference', '_replyto', '_autoresponse', '_subject', '_template', '_captcha',
             '_next', '_honey', 'site_web_bis', 'site_web', 'page'];
@@ -371,12 +410,12 @@ $corps = "Nouvelle demande depuis le site ungelec.fr\n"
     . implode("\n", $lignes) . "\n\n"
     . ($noms_pieces !== []
         ? "Pièces jointes (" . count($noms_pieces) . ") :\n  - " . implode("\n  - ", $noms_pieces) . "\n"
-          . "Copie conservée sur le serveur : donnees/pieces/{$reference}/\n\n"
+          . "Copie de secours conservée sur le serveur (dossier non accessible publiquement) : {$reference}\n\n"
         : '')
     . "-----------------------------------------\n"
     . "Page d'origine : " . ($page !== '' ? $page : 'non transmise') . "\n"
-    . "Adresse IP     : {$ip}\n"
-    . 'Navigateur     : ' . mb_substr((string) ($_SERVER['HTTP_USER_AGENT'] ?? ''), 0, 200) . "\n";
+    . "IP (hashée)  : {$cle_ip}\n"   // ENV-5 : minimisation, l'IP complète ne part pas chez l'hébergeur mail
+    . 'Navigateur   : ' . mb_substr((string) ($_SERVER['HTTP_USER_AGENT'] ?? ''), 0, 40) . "\n";
 
 $entetes = [
     'From: ' . mot_utf8('Site UNGÉLEC') . ' <' . EXPEDITEUR . '>',

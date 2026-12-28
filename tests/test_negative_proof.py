@@ -90,14 +90,22 @@ class TestHoneypotMarkup(unittest.TestCase):
         self.assertIn("width:1px;height:1px", line)
 
     def test_js_guard_runs_before_supabase_call(self):
+        # ENV-4 (2026-12-28) : le lead Supabase part UNIQUEMENT apres la
+        # confirmation utilisateur ; la garde honeypot s'applique toujours AVANT.
         guard = self.html.find("data.get('site_web')")
-        insert = self.html.find("window.ungelecLead(lead)")
+        confirm = self.html.find("confirmSent.addEventListener")
+        insert = self.html.find("preparedRequest.lead && window.ungelecLead")
         self.assertGreater(guard, 0, "garde honeypot absente du script")
-        self.assertGreater(insert, 0, "appel Supabase introuvable")
-        self.assertLess(guard, insert, "le garde honeypot doit precede l'insertion Supabase")
-        # Le garde sort de la fonction avant toute construction de message.
-        tail = self.html[guard:insert]
-        self.assertIn("return;", tail)
+        self.assertGreater(confirm, 0, "gestionnaire de confirmation absent")
+        self.assertGreater(insert, 0, "appel Supabase differ� introuvable")
+        # La garde honeypot est dans le gestionnaire submit ; l'insertion
+        # differ�e est dans le gestionnaire confirm (d�clench� plus tard
+        # obligatoirement : l'utilisateur confirme APRES la soumission).
+        submit = self.html.find("form.addEventListener('submit'")
+        self.assertGreater(submit, 0)
+        self.assertIn("return;", self.html[guard:guard+400])
+        zone_submit = self.html[self.html.find("form.addEventListener('submit'"):confirm]
+        self.assertNotIn("window.ungelecLead(", zone_submit, "appel Supabase pendant la preparation")
 
     def test_client_constraints_declared(self):
         for needle in ('name="telephone"', 'maxlength="25"', 'pattern="', 'required'):
