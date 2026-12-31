@@ -105,18 +105,13 @@ class RecetteHorairesEtPanne(unittest.TestCase):
         self.assertEqual(total([visite(10, {"type": "electricite", "duree_h": 1.75})]), 122.5)
         self.assertEqual(total([visite(10, {"type": "bricolage", "duree_h": 3.2})]), 160)
 
-    def test_electricite_sans_minimum(self):
-        for duree, attendu in ((0.5, 35), (1, 70), (1.25, 87.5)):
-            with self.subTest(duree=duree):
-                d = devis([visite(10, {"type": "electricite", "duree_h": duree})])
-                self.assertEqual(d["prix_net_total"], attendu)
-                self.assertFalse([l for l in d["lignes"] if l["type"] == "minimum_intervention"])
-        self.assertEqual(total([visite(35, {"type": "electricite", "duree_h": 0.5})]), 60)
-
-    def test_visite_mixte_sous_95_a_confirmer(self):
-        d = devis([visite(10, {"type": "electricite", "duree_h": 0.5}, {"type": "bricolage", "duree_h": 0.5})])
-        self.assertTrue(d["prix_net_total_partiel"])
-        self.assertTrue(any("mixte" in m for m in d["mentions_a_confirmer"]))
+    def test_prorata_sous_le_minimum_ramene_a_95(self):
+        # 1 h 15 d'électricité = 87,50 EUR -> minimum d'intervention 95 EUR déplacement inclus.
+        d = devis([visite(10, {"type": "electricite", "duree_h": 1.25})])
+        self.assertEqual(d["prix_net_total"], 95)
+        compl = [l for l in d["lignes"] if l["type"] == "minimum_intervention"]
+        self.assertEqual(len(compl), 1)
+        self.assertEqual(compl[0]["montant_net"], 7.5)
 
     def test_panne_heure_supplementaire_entamee(self):
         # 2 h 01 -> 1 heure supplémentaire entamée = 70 EUR.
@@ -279,6 +274,72 @@ class MentionsEtDeterminisme(unittest.TestCase):
     def test_determinisme(self):
         entree = {"visites": [visite(42, {"type": "pose_seule", "quantite": 3})]}
         self.assertEqual(dm.calculer_json(entree), dm.calculer_json(entree))
+
+
+class RechargeBorne16A(unittest.TestCase):
+    """Grille recharge : prise renforcée 699 EUR, pose seule borne 16 A 650 EUR, 12 EUR/m au-delà de 5 m."""
+
+    OK = {"maison_individuelle": True, "monophase": True}
+
+    def _devis(self, presta, date="2026-12-31"):
+        return dm.calculer({"date": date, "visites": [visite(10, presta)]})
+
+    def test_prise_renforcee_5m(self):
+        d = self._devis({"type": "recharge_prise_renforcee", "longueur_m": 5, **self.OK})
+        self.assertEqual(d["prix_net_total"], 699)
+        self.assertFalse(d["prix_net_total_partiel"])
+
+    def test_prise_renforcee_au_dela_de_5m_non_chiffree(self):
+        d = self._devis({"type": "recharge_prise_renforcee", "longueur_m": 6, **self.OK})
+        self.assertTrue(d["prix_net_total_partiel"])
+        self.assertEqual(d["prix_net_total"], 0)
+
+    def test_pose_seule_borne_12_euros_par_metre_au_dela_de_5m(self):
+        for longueur, attendu in {5: 650, 6: 662, 9: 698, 10: 710}.items():
+            with self.subTest(longueur=longueur):
+                d = self._devis({"type": "recharge_pose_seule_borne", "longueur_m": longueur,
+                                 "verrouillage_16a": "cle", "detection_6ma_dc": True, **self.OK})
+                self.assertEqual(d["prix_net_total"], attendu)
+                self.assertFalse(d["prix_net_total_partiel"])
+
+    def test_borne_fournie_sur_devis_jamais_chiffree(self):
+        d = self._devis({"type": "recharge_borne_fournie", "longueur_m": 5,
+                         "verrouillage_16a": "outil", "differentiel_type_b": True, **self.OK})
+        self.assertTrue(d["prix_net_total_partiel"])
+        self.assertTrue(any("devis sur mesure" in m for m in d["mentions_a_confirmer"]))
+
+    def test_hors_perimetre_triphase_bloque(self):
+        with self.assertRaises(dm.BlocageDevis) as cm:
+            self._devis({"type": "recharge_pose_seule_borne", "longueur_m": 5, "verrouillage_16a": "cle",
+                         "detection_6ma_dc": True, "maison_individuelle": True, "monophase": False})
+        self.assertEqual(cm.exception.code, "hors_perimetre_recharge")
+
+    def test_verrouillage_16a_et_protection_dc_exiges(self):
+        for champ in ("verrouillage_16a", "detection_6ma_dc"):
+            base = {"type": "recharge_pose_seule_borne", "longueur_m": 5, "verrouillage_16a": "cle",
+                    "detection_6ma_dc": True, **self.OK}
+            base.pop(champ)
+            with self.subTest(champ=champ):
+                with self.assertRaises(dm.BlocageDevis):
+                    self._devis(base)
+
+    def test_longueur_absente_ou_fractionnaire_bloque(self):
+        for valeur, code in ((None, "longueur_manquante"), (5.5, "longueur_invalide")):
+            with self.subTest(valeur=valeur):
+                with self.assertRaises(dm.BlocageDevis) as cm:
+                    self._devis({"type": "recharge_prise_renforcee", "longueur_m": valeur, **self.OK})
+                self.assertEqual(cm.exception.code, code)
+
+    def test_iso_15118_20_requise_pour_un_devis_2027(self):
+        presta = {"type": "recharge_borne_fournie", "longueur_m": 5, "verrouillage_16a": "cle",
+                  "detection_6ma_dc": True, **self.OK}
+        with self.assertRaises(dm.BlocageDevis) as cm:
+            self._devis(presta, date="2027-01-02")
+        self.assertEqual(cm.exception.code, "conformite_iso_a_prouver")
+        d = self._devis(dict(presta, conformite_iso_15118_20=True), date="2027-01-02")
+        self.assertTrue(d["prix_net_total_partiel"])
+        # La veille, la même prestation passe sans justification.
+        self.assertTrue(self._devis(presta, date="2026-12-31")["prix_net_total_partiel"])
 
 
 if __name__ == "__main__":
