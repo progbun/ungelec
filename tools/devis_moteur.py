@@ -8,7 +8,7 @@ Règles VALIDÉES uniquement :
     (hors création/modification de circuit, réparation imprévue ou accès complexe : sur devis)
   - fourni-posé standard (appareillage Legrand) sur point existant ................................. dès 110 EUR / point,
     AUCUNE dégressivité fourni-posé validée : le prix unitaire ne baisse jamais avec la quantité
-  - minimum 95 EUR uniquement en petit bricolage/multiservices, déplacement inclus ; aucun minimum en électricité ; un seul déplacement par visite
+  - minimum d'intervention 95 EUR, déplacement inclus ; un seul déplacement par visite
   - déplacement routier aller simple depuis Malafretaz :
       <= 30 km : offert | > 30 et <= 40 km : 25 EUR | > 40 et <= 50 km : 45 EUR | > 50 km : sur devis (non chiffré)
   - électricité 70 EUR / h, bricolage 50 EUR / h, au prorata, sans arrondi à l'heure supérieure
@@ -25,6 +25,7 @@ Entrée : dict structuré. Sortie : dict devis complet. Même entrée -> même s
 from __future__ import annotations
 
 from decimal import Decimal, ROUND_HALF_UP
+from datetime import date
 import json
 
 TVA_TAUX = Decimal("0")
@@ -54,6 +55,29 @@ BAREME = {
     "bricolage": ("Main-d’œuvre petit bricolage au temps passé", Decimal("50.00"), "heure"),
     "panne": ("Recherche de panne — forfait jusqu’à 2 h", Decimal("135.00"), "forfait"),
 }
+
+# Borne de recharge et prise renforcée (grille validée le 31/12/2026).
+# Prix affichés hors longueur : câble jusqu'à 5 m compris, puis 12 EUR/m en cheminement simple.
+RECHARGE = {
+    "recharge_prise_renforcee": (
+        "Prise renforcée fournie et posée — 16 A, recharge jusqu’à 3,7 kW, protection "
+        "différentielle dédiée et câble jusqu’à 5 m",
+        Decimal("699.00"),
+    ),
+    "recharge_pose_seule_borne": (
+        "Pose seule — borne réglable fournie par vos soins, livrée réglée et verrouillée "
+        "à 16 A (3,7 kW), circuit prévu pour 32 A, protection différentielle dédiée et câble jusqu’à 5 m",
+        Decimal("650.00"),
+    ),
+    "recharge_borne_fournie": (
+        "Borne fournie et posée — borne réglable réglée et verrouillée à 16 A (3,7 kW), "
+        "câble jusqu’à 5 m",
+        None,
+    ),
+}
+RECHARGE_METRES_INCLUS = Decimal("5")
+RECHARGE_PRIX_METRE = Decimal("12.00")
+CONFORMITE_ISO_15118_20_A_PARTIR_DE = date(2027, 1, 1)
 
 POINT_SUPPLEMENTAIRE = Decimal("55.00")
 POINT_SUPPLEMENTAIRE_LIBELLE = (
@@ -213,17 +237,115 @@ def _verifier_ligne(p, i):
                 {"ligne": i, "champ": interdit},
             )
     typ = p.get("type")
-    if typ not in BAREME and typ not in HORS_GRILLE:
+    if typ not in BAREME and typ not in HORS_GRILLE and typ not in RECHARGE:
         raise BlocageDevis(
             "prix_inconnu",
             f"Ligne {i} : type de prestation '{typ}' sans prix validé. Blocage, aucun prix inventé.",
-            {"ligne": i, "type": typ, "types_valides": sorted(BAREME) + sorted(HORS_GRILLE)},
+            {"ligne": i, "type": typ,
+             "types_valides": sorted(BAREME) + sorted(HORS_GRILLE) + sorted(RECHARGE)},
         )
     return typ
 
 
+def _longueur_metres(p, i):
+    """Longueur de câble en mètres entiers : une valeur fractionnaire ou absente bloque."""
+    if p.get("longueur_m") is None:
+        raise BlocageDevis(
+            "longueur_manquante",
+            f"Ligne {i} : longueur de câble (longueur_m, mètres entiers) requise pour chiffrer.",
+            {"ligne": i},
+        )
+    d = _d(p["longueur_m"])
+    if d < 0 or d != d.to_integral_value():
+        raise BlocageDevis(
+            "longueur_invalide",
+            f"Ligne {i} : longueur_m doit être un nombre entier de mètres (reçu {p['longueur_m']!r}).",
+            {"ligne": i, "longueur_m": str(p["longueur_m"])},
+        )
+    return d
+
+
+def _verifier_conditions_recharge(p, i, typ):
+    """Périmètre borne réglable 16 A / prise renforcée : maison individuelle monophasée."""
+    if p.get("maison_individuelle") is not True or p.get("monophase") is not True:
+        raise BlocageDevis(
+            "hors_perimetre_recharge",
+            f"Ligne {i} : maison individuelle en monophasé requise "
+            "(triphasé, copropriété, voirie : hors périmètre).",
+            {"ligne": i, "type": typ},
+        )
+    if typ in ("recharge_pose_seule_borne", "recharge_borne_fournie"):
+        if p.get("verrouillage_16a") not in ("cle", "outil"):
+            raise BlocageDevis(
+                "verrouillage_a_confirmer",
+                f"Ligne {i} : verrouillage à 16 A de la borne à confirmer (cle ou outil).",
+                {"ligne": i, "type": typ},
+            )
+        if not (p.get("differentiel_type_b") is True or p.get("detection_6ma_dc") is True):
+            raise BlocageDevis(
+                "protection_dc_a_confirmer",
+                f"Ligne {i} : différentiel type B ou détection 6 mA DC requis pour cette borne.",
+                {"ligne": i, "type": typ},
+            )
+
+
+def _ligne_recharge(p, i, typ, index, lignes, a_confirmer):
+    """Ajoute la ligne de prix (ou la ligne à confirmer) d'une prestation de recharge."""
+    _verifier_conditions_recharge(p, i, typ)
+    longueur = _longueur_metres(p, i)
+    libelle, base = RECHARGE[typ]
+    metres_sup = longueur - RECHARGE_METRES_INCLUS if longueur > RECHARGE_METRES_INCLUS else Decimal("0")
+
+    if typ == "recharge_borne_fournie" or (typ == "recharge_prise_renforcee" and metres_sup > 0):
+        motif = ("selon le modèle de borne" if typ == "recharge_borne_fournie"
+                 else "au-delà de 5 m de câble")
+        ligne, msg = _ligne_a_confirmer(
+            f"{libelle} — sur devis ({motif})", typ,
+            f"Visite {index}, ligne {i} : {motif}, aucun montant validé — devis sur mesure requis.",
+            {"ligne": i, "longueur_m": _num(longueur)},
+        )
+        lignes.append(ligne)
+        a_confirmer.append(msg)
+        return
+
+    lignes.append(_ligne_prix(libelle, typ, 1, "forfait", base))
+    if metres_sup > 0:
+        lignes.append(_ligne_prix(
+            f"Câble supplémentaire au-delà de 5 m — cheminement simple ({_num(metres_sup)} m)",
+            "recharge_metre_supplementaire", metres_sup, "m", RECHARGE_PRIX_METRE,
+        ))
+
+
+def _date_devis(valeur):
+    """Date ISO (AAAA-MM-JJ) si lisible, sinon None : une date libre ne déclenche aucune règle."""
+    if not isinstance(valeur, str):
+        return None
+    try:
+        return date.fromisoformat(valeur.strip()[:10])
+    except ValueError:
+        return None
+
+
+def _verifier_conformite_iso(visites_in):
+    """Devis daté du 1er janvier 2027 ou après : une borne doit justifier ISO 15118-20."""
+    for n, v in enumerate(visites_in, start=1):
+        if not isinstance(v, dict):
+            continue
+        for i, p in enumerate(v.get("prestations") or [], start=1):
+            if isinstance(p, dict) and p.get("type") in RECHARGE \
+                    and p.get("type") != "recharge_prise_renforcee" \
+                    and p.get("conformite_iso_15118_20") is not True:
+                raise BlocageDevis(
+                    "conformite_iso_a_prouver",
+                    f"Visite {n}, ligne {i} : devis daté du {CONFORMITE_ISO_15118_20_A_PARTIR_DE:%d/%m/%Y} "
+                    "ou après — la borne doit justifier la conformité ISO 15118-20 "
+                    "(conformite_iso_15118_20=true) avant chiffrage.",
+                    {"visite": n, "ligne": i, "type": p.get("type")},
+                )
+
+
 def calculer_visite(visite, index=1):
-    """Calcule une visite (un seul déplacement, minimum réservé au petit bricolage/multiservices)."""
+    """Calcule une visite (un seul déplacement, minimum d'intervention appliqué à la visite)."""
     if not isinstance(visite, dict):
         raise BlocageDevis("visite_invalide", f"Visite {index} illisible.", {"visite": index})
     for interdit in ("prix", "montant", "total", "tarif", "deplacement_eur"):
@@ -254,6 +376,10 @@ def calculer_visite(visite, index=1):
     # 1) Lignes élémentaires
     for i, p in enumerate(prestations, start=1):
         typ = _verifier_ligne(p, i)
+
+        if typ in RECHARGE:
+            _ligne_recharge(p, i, typ, index, lignes, a_confirmer)
+            continue
 
         if typ in HORS_GRILLE:
             libelle = p.get("description") or HORS_GRILLE[typ]
@@ -373,16 +499,12 @@ def calculer_visite(visite, index=1):
             "montant_net": _num(dep_net),
         })
 
-    # 4) Minimum 95 EUR uniquement en petit bricolage/multiservices, déplacement inclus.
+    # 4) Minimum d'intervention 95 EUR, déplacement inclus, par visite.
     ajustement = Decimal("0.00")
-    types = {p["type"] for p in prestations}
-    sous_minimum = sous_total > 0 and (sous_total + dep_net) < MINIMUM_INTERVENTION
-    if "bricolage" in types and sous_minimum and types != {"bricolage"}:
-        a_confirmer.append(f"Visite {index} : application du minimum sur visite mixte à confirmer.")
-    if types == {"bricolage"} and sous_minimum and not a_confirmer:
+    if sous_total > 0 and (sous_total + dep_net) < MINIMUM_INTERVENTION:
         ajustement = _euros(MINIMUM_INTERVENTION - (sous_total + dep_net))
         lignes.append({
-            "designation": "Complément pour atteindre le minimum d’intervention en petit bricolage de 95 € (déplacement inclus)",
+            "designation": "Complément pour atteindre le minimum d’intervention de 95 € (déplacement inclus)",
             "type": "minimum_intervention",
             "quantite": 1,
             "unite": "forfait",
@@ -427,6 +549,9 @@ def calculer(entree):
         raise BlocageDevis("visites_manquantes", "La liste des visites est vide.")
 
     visites, a_confirmer = [], []
+    date_devis = _date_devis(entree.get("date"))
+    if date_devis is not None and date_devis >= CONFORMITE_ISO_15118_20_A_PARTIR_DE:
+        _verifier_conformite_iso(visites_in)
     for n, v in enumerate(visites_in, start=1):
         res = calculer_visite(v, index=n)
         visites.append(res)
