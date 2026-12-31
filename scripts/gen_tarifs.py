@@ -30,9 +30,9 @@ CATEGORIES = [
         ("Tableau, mise en sécurité, rénovation, circuit spécialisé", "Sur devis"),
     ], ''),
     ("tarifs-recharge", "Borne de recharge et prise renforcée", [
-        ("Prise renforcée fournie et posée&nbsp;— 16&nbsp;A, recharge jusqu’à 3,7&nbsp;kW, protection différentielle dédiée et câble de liaison jusqu’à 5&nbsp;m compris, pour un tableau accessible et un tracé simple. Au-delà de 5&nbsp;m ou en cas de reprise du tableau, supplément chiffré au devis gratuit avant accord", "dès 699&nbsp;€"),
-        ("Pose seule — borne ou prise renforcée fournie par vos soins, jusqu’à 3,7&nbsp;kW, protection différentielle dédiée et câble de liaison jusqu’à 5&nbsp;m compris, pour un tableau accessible et un tracé simple. Matériel non conforme ou incomplet&nbsp;: devis avant intervention", "dès 650&nbsp;€"),
-        ("Borne fournie et posée sur devis — borne de recharge jusqu’à 3,7&nbsp;kW fournie et posée, prix selon modèle, protections et longueur de câble, après visite technique et devis gratuit", "Sur devis"),
+        ("Prise renforcée fournie et posée&nbsp;— 16&nbsp;A, recharge jusqu’à 3,7&nbsp;kW, protection différentielle dédiée et câble de liaison jusqu’à 5&nbsp;m compris, tableau accessible et tracé simple. Au-delà de 5&nbsp;m ou reprise du tableau&nbsp;: devis gratuit avant accord", "dès 699&nbsp;€"),
+        ("Pose seule — borne réglable fournie par vos soins, livrée réglée et verrouillée à 16&nbsp;A (3,7&nbsp;kW), circuit prévu pour 32&nbsp;A, protection différentielle dédiée et câble jusqu’à 5&nbsp;m compris. Au-delà de 5&nbsp;m&nbsp;: 12&nbsp;€ par mètre en cheminement simple. Reprise du tableau, tranchée, différentiel type&nbsp;B&nbsp;: sur devis", "dès 650&nbsp;€"),
+        ("Borne fournie et posée — borne réglable réglée et verrouillée à 16&nbsp;A (3,7&nbsp;kW), protections et câble jusqu’à 5&nbsp;m compris, puis 12&nbsp;€ par mètre. Prix selon le modèle, après visite technique", "Sur devis"),
     ], '<p class="note">Déplacement offert jusqu’à 30&nbsp;km. Prix nets, TVA non applicable — article 293&nbsp;B du CGI. <a href="recharge-electrique.html">Temps de charge et périmètre détaillé</a></p>'),
     ("tarifs-domotique", "Domotique et maison connectée", [
         ("Ampoules, prises, capteurs, scénarios et applications associés", "Sur devis"),
