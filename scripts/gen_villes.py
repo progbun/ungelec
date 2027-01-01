@@ -94,7 +94,7 @@ def render_ville(ville: dict) -> str:
             badge_deplacement,
             "Devis gratuit",
             "Artisan local",
-            "recharge jusqu’à 3,7 kW",
+            "recharge jusqu'à 3,7 kW.",
         )
     )
 
@@ -252,7 +252,7 @@ def render_ville(ville: dict) -> str:
 {lignes_tarifs}
 </tbody>
 </table></div>
-<p class="note">Prix de main-d’œuvre, hors fournitures. Le déplacement est offert jusqu’à 30 km par la route, puis 25 € au-delà de 30 et jusqu’à 40 km, 45 € au-delà de 40 et jusqu’à 50 km, et sur devis au-delà. Le tarif dès 95 € concerne le remplacement standard d’un appareil sur un point existant.</p>
+<p class="note">Prix nets : TVA non applicable — article L. 233-3 du CIBS. Déplacement offert jusqu'à 30 km par la route ; au-delà, selon le <a href="zone.html">barème de déplacement</a>. En électricité, il n’y a pas de minimum d'intervention : seuls les forfaits et taux affichés s'appliquent. Un seul déplacement est compté par visite.</p>
 </div>
 </section>
 
