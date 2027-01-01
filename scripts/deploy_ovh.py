@@ -322,6 +322,10 @@ def main() -> int:
             print("=== SAUVEGARDE DU SITE ACTUEL ===")
             backup_current_site(ftp)
             
+            # Apply retention AFTER backup creation to keep exactly 2 newest
+            print("=== APPLICATION POLITIQUE DE RÉTENTION (APRÈS SAUVEGARDE) ===")
+            enforce_retention(ftp, keep=2)
+            
             # Deploy files
             print("=== DÉPLOIEMENT DES FICHIERS ===")
             for rel in files:
