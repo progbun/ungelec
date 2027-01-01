@@ -31,10 +31,10 @@ CATEGORIES = [
     ], ''),
     ("tarifs-recharge", "Borne de recharge et prise renforcée", [
         ("Prise renforcée fournie et posée&nbsp;— 16&nbsp;A, recharge jusqu’à 3,7&nbsp;kW, protection différentielle dédiée (NF C 15-100-7-722) et câble de liaison jusqu’à 5&nbsp;m compris, tableau accessible et tracé simple. Au-delà de 5&nbsp;m ou reprise du tableau&nbsp;: devis gratuit avant accord", "dès 699&nbsp;€"),
-        ("Pose seule — borne réglable fournie par vos soins, livrée réglée et verrouillée à 16&nbsp;A (3,7&nbsp;kW), circuit dimensionné selon la notice et l’installation, protection différentielle dédiée (NF C 15-100-7-722) et câble jusqu’à 5&nbsp;m compris. Au-delà de 5&nbsp;m&nbsp;: 12&nbsp;€ par mètre en cheminement simple. Reprise du tableau, tranchée, différentiel type&nbsp;B&nbsp;: sur devis", "dès 650&nbsp;€"),
-        ("Borne fournie et posée — borne réglable réglée et verrouillée à 16&nbsp;A (3,7&nbsp;kW), protections NF C 15-100-7-722 et câble jusqu’à 5&nbsp;m compris, puis 12&nbsp;€ par mètre. Prix selon le modèle, après visite technique et devis gratuit", "Sur devis"),
+        ("Pose seule — borne réglable fournie par vos soins, livrée réglée et verrouillée à 16&nbsp;A (3,7&nbsp;kW), circuit et protections adaptés, câble jusqu’à 5&nbsp;m compris. Au-delà de 5&nbsp;m&nbsp;: 12&nbsp;€ par mètre en cheminement simple. Reprise du tableau, tranchée, différentiel type&nbsp;B&nbsp;: sur devis", "dès 650&nbsp;€"),
+        ("Borne fournie et posée — borne réglable et verrouillée à 16&nbsp;A (3,7&nbsp;kW), protections NF C 15-100-7-722 et câble jusqu’à 5&nbsp;m compris, puis 12&nbsp;€ par mètre. Prix selon le modèle, après visite technique et devis gratuit", "Sur devis"),
     ], '<p class="note">Déplacement offert jusqu’à 30&nbsp;km. Prix nets, TVA non applicable — article 293&nbsp;B du CGI. <a href="recharge-electrique.html">Temps de charge et périmètre détaillé</a>. <a href="recharge-electrique.html#reglementation-2027">Nouvelles exigences de recharge au 1er janvier 2027</a>.</p>'
-    '<p class="note"><strong>Normes :</strong> installation selon NF C 15-100-7-722. Depuis le 1er janvier 2027, les nouveaux points de recharge privés ou rénovés en mode 3 doivent respecter EN ISO 15118-20:2022 (règlement délégué UE 2025/656). La puissance totale ne dépasse pas 3,7 kW ; une borne nominale 7,4 kW est envisageable uniquement avec limitation verrouillée et documentée à 3,7 kW et éligibilité réglementaire confirmée avant devis. Une borne déjà posée reste utilisable ; une prise renforcée n’est pas concernée par cette exigence de communication. Le matériel proposé est choisi conforme à la date de la pose.</p>'),
+    '<p class="note">Circuit de borne préparé pour une évolution à 32 A, avec protection 40 A et différentiel dédié si la notice et l’installation le permettent ; borne verrouillée à 16 A (3,7 kW). <strong>Normes :</strong> installation selon NF C 15-100-7-722. Depuis le 1er janvier 2027, les nouveaux points de recharge privés ou rénovés en mode 3 doivent respecter EN ISO 15118-20:2022 (règlement délégué UE 2025/656). La puissance totale ne dépasse pas 3,7 kW ; Une borne nominale de 7,4 kW peut être étudiée uniquement si le fabricant documente un verrouillage à 16 A (3,7 kW) conforme aux exigences applicables. Aucun passage à 7,4 kW n’est compris. Une borne déjà posée reste utilisable ; une prise renforcée n’est pas concernée par cette exigence de communication. Le matériel proposé est choisi conforme à la date de la pose.</p>'),
     ("tarifs-domotique", "Domotique et maison connectée", [
         ("Ampoules, prises, capteurs, scénarios et applications associés", "Sur devis"),
         ("Intégration multi-équipements ou reprise complète après changement de box", "Sur devis"),
@@ -142,7 +142,7 @@ FAQ = [
     ),
     (
         "Les prix sont-ils nets de TVA ?",
-        "Oui. Les montants affichés sont des prix nets : TVA non applicable — article 293 B du CGI (franchise en base). Aucune taxe n’est ajoutée au devis : le montant affiché est le prix payé.",
+        "Oui. Les montants affichés sont des prix nets : TVA non applicable — article L. 233-3 du CIBS (franchise en base). Aucune taxe n’est ajoutée au devis : le montant affiché est le prix payé.",
     ),
     (
         "Le matériel est-il compris ?",
@@ -192,7 +192,7 @@ def main() -> None:
                 **business(),
                 "hasOfferCatalog": {
                     "@type": "OfferCatalog",
-                    "name": "Tarifs UNGÉLEC — prix nets, TVA non applicable — article 293 B du CGI",
+                    "name": "Tarifs UNGÉLEC — prix nets, TVA non applicable — article L. 233-3 du CIBS",
                     "itemListElement": OFFERS_JSONLD,
                 },
             },
@@ -251,7 +251,7 @@ def main() -> None:
 <ul>
 <li>L’établissement du devis est gratuit.</li>
 <li>Les prix affichés sont des prix nets de main-d’œuvre ; les fournitures éventuelles sont chiffrées à part, sauf pour la recharge véhicule électrique où la prise ou la borne est comprise dans la ligne.</li>
-<li>Prix nets : TVA non applicable — article 293 B du CGI (franchise en base). Aucune taxe n’est ajoutée au devis : le montant affiché est le prix payé.</li>
+<li>Prix nets : TVA non applicable — article L. 233-3 du CIBS (franchise en base). Aucune taxe n’est ajoutée au devis : le montant affiché est le prix payé.</li>
 <li>En petit bricolage et multiservices ainsi qu’en assistance informatique à domicile, le minimum d’intervention est de 95 €, déplacement inclus, pour une visite à une adresse donnée. En électricité, il n’y a pas de minimum : seuls les forfaits et taux affichés s’appliquent. Un seul déplacement est compté par visite.</li>
 <li>Remplacement standard d’un appareil sur point existant en pose seule, hors fournitures : 95 € pour le premier point, puis 55 € par point standard supplémentaire dans la même visite et à la même adresse. Hors création ou modification de circuit, réparation imprévue ou accès complexe : sur devis.</li>
 <li>Fourni-posé standard (appareillage Legrand) sur point existant : dès 110 € par point, sans dégressivité.</li>
@@ -280,7 +280,7 @@ def main() -> None:
 <div class="grid">
 <article class="card"><span class="rule"></span><h3>Devis gratuit</h3><p>Main-d’œuvre, fournitures et déplacement éventuel sont détaillés avant tout engagement.</p></article>
 <article class="card"><span class="rule"></span><h3>Validité du devis</h3><p>30 jours à compter de son émission.</p></article>
-<article class="card"><span class="rule"></span><h3>TVA non applicable</h3><p>TVA non applicable — article 293 B du CGI (franchise en base) : les montants sont des prix nets, aucune TVA ne s’ajoute au devis.</p></article>
+<article class="card"><span class="rule"></span><h3>TVA non applicable</h3><p>TVA non applicable — article L. 233-3 du CIBS (franchise en base) : les montants sont des prix nets, aucune TVA ne s’ajoute au devis.</p></article>
 <article class="card"><span class="rule"></span><h3>Fournitures</h3><p>Matériel professionnel ou fourni par vous, chiffré au devis.</p></article>
 <article class="card"><span class="rule"></span><h3>Petites interventions</h3><p>Une prestation seule est possible : indiquez la commune et le besoin.</p></article>
 <article class="card"><span class="rule"></span><h3>Travaux regroupés</h3><p>Listez plusieurs petits travaux dans la même demande pour un seul passage.</p></article>
