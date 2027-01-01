@@ -20,7 +20,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 
 import devis_moteur as dm  # noqa: E402
 
-MENTION_TVA = "TVA non applicable — art. L. 233-3 du CIBS"
+MENTION_TVA = "TVA non applicable — article 293 B du CGI"
 PAGES_TARIFEES = [
     "index.html", "tarifs.html", "electricite.html", "depannage-electrique.html",
     "multiservices.html", "faq.html", "zone.html", "services.html",

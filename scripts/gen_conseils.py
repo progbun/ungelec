@@ -208,7 +208,7 @@ MAIN_PRIX = f"""
 <li>la somme globale à payer hors taxes et toutes taxes comprises, avec le taux de TVA&nbsp;;</li>
 <li>la durée de validité de l’offre et l’indication du caractère payant ou gratuit du devis.</li>
 </ul>
-<p class="note">Franchise en base de TVA&nbsp;: un professionnel qui en relève porte la mention «&nbsp;TVA non applicable, art. L. 233-3 du CIBS&nbsp;». Aucune TVA ne s’ajoute alors au montant. C’est le cas d’UNGÉLEC&nbsp;: les montants publiés sont des prix nets, montant final à payer.</p>
+<p class="note">Franchise en base de TVA&nbsp;: un professionnel qui en relève porte la mention «&nbsp;TVA non applicable, article 293 B du CGI&nbsp;». Aucune TVA ne s’ajoute alors au montant. C’est le cas d’UNGÉLEC&nbsp;: les montants publiés sont des prix nets, montant final à payer.</p>
 <h2>Comparer quatre postes suffit souvent</h2>
 <ol class="list">
 <li><strong>Le déplacement.</strong> Est-il compté une seule fois par visite, ou à chaque passage&nbsp;? Quel est le montant au-delà de la zone incluse&nbsp;?</li>
