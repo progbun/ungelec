@@ -8,6 +8,8 @@ def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--live", action="store_true")
     args=parser.parse_args()
+    for config in (".htaccess", ".github/workflows/deploy.yml"):
+        assert r"\n" not in (ROOT/config).read_text(encoding="utf-8"), f"Sauts de ligne littéraux : {config}"
     pages=[n.text for n in ET.parse(ROOT/"sitemap.xml").iter() if n.tag.endswith("}loc")]
     assert len(pages)==38, f"Sitemap: {len(pages)}"
     for url in pages:

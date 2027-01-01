@@ -69,7 +69,10 @@ Options -MultiViews
 # END redirects-extensionless
 
 
-<IfModule mod_headers.c>\n  <FilesMatch "\\.(html|php)$">\n    Header always set Cache-Control "no-cache, must-revalidate"\n  </FilesMatch>
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|php)$">
+    Header always set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
   Header always set X-Frame-Options "SAMEORIGIN"
   Header always set X-Content-Type-Options "nosniff"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
