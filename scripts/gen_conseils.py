@@ -99,7 +99,7 @@ GUIDES = [
     },
     {
         "fichier": "conseil-budget-borne-recharge.html",
-        "titre": "Budget d'une borne de recharge : aides 2026",
+        "titre": "Budget d'une borne de recharge : aides et budget",
         "nav": "Budget borne de recharge",
         "h1": "Budget d'une borne de recharge à domicile : ce qui reste à votre charge",
         "resume": "Postes de dépense, crédit d'impôt supprimé pour les dépenses 2026, prime "
@@ -208,7 +208,7 @@ MAIN_PRIX = f"""
 <li>la somme globale à payer hors taxes et toutes taxes comprises, avec le taux de TVA&nbsp;;</li>
 <li>la durée de validité de l’offre et l’indication du caractère payant ou gratuit du devis.</li>
 </ul>
-<p class="note">Franchise en base de TVA&nbsp;: un professionnel qui en relève porte la mention «&nbsp;TVA non applicable, article 293 B du CGI&nbsp;». Aucune TVA ne s’ajoute alors au montant. C’est le cas d’UNGÉLEC&nbsp;: les montants publiés sont des prix nets, montant final à payer.</p>
+<p class="note">Franchise en base de TVA&nbsp;: un professionnel qui en relève porte la mention «&nbsp;TVA non applicable, article L. 233-3 du CIBS&nbsp;». Aucune TVA ne s’ajoute alors au montant. C’est le cas d’UNGÉLEC&nbsp;: les montants publiés sont des prix nets, montant final à payer.</p>
 <h2>Comparer quatre postes suffit souvent</h2>
 <ol class="list">
 <li><strong>Le déplacement.</strong> Est-il compté une seule fois par visite, ou à chaque passage&nbsp;? Quel est le montant au-delà de la zone incluse&nbsp;?</li>
@@ -218,7 +218,7 @@ MAIN_PRIX = f"""
 </ol>
 <p>Deux devis au même prix ne couvrent pas forcément la même chose. Un devis clair permet de comparer ligne à ligne plutôt que sur un total.</p>
 <h2>Comment UNGÉLEC construit ses montants</h2>
-<p>La grille publiée sur la page <a href="tarifs.html">Tarifs et déplacements</a> détaille les seuls montants pratiqués&nbsp;: électricité 70&nbsp;€&nbsp;/&nbsp;h, petit bricolage 50&nbsp;€&nbsp;/&nbsp;h au prorata, minimum d’intervention de 95&nbsp;€ déplacement inclus uniquement en petit bricolage et multiservices (aucun minimum en électricité), déplacement offert jusqu’à 30&nbsp;km par la route depuis Malafretaz. S’y ajoutent les forfaits&nbsp;: remplacement standard d’une prise ou d’un interrupteur sur point existant en pose seule (95&nbsp;€ le premier point, puis 55&nbsp;€ par point standard supplémentaire dans la même visite, hors fournitures), fourni-posé standard dès 110&nbsp;€ par point, recherche de panne 135&nbsp;€ jusqu’à 2&nbsp;h puis 70&nbsp;€ par heure supplémentaire entamée après votre accord. Le devis est gratuit et valable 30 jours.</p>
+<p>La grille publiée sur la page <a href="tarifs.html">Tarifs et déplacements</a> détaille les seuls montants pratiqués&nbsp;: électricité 70&nbsp;€&nbsp;/&nbsp;h, petit bricolage 50&nbsp;€&nbsp;/&nbsp;h au prorata, minimum d’intervention de 95&nbsp;€ déplacement inclus uniquement en petit bricolage et multiservices (aucun minimum en électricité), déplacement offert jusqu’à 30&nbsp;km par la route depuis Malafretaz. S’y ajoutent les forfaits&nbsp;: remplacement standard d’une prise ou d’un interrupteur sur point existant en pose seule (95&nbsp;€ le premier point, puis 55&nbsp;€ par point standard supplémentaire dans la même visite, hors fournitures), fourni-posé standard dès 110&nbsp;€ par point, recherche de panne 135&nbsp;€ jusqu’à 2&nbsp;h puis 70&nbsp;€/h au prorata du temps supplémentaire après votre accord. Le devis est gratuit et valable 30 jours.</p>
 <h2>Trois questions à poser avant de signer</h2>
 <ul class="list">
 <li>«&nbsp;Le déplacement est-il compté une fois par visite&nbsp;?&nbsp;»</li>
@@ -252,11 +252,11 @@ MAIN_FOURREAU = f"""
 <h2>Étape 2 — faire constater le blocage</h2>
 <p>Un fourreau peut être bouché par un bouchon, des racines, un écrasement ou une gaine mal posée. Le constat sur place (passage d’une aiguille, inspection du regard ou de la chambre de tirage) détermine si un débouchage suffit ou si le fourreau doit être remplacé. Avant tout terrassement, faites vérifier par l’entreprise la présence d’autres réseaux (électricité, gaz, eau, télécom) afin d’intervenir sans risque.</p>
 <h2>Étape 3 — vérifier si une aide s’applique</h2>
-<p>Le Gouvernement a mis en place une aide expérimentale qui cofinance les travaux de raccordement à la fibre identifiés comme complexes, réalisés par une entreprise choisie par le particulier ou la TPE sur son domaine privé. Elle est ouverte aux usagers disposant d’une attestation d’échec de raccordement délivrée par leur opérateur, et la demande se fait auprès de l’Agence de services et de paiement (ASP). La FAQ d’economie.gouv.fr consultée le 21 décembre 2026 indique que cette aide est disponible jusqu’au 31 janvier 2027&nbsp;: si vous êtes concerné, ne repoussez pas le dossier.</p>
+<p>Le Gouvernement a mis en place une aide expérimentale qui cofinance les travaux de raccordement à la fibre identifiés comme complexes, réalisés par une entreprise choisie par le particulier ou la TPE sur son domaine privé. Elle est soumise à des conditions d’éligibilité (notamment selon la situation du particulier ou de la TPE), dont une attestation d’échec délivrée par l’opérateur, et la demande se fait auprès de l’Agence de services et de paiement (ASP). La FAQ d’economie.gouv.fr consultée le 21 décembre 2026 indique que cette aide est disponible jusqu’au 31 janvier 2027&nbsp;: si vous êtes concerné, ne repoussez pas le dossier.</p>
 <h2>Étape 4 — rétablir le passage, puis redemander le raccordement</h2>
 <p>Une fois le fourreau débouché ou remplacé et le cuivre toujours en place, signalez les travaux à votre opérateur et redemandez un rendez-vous de raccordement. Conservez les factures et l’attestation d’échec pour le dossier d’aide.</p>
 <h2>Ce que UNGÉLEC peut faire</h2>
-<p>La prestation <a href="fourreau-telecom.html">fourreau télécom bloqué</a> couvre le repérage de l’obstacle (169&nbsp;€) et le débouchage simple (249&nbsp;€ au total si le débouchage est possible). Si le fourreau est cassé ou si un terrassement est nécessaire, le débouchage simple n’est pas réalisable dans ce cadre&nbsp;: seul le repérage est facturé et les travaux sont chiffrés à part. Les montants pratiqués figurent sur la page <a href="tarifs.html">Tarifs et déplacements</a>.</p>
+<p>La prestation <a href="fourreau-telecom.html">fourreau télécom bloqué</a> couvre le repérage de l’obstacle (169&nbsp;€) et le débouchage simple (249&nbsp;€ au total si le débouchage est possible). Si le fourreau est cassé ou si un terrassement est nécessaire, le débouchage simple n’est pas réalisable dans ce cadre&nbsp;: seul le repérage est facturé et les travaux lourds sont hors périmètre et nécessitent un professionnel compétent. Les montants pratiqués figurent sur la page <a href="tarifs.html">Tarifs et déplacements</a>.</p>
 </div></section>
 {bloc_cta('Fourreau bouché à votre adresse&nbsp;?')}
 {bloc_voir_aussi([
@@ -328,12 +328,12 @@ MAIN_BORNE = f"""
 <li><strong>L’abonnement&nbsp;:</strong> à vérifier auprès de votre fournisseur d’électricité. Une borne capable de délester la recharge permet parfois de rester sur la puissance souscrite.</li>
 <li><strong>La main-d’œuvre&nbsp;:</strong> pose, passage de gaine, perçage et essais.</li>
 </ul>
-<h2>Aides&nbsp;: ce qui s’applique en 2026</h2>
-<p><strong>Crédit d’impôt borne de recharge.</strong> La fiche Service-Public F35578, vérifiée le 15 avril 2026, indique que le crédit d’impôt est supprimé pour les dépenses payées à partir du 1er janvier 2026. Pour les dépenses payées en 2025, il était égal à 75&nbsp;% du montant, limité à 500&nbsp;€ par système de charge pilotable, dans la limite d’un système par logement pour une personne seule et deux pour un couple soumis à imposition commune. Autrement dit&nbsp;: pour une installation payée en 2026, ne l’inscrivez pas en déduction dans votre budget.</p>
+<h2>Aides&nbsp;: historique et conditions à vérifier en 2027</h2>
+<p><strong>Crédit d’impôt borne de recharge.</strong> La fiche Service-Public F35578, vérifiée le 15 avril 2026, indique que le crédit d’impôt est supprimé pour les dépenses payées à partir du 1er janvier 2026. Pour les dépenses payées en 2025, il était égal à 75&nbsp;% du montant, limité à 500&nbsp;€ par système de charge pilotable, dans la limite d’un système par logement pour une personne seule et deux pour un couple soumis à imposition commune. Autrement dit&nbsp;: pour une installation payée depuis le 1er janvier 2026, ne l’inscrivez pas en déduction dans votre budget.</p>
 <p><strong>Prime Advenir.</strong> Le programme Advenir cible les immeubles collectifs, les entreprises, les parkings ouverts au public et la voirie&nbsp;; les montants publiés le 21 décembre 2026 sur la page «&nbsp;Immeuble collectif&nbsp;» sont de 50&nbsp;% du coût HT, avec un plafond de 1&nbsp;000&nbsp;€ par point de recharge en solution individuelle et de 1&nbsp;660&nbsp;€ par point en solution partagée, et une prime à partir de 12&nbsp;500&nbsp;€ par copropriété pour une infrastructure collective. Ces primes ne concernent pas la maison individuelle et supposent un dossier monté par le demandeur éligible.</p>
 <p><strong>Aides locales.</strong> Certaines communes ou intercommunalités proposent leurs propres aides&nbsp;: vérifiez auprès de la mairie ou de votre intercommunalité avant de signer le devis.</p>
 <h2>Les montants de départ publiés par UNGÉLEC</h2>
-<p>Sur la page <a href="recharge-electrique.html">Recharge de véhicule électrique à domicile</a>, les montants de départ sont publiés&nbsp;: prise renforcée fournie et posée, protection différentielle dédiée et câble de liaison jusqu’à 5&nbsp;m compris, à partir de 699&nbsp;€, pose seule d’un appareil que vous fournissez à partir de 650&nbsp;€, borne fournie et posée sur devis après visite technique. Un tableau à reprendre ou un tracé long est chiffré sur devis après une visite gratuite. Le déplacement est offert jusqu’à 30&nbsp;km par la route et les prix sont nets, TVA non applicable (article 293&nbsp;B du CGI).</p>
+<p>Sur la page <a href="recharge-electrique.html">Recharge de véhicule électrique à domicile</a>, les montants de départ sont publiés&nbsp;: prise renforcée fournie et posée, protection différentielle dédiée et câble de liaison jusqu’à 5&nbsp;m compris, à partir de 699&nbsp;€, pose seule d’un appareil que vous fournissez à partir de 650&nbsp;€, borne fournie et posée sur devis après visite technique. Un tableau à reprendre ou un tracé long est chiffré sur devis après une visite gratuite. Le déplacement est offert jusqu’à 30&nbsp;km par la route et les prix sont nets, TVA non applicable (article L. 233-3 du CIBS).</p>
 <h2>Trois questions avant de choisir</h2>
 <ul class="list">
 <li><strong>Quelle puissance votre véhicule accepte-t-il&nbsp;?</strong> En monophasé, 3,7&nbsp;kW couvre la plupart des trajets quotidiens&nbsp;; au-delà de 3,7&nbsp;kW, l’installation change de nature et UNGÉLEC n’intervient pas.</li>

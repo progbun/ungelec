@@ -5,8 +5,8 @@ mesurée, itinéraire, communes voisines et contenu local. Les faits tarifaires
 proviennent de la v50 de index.html et ne doivent pas être dupliqués ailleurs.
 """
 
-# Barème v50 : 0 € jusqu'à 30 km par la route, 25 € de 30 à 40 km,
-# 45 € de 40 à 50 km, sur devis au-delà de 50 km.
+# Barème v50 : 0 € jusqu'à 30 km par la route, 25 € au-delà de 30 et jusqu’à 40 km,
+# 45 € au-delà de 40 et jusqu’à 50 km, sur devis au-delà de 50 km.
 PALIER_OFFERT = 30
 PALIER_25 = 40
 PALIER_45 = 50
@@ -156,7 +156,7 @@ VILLES = [
         "distance": 27.3,
         "route": "par la D975 et la D906",
         "voisines": "Vonnas, Pont-de-Vaux, Crêches-sur-Saône, Chaintré",
-        "intro": "Le centre de Mâcon est à environ 27 km de Malafretaz, par la D975 et la D906. Le déplacement est offert si l’adresse se situe à 30 km ou moins par la route ; au-delà, le barème s’applique (25 € jusqu’à 40 km). Le montant est confirmé selon l’adresse réelle.",
+        "intro": "Mâcon se situe près de la limite des 30 km : vérifiez votre adresse sur la carte des déplacements. Le déplacement est offert si l’adresse se situe à 30 km ou moins par la route ; au-delà, le barème s’applique (25 € jusqu’à 40 km). Le montant est confirmé selon l’adresse réelle.",
         "local": [
             "Le bâti mâconnais est varié : immeubles anciens du centre, autour des rues piétonnes et de Saint-Vincent, pavillons sur les hauteurs et lotissements récents en périphérie. Chaque configuration a ses contraintes propres.",
             "Dans les immeubles du centre, l’installation date souvent des années 1960-80 : je reprends les circuits un par un, avec des goulottes discrètes quand l’encastrement abîmerait les finitions. En périphérie, les demandes portent plutôt sur des ajouts : circuits pour une cuisine ouverte, prises extérieures, éclairage de terrasse.",
@@ -168,7 +168,7 @@ VILLES = [
         ],
         "faq_extra": [
             ("Intervenez-vous dans les appartements en copropriété ?", "Oui, pour la partie privative du logement. Si des parties communes doivent être ouvertes, j’intervins après accord du syndic et je vous indique ce qui relève de la copropriété."),
-            ("Comment se passe un déplacement à Mâcon ?", "Je regroupe si possible plusieurs interventions du secteur sur la même journée. Le déplacement est offert jusqu’à 30 km par la route en aller simple depuis Malafretaz ; le centre de Mâcon est à environ 27 km, donc selon l’adresse exacte il peut être offert ou facturé 25 € (plus de 30 à 40 km). Le montant est confirmé avant accord."),
+            ("Comment se passe un déplacement à Mâcon ?", "Je regroupe si possible plusieurs interventions du secteur sur la même journée. Le déplacement est offert jusqu’à 30 km par l’itinéraire routier le plus court sans autoroute, en aller simple depuis le centre de Malafretaz ; le centre de Mâcon est à environ 30 km, donc selon l’adresse exacte il peut être offert ou facturé 25 € (plus de 30 à 40 km). Le montant est confirmé avant accord."),
         ],
     },
 ]

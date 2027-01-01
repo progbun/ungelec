@@ -36,4 +36,5 @@ for p in sorted(root.glob("*.html")):
     out.append("")
 
 (root / "llms-full.txt").write_text("\n".join(out), encoding="utf-8")
+(root / "live-llms-full.txt").write_text("\n".join(out), encoding="utf-8")
 print("llms-full.txt: %d chars" % len("\n".join(out)))

@@ -22,7 +22,7 @@
         value = String(value).trim().slice(0, LIMITS[name]);
         if (value) payload[name] = value;
       }
-      fetch(ENDPOINT, {
+      return fetch(ENDPOINT, {
         method: 'POST',
         keepalive: true,
         headers: {
@@ -32,9 +32,9 @@
           'Prefer': 'return=minimal'
         },
         body: JSON.stringify(payload)
-      }).catch(function () {});
+      }).then(function (response) { return response.ok; }).catch(function () { return false; });
     } catch (error) {
-      /* Le formulaire reste utilisable même si l'enregistrement échoue. */
+      return Promise.resolve(false);
     }
   };
 })();

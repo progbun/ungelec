@@ -89,7 +89,7 @@ class RecetteHorairesEtPanne(unittest.TestCase):
     def test_panne_2h30_a_10_km(self):
         d = dm.calculer({"visites": [visite(10, {
             "type": "panne", "quantite": 1, "duree_h": 2.5, "accord_heure_sup": True})]})
-        self.assertEqual(d["prix_net_total"], 205)
+        self.assertEqual(d["prix_net_total"], 170)
         self.assertFalse(d["prix_net_total_partiel"])
 
     def test_panne_jusqua_2h_plus_pose_a_35_km(self):
@@ -105,20 +105,18 @@ class RecetteHorairesEtPanne(unittest.TestCase):
         self.assertEqual(total([visite(10, {"type": "electricite", "duree_h": 1.75})]), 122.5)
         self.assertEqual(total([visite(10, {"type": "bricolage", "duree_h": 3.2})]), 160)
 
-    def test_prorata_sous_le_minimum_ramene_a_95(self):
-        # 1 h 15 d'électricité = 87,50 EUR -> minimum d'intervention 95 EUR déplacement inclus.
+    def test_prorata_electricite_sans_minimum(self):
+        # 1 h 15 : 87,50 EUR, sans minimum électrique.
         d = devis([visite(10, {"type": "electricite", "duree_h": 1.25})])
-        self.assertEqual(d["prix_net_total"], 95)
-        compl = [l for l in d["lignes"] if l["type"] == "minimum_intervention"]
-        self.assertEqual(len(compl), 1)
-        self.assertEqual(compl[0]["montant_net"], 7.5)
+        self.assertEqual(d["prix_net_total"], 87.5)
+        self.assertFalse(any(l["type"] == "minimum_intervention" for l in d["lignes"]))
 
-    def test_panne_heure_supplementaire_entamee(self):
-        # 2 h 01 -> 1 heure supplémentaire entamée = 70 EUR.
+    def test_panne_temps_supplementaire_prorata(self):
+        # 2,01 h : 0,01 h supplémentaire, soit 0,70 EUR.
         d = dm.calculer({"visites": [visite(10, {
             "type": "panne", "quantite": 1, "duree_h": 2.01, "accord_heure_sup": True})]})
-        self.assertEqual(d["prix_net_total"], 205)
-        # 4 h -> 2 heures supplémentaires entamées = 140 EUR.
+        self.assertEqual(d["prix_net_total"], 135.7)
+        # 4 h -> 2 heures supplémentaires au prorata = 140 EUR.
         d = dm.calculer({"visites": [visite(10, {
             "type": "panne", "quantite": 1, "duree_h": 4, "accord_heure_sup": True})]})
         self.assertEqual(d["prix_net_total"], 275)
@@ -261,7 +259,7 @@ class CasNonStandardEtInvalides(unittest.TestCase):
 class MentionsEtDeterminisme(unittest.TestCase):
     def test_mention_tva_obligatoire_et_aucun_ttc(self):
         d = devis([visite(10, {"type": "pose_seule", "quantite": 1})])
-        self.assertEqual(d["mention_tva"], "TVA non applicable — article 293 B du CGI")
+        self.assertEqual(d["mention_tva"], "TVA non applicable — article L. 233-3 du CIBS")
         self.assertEqual(d["tva"], d["mention_tva"])
         texte = dm.rendre_texte(d).lower()
         self.assertNotIn("ttc", texte)
@@ -279,10 +277,11 @@ class MentionsEtDeterminisme(unittest.TestCase):
 class RechargeBorne16A(unittest.TestCase):
     """Grille recharge : prise renforcée 699 EUR, pose seule borne 16 A 650 EUR, 12 EUR/m au-delà de 5 m."""
 
-    OK = {"maison_individuelle": True, "monophase": True}
+    OK = {"maison_individuelle": True, "monophase": True, "cheminement_simple": True,
+          "eligibilite_reglementaire_confirmee": True, "puissance_nominale_kw": 3.7}
 
     def _devis(self, presta, date="2026-12-31"):
-        return dm.calculer({"date": date, "visites": [visite(10, presta)]})
+        return dm.calculer({"date": date, "date_pose": date, "visites": [visite(10, presta)]})
 
     def test_prise_renforcee_5m(self):
         d = self._devis({"type": "recharge_prise_renforcee", "longueur_m": 5, **self.OK})
@@ -340,6 +339,38 @@ class RechargeBorne16A(unittest.TestCase):
         self.assertTrue(d["prix_net_total_partiel"])
         # La veille, la même prestation passe sans justification.
         self.assertTrue(self._devis(presta, date="2026-12-31")["prix_net_total_partiel"])
+
+    def test_borne_sans_date_pose_exige_iso(self):
+        presta = {"type": "recharge_pose_seule_borne", "longueur_m": 5,
+                  "verrouillage_16a": "cle", "detection_6ma_dc": True, **self.OK}
+        with self.assertRaises(dm.BlocageDevis) as cm:
+            dm.calculer({"date": "2026-12-31", "visites": [visite(10, presta)]})
+        self.assertEqual(cm.exception.code, "conformite_iso_a_prouver")
+
+    def test_puissance_nominale_superieure_refusee(self):
+        presta = {"type": "recharge_pose_seule_borne", "longueur_m": 5,
+                  "verrouillage_16a": "cle", "detection_6ma_dc": True, **self.OK}
+        presta["puissance_nominale_kw"] = 7.4
+        with self.assertRaises(dm.BlocageDevis) as cm:
+            self._devis(presta)
+        self.assertEqual(cm.exception.code, "puissance_borne_hors_perimetre")
+
+    def test_recharge_cheminement_complexe_sur_devis(self):
+        presta = {"type": "recharge_pose_seule_borne", "longueur_m": 8,
+                  "verrouillage_16a": "cle", "detection_6ma_dc": True, **self.OK}
+        presta["cheminement_simple"] = False
+        d = self._devis(presta)
+        self.assertTrue(d["prix_net_total_partiel"])
+        self.assertEqual(d["prix_net_total"], 0)
+
+    def test_eligibilite_documentee_requise(self):
+        presta = {"type": "recharge_pose_seule_borne", "longueur_m": 5,
+                  "verrouillage_16a": "cle", "detection_6ma_dc": True, **self.OK}
+        presta["eligibilite_reglementaire_confirmee"] = False
+        with self.assertRaises(dm.BlocageDevis) as cm:
+            self._devis(presta)
+        self.assertEqual(cm.exception.code, "eligibilite_irve_a_confirmer")
+
 
 
 if __name__ == "__main__":

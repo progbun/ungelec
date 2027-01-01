@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Prix plancher IRVE : minimum rentable, cotisations sociales comprises.
 
-Micro-entreprise en franchise de TVA (art. 293 B du CGI) : les achats sont des
+Micro-entreprise en franchise de TVA (art. L. 233-3 du CIBS) : les achats sont des
 couts TTC non recuperables, le prix affiche est deja le prix final paye par le
 client, comparable a un prix TTC d'un concurrent assujetti.
 

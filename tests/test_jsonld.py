@@ -218,11 +218,14 @@ class TestChampsHarmonises(unittest.TestCase):
 class TestPrixInchanges(unittest.TestCase):
     def test_prix_jsonld_tarifs(self):
         offres = business_de("tarifs.html")["hasOfferCatalog"]["itemListElement"]
-        self.assertEqual([o.get("price") for o in offres], PRIX_ATTENDUS)
+        self.assertEqual([o.get("price") or o["priceSpecification"]["minPrice"] for o in offres], PRIX_ATTENDUS)
+        self.assertNotIn("price", offres[2])
 
     def test_prix_jsonld_index(self):
         offres = business_de("index.html")["hasOfferCatalog"]["itemListElement"]
-        prix = [o["price"] for o in offres if "price" in o]
+        prix = [o.get("price") or o["priceSpecification"]["minPrice"] for o in offres if "price" in o or "priceSpecification" in o]
+        fourni = next(o for o in offres if o.get("priceSpecification", {}).get("minPrice") == "110.00")
+        self.assertNotIn("price", fourni)
         self.assertEqual(prix, PRIX_ATTENDUS)
 
 
