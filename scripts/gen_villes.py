@@ -158,8 +158,8 @@ def render_ville(ville: dict) -> str:
     zone_paras = (
         f"<p>{phrase_deplacement(nom, distance, ville['route'])}</p>"
         f"<p>Autour de {nom}, je passe aussi par {ville['voisines']}, souvent dans le même déplacement.</p>"
-        '<p>Le barème est simple : offert jusqu’à 30 km par la route, 25 € de 30 à 40 km, '
-        "45 € de 40 à 50 km, puis sur devis. Bourg-en-Bresse se situe à environ 16 km ; pour Mâcon, la gratuité dépend de l’adresse réelle.</p>"
+        '<p>Le barème est simple : offert jusqu’à 30 km par la route, 25 € au-delà de 30 et jusqu’à 40 km, '
+        "45 € au-delà de 40 et jusqu’à 50 km, puis sur devis. Bourg-en-Bresse se situe à environ 16 km ; pour Mâcon, la gratuité dépend de l’adresse réelle.</p>"
     )
 
     jsonld = {
@@ -252,7 +252,7 @@ def render_ville(ville: dict) -> str:
 {lignes_tarifs}
 </tbody>
 </table></div>
-<p class="note">Prix de main-d’œuvre, hors fournitures. Le déplacement est offert jusqu’à 30 km par la route, puis 25 € de 30 à 40 km, 45 € de 40 à 50 km, et sur devis au-delà. Le tarif dès 95 € concerne le remplacement standard d’un appareil sur un point existant.</p>
+<p class="note">Prix de main-d’œuvre, hors fournitures. Le déplacement est offert jusqu’à 30 km par la route, puis 25 € au-delà de 30 et jusqu’à 40 km, 45 € au-delà de 40 et jusqu’à 50 km, et sur devis au-delà. Le tarif dès 95 € concerne le remplacement standard d’un appareil sur un point existant.</p>
 </div>
 </section>
 

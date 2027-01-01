@@ -46,3 +46,46 @@ class AuditIntegral(unittest.TestCase):
             nav = re.search(r'<nav class="nav".*?</nav>',read(page),re.S).group()
             for slug in ("services","tarifs","contact","zone","realisations","faq"):
                 self.assertIn(f'href="/{slug}.html"',nav)
+
+    def test_inventaire_canonique_liens_et_jsonld(self):
+        import json
+        from collections import Counter
+        from html.parser import HTMLParser
+        from urllib.parse import urlparse, unquote, urljoin
+        class Parser(HTMLParser):
+            def __init__(self):
+                super().__init__()
+                self.urls, self.canon, self.blocks, self.ids = [], [], [], []
+                self.buffer = None
+            def handle_starttag(self, tag, attrs):
+                a = dict(attrs)
+                if tag in ("a","link","script","img","iframe","source"):
+                    href = a.get("href") or a.get("src")
+                    if href: self.urls.append(href)
+                if tag == "link" and a.get("rel") == "canonical":
+                    self.canon.append(a["href"])
+                if "id" in a: self.ids.append(a["id"])
+                if tag == "script" and a.get("type") == "application/ld+json":
+                    self.buffer = ""
+            def handle_data(self, data):
+                if self.buffer is not None: self.buffer += data
+            def handle_endtag(self, tag):
+                if tag == "script" and self.buffer is not None:
+                    self.blocks.append(self.buffer)
+                    self.buffer = None
+        ns={"s":"http://www.sitemaps.org/schemas/sitemap/0.9"}
+        urls=[e.text for e in ET.fromstring(read("sitemap.xml")).findall(".//s:loc",ns)]
+        for url in urls:
+            with self.subTest(url=url):
+                dest=ROOT/unquote(urlparse(url).path.strip("/"))
+                if dest.is_dir(): dest=dest/"index.html"
+                parser=Parser(); parser.feed(dest.read_text(encoding="utf-8"))
+                self.assertEqual(parser.canon,[url])
+                self.assertFalse([x for x,c in Counter(parser.ids).items() if c>1])
+                for blob in parser.blocks: json.loads(blob)
+                for href in parser.urls:
+                    resolved=urlparse(urljoin(url,href))
+                    if resolved.hostname!="ungelec.fr":continue
+                    target=ROOT/unquote(resolved.path.strip("/"))
+                    if target.is_dir():target=target/"index.html"
+                    self.assertTrue(target.is_file(), f"{url} : {href} inexistant")

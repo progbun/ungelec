@@ -5,8 +5,8 @@ mesurée, itinéraire, communes voisines et contenu local. Les faits tarifaires
 proviennent de la v50 de index.html et ne doivent pas être dupliqués ailleurs.
 """
 
-# Barème v50 : 0 € jusqu'à 30 km par la route, 25 € de 30 à 40 km,
-# 45 € de 40 à 50 km, sur devis au-delà de 50 km.
+# Barème v50 : 0 € jusqu'à 30 km par la route, 25 € au-delà de 30 et jusqu’à 40 km,
+# 45 € au-delà de 40 et jusqu’à 50 km, sur devis au-delà de 50 km.
 PALIER_OFFERT = 30
 PALIER_25 = 40
 PALIER_45 = 50
