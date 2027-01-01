@@ -25,7 +25,7 @@ CATEGORIES = [
         ("Remplacement standard d’une prise ou d’un interrupteur sur point existant, pose seule (hors fournitures) — premier point", "95&nbsp;€"),
         ("Point standard supplémentaire en pose seule, même visite et même adresse", "55&nbsp;€ / point"),
         ("Interrupteur ou prise, fourni et posé (appareillage standard Legrand) sur point existant", "dès 110&nbsp;€ / point, sans dégressivité"),
-        ("Recherche de panne électrique", "135 € forfait jusqu’à 2 h, puis 70 € par heure supplémentaire entamée après accord"),
+        ("Recherche de panne électrique", "135 € forfait jusqu’à 2 h, puis 70 €/h au prorata après accord"),
         ("Création ou modification de circuit, réparation imprévue, accès complexe", "Sur devis"),
         ("Tableau, mise en sécurité, rénovation, circuit spécialisé", "Sur devis"),
     ], ''),
@@ -141,7 +141,7 @@ FAQ = [
     ),
     (
         "Les prix sont-ils nets de TVA ?",
-        "Oui. Les montants affichés sont des prix nets : TVA non applicable — article 293 B du CGI (franchise en base). Aucune taxe n’est ajoutée au devis : le montant affiché est le prix payé.",
+        "Oui. Les montants affichés sont des prix nets : TVA non applicable — article L. 233-3 du CIBS (franchise en base). Aucune taxe n’est ajoutée au devis : le montant affiché est le prix payé.",
     ),
     (
         "Le matériel est-il compris ?",
@@ -149,7 +149,7 @@ FAQ = [
     ),
     (
         "Plusieurs prises ou interrupteurs à remplacer lors de la même visite ?",
-        "Le premier point standard est à 95 € en pose seule, hors fournitures. Chaque point standard supplémentaire, dans la même visite et à la même adresse, est à 55 €. Hors création ou modification de circuit, réparation imprévue ou accès complexe : sur devis. Le fourni-posé standard reste à 110 € par point, sans dégressivité.",
+        "Le premier point standard est à 95 € en pose seule, hors fournitures. Chaque point standard supplémentaire, dans la même visite et à la même adresse, est à 55 €. Hors création ou modification de circuit, réparation imprévue ou accès complexe : sur devis. Le fourni-posé standard reste dès 110 € par point, sans dégressivité.",
     ),
     (
         "Comment est facturé le déplacement ?",
@@ -157,7 +157,7 @@ FAQ = [
     ),
     (
         "Comment est facturé le temps passé ?",
-        "Pour les interventions au taux horaire (électricité 70 €/h, petit bricolage 50 €/h), le temps passé sur place est facturé au prorata, sans arrondi à l’heure supérieure. Le forfait de recherche de panne est de 135 € jusqu’à 2 h ; au-delà, chaque heure supplémentaire entamée est facturée 70 €, après votre accord.",
+        "Pour les interventions au taux horaire (électricité 70 €/h, petit bricolage 50 €/h), le temps passé sur place est facturé au prorata, sans arrondi à l’heure supérieure. Le forfait de recherche de panne est de 135 € jusqu’à 2 h ; au-delà, le temps supplémentaire est facturé au prorata à 70 €/h, après votre accord.",
     ),
     (
         "Le devis est-il payant ?",
@@ -191,7 +191,7 @@ def main() -> None:
                 **business(),
                 "hasOfferCatalog": {
                     "@type": "OfferCatalog",
-                    "name": "Tarifs UNGÉLEC — prix nets, TVA non applicable — article 293 B du CGI",
+                    "name": "Tarifs UNGÉLEC — prix nets, TVA non applicable — article L. 233-3 du CIBS",
                     "itemListElement": OFFERS_JSONLD,
                 },
             },
@@ -250,11 +250,11 @@ def main() -> None:
 <ul>
 <li>L’établissement du devis est gratuit.</li>
 <li>Les prix affichés sont des prix nets de main-d’œuvre ; les fournitures éventuelles sont chiffrées à part, sauf pour la recharge véhicule électrique où la prise ou la borne est comprise dans la ligne.</li>
-<li>Prix nets : TVA non applicable — article 293 B du CGI (franchise en base). Aucune taxe n’est ajoutée au devis : le montant affiché est le prix payé.</li>
+<li>Prix nets : TVA non applicable — article L. 233-3 du CIBS (franchise en base). Aucune taxe n’est ajoutée au devis : le montant affiché est le prix payé.</li>
 <li>En petit bricolage et multiservices, le minimum d’intervention est de 95 €, déplacement inclus, pour une visite à une adresse donnée. En électricité, il n’y a pas de minimum : seuls les forfaits et taux affichés s’appliquent. Un seul déplacement est compté par visite.</li>
 <li>Remplacement standard d’un appareil sur point existant en pose seule, hors fournitures : 95 € pour le premier point, puis 55 € par point standard supplémentaire dans la même visite et à la même adresse. Hors création ou modification de circuit, réparation imprévue ou accès complexe : sur devis.</li>
 <li>Fourni-posé standard (appareillage Legrand) sur point existant : dès 110 € par point, sans dégressivité.</li>
-<li>Le forfait de recherche de panne électrique est de 135 € jusqu’à 2 h. Au-delà, chaque heure supplémentaire entamée est facturée 70 €, après votre accord.</li>
+<li>Le forfait de recherche de panne électrique est de 135 € jusqu’à 2 h. Au-delà, le temps supplémentaire est facturé au prorata à 70 €/h, après votre accord.</li>
 <li>Pour les interventions au taux horaire (électricité 70 €/h, petit bricolage 50 €/h), le temps passé sur place est facturé au prorata, sans arrondi à l’heure supérieure.</li>
 <li>Si l’accès, le support ou le câblage impose des travaux supplémentaires, leur coût est précisé dans le devis avant intervention.</li>
 <li>Tout supplément est soumis à votre accord écrit préalable.</li>
@@ -279,7 +279,7 @@ def main() -> None:
 <div class="grid">
 <article class="card"><span class="rule"></span><h3>Devis gratuit</h3><p>Main-d’œuvre, fournitures et déplacement éventuel sont détaillés avant tout engagement.</p></article>
 <article class="card"><span class="rule"></span><h3>Validité du devis</h3><p>30 jours à compter de son émission.</p></article>
-<article class="card"><span class="rule"></span><h3>TVA non applicable</h3><p>TVA non applicable — article 293 B du CGI (franchise en base) : les montants sont des prix nets, aucune TVA ne s’ajoute au devis.</p></article>
+<article class="card"><span class="rule"></span><h3>TVA non applicable</h3><p>TVA non applicable — article L. 233-3 du CIBS (franchise en base) : les montants sont des prix nets, aucune TVA ne s’ajoute au devis.</p></article>
 <article class="card"><span class="rule"></span><h3>Fournitures</h3><p>Matériel professionnel ou fourni par vous, chiffré au devis.</p></article>
 <article class="card"><span class="rule"></span><h3>Petites interventions</h3><p>Une prestation seule est possible : indiquez la commune et le besoin.</p></article>
 <article class="card"><span class="rule"></span><h3>Travaux regroupés</h3><p>Listez plusieurs petits travaux dans la même demande pour un seul passage.</p></article>
