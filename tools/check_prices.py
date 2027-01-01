@@ -55,8 +55,8 @@ def money_set(html):
     """Montants en euros d'une page HTML : balises retirees, milliers fusionnes."""
     txt = _html.unescape(re.sub(r"<[^>]+>", " ", html)).replace("\xa0", " ").replace("\u202f", " ")
     out = set()
-    for m in re.finditer(r"(\d{1,3}(?:[ ]\d{3})+|\d{1,5})\s*€", txt):
-        out.add(float(m.group(1).replace(" ", "")))
+    for m in re.finditer(r"(\d{1,3}(?:[ ]\d{3})+|\d{1,5})(,\d{2})?\s*€", txt):
+        out.add(float(m.group(1).replace(" ", "") + (m.group(2) or "").replace(",", ".")))
     return out
 
 
@@ -97,7 +97,7 @@ GRILLE_VALIDEE = [
      {"visites": [_v(12, {"type": "pose_seule", "quantite": 1}),
                   _v(28, {"type": "pose_seule", "quantite": 1})]}, 190.0, False),
     ("pose seule 1 point a 40 km (95 + 25)", {"visites": [_v(40, {"type": "pose_seule", "quantite": 1})]}, 120.0, False),
-    # Panne : 135 EUR jusqu'a 2 h, puis 70 EUR par heure entamee apres accord.
+    # Panne : 135 EUR jusqu'a 2 h, puis 17,50 EUR par tranche de 15 minutes entamee apres accord.
     ("panne jusqu'a 2 h + pose 1 point a 35 km (135 + 95 + 25)",
      {"visites": [_v(35, {"type": "panne", "quantite": 1, "duree_h": 2},
                       {"type": "pose_seule", "quantite": 1})]}, 255.0, False),
@@ -138,7 +138,7 @@ GRILLE_PUBLIEE = {
     "tarifs.html": [
         "95 €", "55 € / point", "dès 110 € / point, sans dégressivité",
         "70 € / h", "50 € / h",
-        "135 € forfait jusqu’à 2 h, puis 70 € /h au prorata après accord",
+        "135 € forfait jusqu’à 2 h, puis 17,50 € par tranche de 15 minutes entamée (70 €/h), après accord préalable",
         "Minimum d’intervention en petit bricolage et multiservices (déplacement inclus, un seul déplacement par visite)",
         "1 point 95 €, 2 points 150 €, 3 points 205 €, 5 points 315 €",
         "Jusqu’à 30 km par la route", "Plus de 30 km et jusqu’à 40 km", "25 €",
@@ -153,7 +153,7 @@ GRILLE_PUBLIEE = {
 }
 
 # Montants de la grille qui DOIVENT etre presents dans tarifs.html (sans les reecrire).
-MONTANTS_GRILLE_TARIFS = {95.0, 55.0, 110.0, 70.0, 50.0, 135.0, 25.0, 45.0, 150.0, 205.0, 315.0}
+MONTANTS_GRILLE_TARIFS = {17.5, 95.0, 55.0, 110.0, 70.0, 50.0, 135.0, 25.0, 45.0, 150.0, 205.0, 315.0}
 
 
 def check_grille_validee():

@@ -137,11 +137,14 @@ class GrilleDansLesPages(unittest.TestCase):
             self.assertIn("verrouill", t, nom)
             self.assertIn("réglementaire", t, nom)
 
-    def test_panne_heure_supplementaire_prorata(self):
-        self.assertIn("au prorata", texte("tarifs.html"))
-        self.assertIn("au prorata", texte("index.html"))
-        self.assertIn("au prorata", texte("depannage-electrique.html"))
-        self.assertIn("au prorata", texte("faq.html"))
+    def test_panne_tranche_15_minutes(self):
+        from commercial import PANNE_SUPPLEMENT
+        for nom in ("tarifs.html", "index.html", "depannage-electrique.html",
+                    "faq.html", "electricite.html", "services.html", "conseil-prix-electricien-ain.html",
+                    *[p.name for p in ROOT.glob("electricien-*.html")]):
+            with self.subTest(page=nom):
+                self.assertIn(PANNE_SUPPLEMENT, texte(nom))
+                self.assertNotRegex(texte(nom), r"(?:temps supplémentaire (?:est facturé )?au prorata|70\s*€\s*/h au prorata après accord|heure supplémentaire entamée)")
 
     def test_taux_horaires_inchanges(self):
         self.assertIn("70 € / h", texte("tarifs.html"))
