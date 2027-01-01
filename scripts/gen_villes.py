@@ -11,6 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from partials import MAIL, TEL, TEL_AFFICHE, WHATSAPP, shell
 from jsonld_business import business
+from commercial import PANNE_SUPPLEMENT
 from villes_data import VILLES, palier
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -74,7 +75,7 @@ TARIFS = [
     ("Électricité, taux horaire", "70 € / h"),
     ("Petit bricolage, taux horaire", "50 € / h"),
     ("Remplacement standard d’une prise ou d’un interrupteur", "Dès 95 €"),
-    ("Recherche de panne électrique", "135 € jusqu’à 2 h"),
+    ("Recherche de panne électrique", f"135 € jusqu’à 2 h, puis {PANNE_SUPPLEMENT}"),
     ("Fourreau télécom privatif", "169 € ou 249 €"),
     ("Tableau, recharge, domotique, caméras, informatique", "Sur devis"),
 ]

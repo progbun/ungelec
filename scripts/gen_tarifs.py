@@ -13,6 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from gen_layout import HEADER_SECONDAIRE, header_pour
 from partials import MAIL, TEL, TEL_AFFICHE, WHATSAPP, shell
 from jsonld_business import business
+from commercial import PANNE_SUPPLEMENT
 
 ROOT = Path(__file__).resolve().parent.parent
 BASE = "https://ungelec.fr/"
@@ -25,7 +26,7 @@ CATEGORIES = [
         ("Remplacement standard d’une prise ou d’un interrupteur sur point existant, pose seule (hors fournitures) — premier point", "95&nbsp;€"),
         ("Point standard supplémentaire en pose seule, même visite et même adresse", "55&nbsp;€ / point"),
         ("Interrupteur ou prise, fourni et posé (appareillage standard Legrand) sur point existant", "dès 110&nbsp;€ / point, sans dégressivité"),
-        ("Recherche de panne électrique", "135 € forfait jusqu’à 2 h, puis 70 € /h au prorata après accord"),
+        ("Recherche de panne électrique", f"135 € forfait jusqu’à 2 h, puis {PANNE_SUPPLEMENT}"),
         ("Création ou modification de circuit, réparation imprévue, accès complexe", "Sur devis"),
         ("Tableau, mise en sécurité, rénovation, circuit spécialisé", "Sur devis"),
     ], ''),
@@ -158,7 +159,7 @@ FAQ = [
     ),
     (
         "Comment est facturé le temps passé ?",
-        "Pour les interventions au taux horaire (électricité 70 €/h, petit bricolage 50 €/h), le temps passé sur place est facturé au prorata, sans arrondi à l’heure supérieure. Le forfait de recherche de panne est de 135 € jusqu’à 2 h ; au-delà, le temps supplémentaire est facturé au prorata à 70 €/h, après votre accord.",
+        f"Pour les interventions au taux horaire hors forfait de recherche de panne (électricité 70 €/h, petit bricolage 50 €/h), le temps passé sur place est facturé au prorata, sans arrondi à l’heure supérieure. Le forfait de recherche de panne est de 135 € jusqu’à 2 h ; au-delà : {PANNE_SUPPLEMENT}.",
     ),
     (
         "Le devis est-il payant ?",
@@ -255,8 +256,8 @@ def main() -> None:
 <li>En petit bricolage et multiservices ainsi qu’en assistance informatique à domicile, le minimum d’intervention est de 95 €, déplacement inclus, pour une visite à une adresse donnée. En électricité, il n’y a pas de minimum : seuls les forfaits et taux affichés s’appliquent. Un seul déplacement est compté par visite.</li>
 <li>Remplacement standard d’un appareil sur point existant en pose seule, hors fournitures : 95 € pour le premier point, puis 55 € par point standard supplémentaire dans la même visite et à la même adresse. Hors création ou modification de circuit, réparation imprévue ou accès complexe : sur devis.</li>
 <li>Fourni-posé standard (appareillage Legrand) sur point existant : dès 110 € par point, sans dégressivité.</li>
-<li>Le forfait de recherche de panne électrique est de 135 € jusqu’à 2 h. Au-delà, le temps supplémentaire est facturé au prorata à 70 €/h, après votre accord.</li>
-<li>Pour les interventions au taux horaire (électricité 70 €/h, petit bricolage 50 €/h), le temps passé sur place est facturé au prorata, sans arrondi à l’heure supérieure.</li>
+<li>Le forfait de recherche de panne électrique est de 135 € jusqu’à 2 h. Au-delà : {PANNE_SUPPLEMENT}.</li>
+<li>Pour les interventions au taux horaire hors forfait de recherche de panne (électricité 70 €/h, petit bricolage 50 €/h), le temps passé sur place est facturé au prorata, sans arrondi à l’heure supérieure.</li>
 <li>Si l’accès, le support ou le câblage impose des travaux supplémentaires, leur coût est précisé dans le devis avant intervention.</li>
 <li>Tout supplément est soumis à votre accord écrit préalable.</li>
 </ul>

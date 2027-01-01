@@ -16,7 +16,7 @@
       visite ; pose seule 95 € le premier point puis 55 € par point standard
       supplémentaire (même visite, même adresse) ; fourni-posé dès 110 € par point, sans
       dégressivité ; électricité 70 €/h, bricolage 50 €/h au prorata ; recherche de panne
-      135 € jusqu'à 2 h puis 70 € par heure supplémentaire entamée après accord.
+      135 € jusqu'à 2 h puis 17,50 € par tranche de 15 minutes entamée (70 €/h), après accord préalable.
       Grille validée le 18/12/2026 (issue #100) et appliquée par la PR #101 : ce fichier
       interne ne fait que reprendre les montants validés, aucun montant nouveau.
 - [x] IRVE 3,7 kW présente sur l'accueil, les services, les tarifs, le formulaire

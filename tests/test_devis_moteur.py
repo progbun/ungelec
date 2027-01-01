@@ -122,15 +122,24 @@ class RecetteHorairesEtPanne(unittest.TestCase):
         compl = [l for l in d["lignes"] if l["type"] == "minimum_intervention"]
         self.assertEqual(len(compl), 0)
 
-    def test_panne_heure_supplementaire_prorata(self):
-        # 2,01 h -> 0,01 h supplémentaire = 0,70 EUR.
-        d = dm.calculer({"visites": [visite(10, {
-            "type": "panne", "quantite": 1, "duree_h": 2.01, "accord_heure_sup": True})]})
-        self.assertEqual(d["prix_net_total"], 135.7)
-        # 4 h -> 2 heures supplémentaires entamées = 140 EUR.
-        d = dm.calculer({"visites": [visite(10, {
-            "type": "panne", "quantite": 1, "duree_h": 4, "accord_heure_sup": True})]})
-        self.assertEqual(d["prix_net_total"], 275)
+    def test_panne_tranches_15_minutes_entamees(self):
+        for duree, attendu, tranches in [
+            ("1.99", 135, 0), ("2", 135, 0), ("2.0001", 152.5, 1),
+            ("2.01", 152.5, 1), ("2.25", 152.5, 1), ("2.2501", 170, 2),
+            ("2.5", 170, 2), ("2.5001", 187.5, 3),
+            ("2.75", 187.5, 3), ("2.7501", 205, 4), ("3", 205, 4),
+            ("3.0001", 222.5, 5), ("4", 275, 8),
+        ]:
+            with self.subTest(duree=duree):
+                d = devis([visite(10, {"type": "panne", "quantite": 1,
+                    "duree_h": duree, "accord_heure_sup": True})])
+                self.assertEqual(d["prix_net_total"], attendu)
+                supplement = [l for l in d["lignes"] if l["type"] == "panne_heure_sup"]
+                if tranches:
+                    self.assertEqual(supplement[0]["quantite"], tranches)
+                    self.assertEqual(supplement[0]["prix_unitaire_net"], 17.5)
+                else:
+                    self.assertFalse(supplement)
 
     def test_panne_au_dela_de_2h_sans_accord_reste_a_confirmer(self):
         d = dm.calculer({"visites": [visite(10, {

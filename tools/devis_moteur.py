@@ -12,7 +12,7 @@ Règles VALIDÉES uniquement :
   - déplacement routier aller simple depuis Malafretaz :
       <= 30 km : offert | > 30 et <= 40 km : 25 EUR | > 40 et <= 50 km : 45 EUR | > 50 km : sur devis (non chiffré)
   - électricité 70 EUR / h, bricolage 50 EUR / h, au prorata, sans arrondi à l'heure supérieure
-  - recherche de panne : 135 EUR jusqu'à 2 h, puis 70 EUR /h au prorata, après accord
+  - recherche de panne : 135 EUR jusqu'à 2 h, puis 17,50 EUR par tranche de 15 minutes entamée (70 EUR/h), après accord
   - devis gratuit
   - prix nets : « TVA non applicable — article L. 233-3 du CIBS » ; ni TTC ni taux de TVA affiché
 
@@ -24,7 +24,7 @@ Entrée : dict structuré. Sortie : dict devis complet. Même entrée -> même s
 """
 from __future__ import annotations
 
-from decimal import Decimal, ROUND_HALF_UP
+from decimal import Decimal, ROUND_HALF_UP, ROUND_CEILING
 from datetime import date
 import json
 import sys
@@ -89,9 +89,10 @@ POINT_SUPPLEMENTAIRE = Decimal(str(T["pose_point_suivant"]))
 POINT_SUPPLEMENTAIRE_LIBELLE = (
     "Point standard supplémentaire en pose seule — même visite et même adresse"
 )
-HEURE_SUPPLEMENTAIRE_PANNE = Decimal(str(T["electricite_h"]))
+TRANCHE_PANNE_HEURES = Decimal(str(T["panne_tranche_minutes"])) / Decimal("60")
+TRANCHE_PANNE_PRIX = Decimal(str(T["electricite_h"])) * TRANCHE_PANNE_HEURES
 HEURE_SUPPLEMENTAIRE_LIBELLE = (
-    "Recherche de panne — temps supplémentaire au prorata au-delà de 2 h (après accord)"
+    f"Recherche de panne — tranche de {T['panne_tranche_minutes']} minutes entamée au-delà de 2 h (après accord)"
 )
 
 MINIMUM_INTERVENTION = Decimal(str(T["minimum_domicile"]))
@@ -449,14 +450,14 @@ def calculer_visite(visite, index=1):
             if duree > DUREE_FORFAIT_PANNE:
                 heures_sup = duree - DUREE_FORFAIT_PANNE
                 if p.get("accord_heure_sup") is True:
+                    tranches = (heures_sup / TRANCHE_PANNE_HEURES).to_integral_value(rounding=ROUND_CEILING)
                     lignes.append(_ligne_prix(
-                        HEURE_SUPPLEMENTAIRE_LIBELLE if heures_sup != 1
-                        else "Recherche de panne — temps supplémentaire au prorata au-delà de 2 h (après accord)",
-                        "panne_heure_sup", heures_sup, "heure", HEURE_SUPPLEMENTAIRE_PANNE,
+                        HEURE_SUPPLEMENTAIRE_LIBELLE,
+                        "panne_heure_sup", tranches, "tranche", TRANCHE_PANNE_PRIX,
                     ))
                 else:
                     ligne, msg = _ligne_a_confirmer(
-                        "Recherche de panne au-delà de 2 h — heures supplémentaires à confirmer après accord",
+                        "Recherche de panne au-delà de 2 h — tranches supplémentaires de 15 minutes à confirmer après accord",
                         "panne_heure_sup",
                         f"Visite {index} : {heures_sup} h supplémentaire(s) de recherche de panne non facturées "
                         "sans accord préalable du client.",

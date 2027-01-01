@@ -54,7 +54,7 @@
 - Électricité 70 €/h, petit bricolage 50 €/h, au prorata.
 - Assistance informatique : 50 €/h ; à domicile, minimum 95 € déplacement inclus ; à distance, sans minimum ni déplacement.
 - Recharge : 3,7 kW maximum de puissance totale ; borne nominale 7,4 kW uniquement avec limitation verrouillée et documentée à 3,7 kW et éligibilité réglementaire confirmée.
-- Recherche de panne : 135 € jusqu’à 2 h, puis 70 € /h au prorata après accord.
+- Recherche de panne : 135 € jusqu’à 2 h, puis 17,50 € par tranche de 15 minutes entamée (70 €/h), après accord préalable.
 - Déplacement routier aller simple depuis Malafretaz : ≤ 30 km offert, > 30 à ≤ 40 km 25 €, > 40 à ≤ 50 km 45 €, au-delà sur devis.
 - Les montants non validés restent sur devis. Prix nets, aucune taxe ajoutée.
 
