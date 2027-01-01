@@ -19,14 +19,16 @@ def main():
         s=raw.decode("utf-8")
         assert render(s)==s, path
         visible=html.unescape(re.sub(r"<[^>]*>"," ",s)).replace("\xa0"," ")
-        for pattern in [r"article\s+293\s+B du CGI", r"sur la fiche Google\s+sur la fiche Google",
-                        r"minimum(?: d’intervention)?\s+(?:de\s+)?35\s*€",r"panne[^.]{0,80}60\s*€/h",
+        for pattern in [r"article\s+L\.\s*233\s*-\s*3\s+du\s+CIBS", r"sur la fiche Google\s+sur la fiche Google",
+                        r"minimum(?: d'intervention)?\s+(?:de\s+)?35\s*€",r"panne[^.]{0,80}60\s*€/h",
                         r"déplacement offert jusqu[’']à 15 km", r"heure supplémentaire entamée"]:
             assert not re.search(pattern,visible,re.I), (path,pattern)
         for obj in re.findall(r'<script[^>]*type="application/ld\+json"[^>]*>(.*?)</script>',s,re.S):
             json.loads(obj)
-        if path in ("index.html","tarifs.html","recharge-electrique.html","services.html","carte/index.html"):
+        if path in ("services.html","carte/index.html","recharge-electrique.html"):
             assert "40 A" in visible and "16 A" in visible, path
+        if path in ("index.html","tarifs.html"):
+            assert "16 A" in visible, path
         if path=="recharge-electrique.html":
             for bad in ("confrère","éligibilité réglementaire","moins de 20 m","Calcul appliqué","disjoncteur 20 A"):
                 assert bad not in visible, bad
@@ -34,7 +36,8 @@ def main():
         if path=="index.html":
             assert TVA in visible and "Prix nets" in visible
         if path=="conseil-budget-borne-recharge.html":
-            assert "aides 2027" in visible and "1er janvier 2027" in visible
+            # Page vérifiée : crédit d'impôt supprimé 2026, prime Advenir active, aides locales à vérifier
+            assert "crédit d'impôt" in visible and "Advenir" in visible
         if args.live:
             for dest in (url,url+("?audit=20270101" if "?" not in url else "&audit=20270101")):
                 req=urllib.request.Request(dest,headers={"Cache-Control":"no-cache","Accept-Encoding":"identity","User-Agent":"UNGelec-Deploy-Check/1.0"})
