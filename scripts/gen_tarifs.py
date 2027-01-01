@@ -25,16 +25,16 @@ CATEGORIES = [
         ("Remplacement standard d’une prise ou d’un interrupteur sur point existant, pose seule (hors fournitures) — premier point", "95&nbsp;€"),
         ("Point standard supplémentaire en pose seule, même visite et même adresse", "55&nbsp;€ / point"),
         ("Interrupteur ou prise, fourni et posé (appareillage standard Legrand) sur point existant", "dès 110&nbsp;€ / point, sans dégressivité"),
-        ("Recherche de panne électrique", "135 € forfait jusqu’à 2 h, puis 70 € par heure supplémentaire entamée après accord"),
+        ("Recherche de panne électrique", "135 € forfait jusqu’à 2 h, puis 70 €/h au prorata du temps supplémentaire après accord"),
         ("Création ou modification de circuit, réparation imprévue, accès complexe", "Sur devis"),
         ("Tableau, mise en sécurité, rénovation, circuit spécialisé", "Sur devis"),
     ], ''),
     ("tarifs-recharge", "Borne de recharge et prise renforcée", [
         ("Prise renforcée fournie et posée&nbsp;— 16&nbsp;A, recharge jusqu’à 3,7&nbsp;kW, protection différentielle dédiée (NF C 15-100-7-722) et câble de liaison jusqu’à 5&nbsp;m compris, tableau accessible et tracé simple. Au-delà de 5&nbsp;m ou reprise du tableau&nbsp;: devis gratuit avant accord", "dès 699&nbsp;€"),
-        ("Pose seule — borne réglable fournie par vos soins, livrée réglée et verrouillée à 16&nbsp;A (3,7&nbsp;kW), circuit prévu pour 32&nbsp;A, protection différentielle dédiée (NF C 15-100-7-722) et câble jusqu’à 5&nbsp;m compris. Au-delà de 5&nbsp;m&nbsp;: 12&nbsp;€ par mètre en cheminement simple. Reprise du tableau, tranchée, différentiel type&nbsp;B&nbsp;: sur devis", "dès 650&nbsp;€"),
-        ("Borne fournie et posée — borne réglable réglée et verrouillée à 16&nbsp;A (3,7&nbsp;kW), protections NF C 15-100-7-722 et câble jusqu’à 5&nbsp;m compris, puis 12&nbsp;€ par mètre. Prix selon le modèle, après visite technique et devis gratuit", "Sur devis"),
-    ], '<p class="note">Déplacement offert jusqu’à 30&nbsp;km. Prix nets, TVA non applicable — article 293&nbsp;B du CGI. <a href="recharge-electrique.html">Temps de charge et périmètre détaillé</a>. <a href="recharge-electrique.html#reglementation-2027">Nouvelles exigences de recharge au 1er janvier 2027</a>.</p>'
-    '<p class="note"><strong>Norme au 1er janvier 2027 :</strong> une borne installée ou remplacée à partir de cette date doit être conforme à la NF C 15-100-7-722 (circuit dédié et protection différentielle adaptés au véhicule) et pouvoir communiquer avec la voiture selon la norme europeenne EN ISO 15118-20 — recharge pilotée, authentification, délestage. Une borne déjà posée reste utilisable ; une prise renforcée n’est pas concernée par cette exigence de communication. Le matériel proposé est choisi conforme à la date de la pose.</p>'),
+        ("Pose seule — borne réglable fournie par vos soins, compatible, réglée et verrouillée à 16&nbsp;A (3,7&nbsp;kW), circuit dimensionné après étude, protection différentielle dédiée (NF C 15-100-7-722) et câble jusqu’à 5&nbsp;m compris. Au-delà de 5&nbsp;m&nbsp;: 12&nbsp;€ par mètre en cheminement simple. Reprise du tableau, tranchée, différentiel type&nbsp;B&nbsp;: sur devis", "dès 650&nbsp;€"),
+        ("Borne fournie et posée — borne réglée et verrouillée à 16&nbsp;A (3,7&nbsp;kW), protections NF C 15-100-7-722 et câble et longueur selon le devis. Prix selon le modèle, après visite technique et devis gratuit", "Sur devis"),
+    ], '<p class="note">Déplacement offert jusqu’à 30&nbsp;km. Prix nets, TVA non applicable — article L. 233-3 du CIBS. <a href="recharge-electrique.html">Temps de charge et périmètre détaillé</a>. <a href="recharge-electrique.html#reglementation-2027">Nouvelles exigences de recharge au 1er janvier 2027</a>.</p>'
+    '<p class="note"><strong>Norme au 1er janvier 2027 :</strong> une borne installée ou remplacée à partir de cette date doit être conforme à la NF C 15-100-7-722 (circuit dédié et protection différentielle adaptés au véhicule) et pouvoir communiquer avec la voiture selon la norme européenne EN ISO 15118-20 — recharge pilotée, authentification, délestage. Une borne déjà posée reste utilisable ; une prise renforcée n’est pas concernée par cette exigence de communication. Le matériel proposé est choisi conforme à la date de la pose.</p>'),
     ("tarifs-domotique", "Domotique et maison connectée", [
         ("Ampoules, prises, capteurs, scénarios et applications associés", "Sur devis"),
         ("Intégration multi-équipements ou reprise complète après changement de box", "Sur devis"),
@@ -46,7 +46,7 @@ CATEGORIES = [
     ], ''),
     ("tarifs-fourreau", "Fourreau télécom bloqué", [
         ("Repérage du blocage", "169 € jusqu’à 1 h 30"),
-        ("Repérage et débouchage simple, au même passage", "249 € au total jusqu’à 2 h"),
+        ("Repérage et débouchage simple, au même passage si réalisable", "249 € au total jusqu’à 2 h ; sinon repérage seul"),
     ], ''),
     ("tarifs-informatique", "Aide informatique", [
         ("Ordinateur, tablette, imprimante, box et Wi-Fi, sauvegardes", "Sur devis"),
@@ -93,7 +93,6 @@ OFFERS_JSONLD = [
     {
         "@type": "Offer",
         "name": "Fourniture et pose d’un appareillage standard (Legrand) sur point existant",
-        "price": "110.00",
         "priceCurrency": "EUR",
         "priceSpecification": {
             "@type": "PriceSpecification",
@@ -141,7 +140,7 @@ FAQ = [
     ),
     (
         "Les prix sont-ils nets de TVA ?",
-        "Oui. Les montants affichés sont des prix nets : TVA non applicable — article 293 B du CGI (franchise en base). Aucune taxe n’est ajoutée au devis : le montant affiché est le prix payé.",
+        "Oui. Les montants affichés sont des prix nets : TVA non applicable — article L. 233-3 du CIBS (franchise en base). Aucune taxe n’est ajoutée au devis : le montant affiché est le prix payé.",
     ),
     (
         "Le matériel est-il compris ?",
@@ -149,15 +148,15 @@ FAQ = [
     ),
     (
         "Plusieurs prises ou interrupteurs à remplacer lors de la même visite ?",
-        "Le premier point standard est à 95 € en pose seule, hors fournitures. Chaque point standard supplémentaire, dans la même visite et à la même adresse, est à 55 €. Hors création ou modification de circuit, réparation imprévue ou accès complexe : sur devis. Le fourni-posé standard reste à 110 € par point, sans dégressivité.",
+        "Le premier point standard est à 95 € en pose seule, hors fournitures. Chaque point standard supplémentaire, dans la même visite et à la même adresse, est à 55 €. Hors création ou modification de circuit, réparation imprévue ou accès complexe : sur devis. Le fourni-posé standard est à partir de 110 € par point, sans dégressivité.",
     ),
     (
         "Comment est facturé le déplacement ?",
-        "Il est offert jusqu’à 30 km par la route en aller simple depuis Malafretaz. Bourg-en-Bresse se situe à environ 16 km. Pour Mâcon, la gratuité dépend de l’adresse réelle (environ 27 km jusqu’au centre) : elle est confirmée sur la carte, zone détaillée sur la page Zone. De plus de 30 à 40 km, le déplacement est de 25 € ; de plus de 40 à 50 km, de 45 € ; au-delà de 50 km, il est chiffré sur devis. Un seul déplacement est compté par visite. En petit bricolage et multiservices, le minimum d’intervention de 95 € le comprend ; en électricité, il n’y a pas de minimum.",
+        "Il est offert jusqu’à 30 km par l’itinéraire routier le plus court sans autoroute, en aller simple depuis le centre de Malafretaz. Bourg-en-Bresse se situe à environ 16 km. Pour Mâcon, la gratuité dépend de l’adresse réelle (environ 30 km jusqu’au centre) : elle est confirmée sur la carte, zone détaillée sur la page Zone. De plus de 30 à 40 km, le déplacement est de 25 € ; de plus de 40 à 50 km, de 45 € ; au-delà de 50 km, il est chiffré sur devis. Un seul déplacement est compté par visite. En petit bricolage et multiservices, le minimum d’intervention de 95 € le comprend (le total de la visite est au moins 95 €, sans ajouter deux fois le déplacement) ; en électricité, il n’y a pas de minimum.",
     ),
     (
         "Comment est facturé le temps passé ?",
-        "Pour les interventions au taux horaire (électricité 70 €/h, petit bricolage 50 €/h), le temps passé sur place est facturé au prorata, sans arrondi à l’heure supérieure. Le forfait de recherche de panne est de 135 € jusqu’à 2 h ; au-delà, chaque heure supplémentaire entamée est facturée 70 €, après votre accord.",
+        "Pour les interventions au taux horaire (électricité 70 €/h, petit bricolage 50 €/h), le temps passé sur place est facturé au prorata, sans arrondi à l’heure supérieure. Le forfait de recherche de panne est de 135 € jusqu’à 2 h ; au-delà, le temps supplémentaire est facturé au prorata à 70 €/h, après votre accord.",
     ),
     (
         "Le devis est-il payant ?",
@@ -191,7 +190,7 @@ def main() -> None:
                 **business(),
                 "hasOfferCatalog": {
                     "@type": "OfferCatalog",
-                    "name": "Tarifs UNGÉLEC — prix nets, TVA non applicable — article 293 B du CGI",
+                    "name": "Tarifs UNGÉLEC — prix nets, TVA non applicable — article L. 233-3 du CIBS",
                     "itemListElement": OFFERS_JSONLD,
                 },
             },
@@ -217,7 +216,7 @@ def main() -> None:
 <div class="wrap split">
 <div class="stack">
 <h1>Tarifs et déplacements</h1>
-<p class="lead">Des montants de main-d’œuvre nets de TVA, annoncés avant l’intervention, hors fournitures précisées au devis. Le devis est gratuit et le déplacement est offert jusqu’à 30 km par la route depuis Malafretaz. Bourg-en-Bresse se situe à environ 16 km ; pour Mâcon, la gratuité dépend de l’adresse réelle.</p>
+<p class="lead">Des prix nets annoncés avant l’intervention ; le devis distingue main-d’œuvre, fournitures incluses ou non et déplacement. Le devis est gratuit et le déplacement est offert jusqu’à 30 km par la route depuis Malafretaz. Bourg-en-Bresse se situe à environ 16 km ; pour Mâcon, la gratuité dépend de l’adresse réelle.</p>
 <div class="actions">
 <a class="btn" href="{DEVIS_URL}">Demander un devis</a>
 <a class="btn outline" href="tel:{TEL}">{TEL_AFFICHE}</a>
@@ -226,7 +225,7 @@ def main() -> None:
 </div>
 <aside class="callout">
 <h2>Déplacement offert</h2>
-<p>Jusqu’à 30 km par la route en aller simple depuis Malafretaz. Bourg-en-Bresse se situe à environ 16 km ; pour Mâcon, la gratuité dépend de l’adresse réelle, confirmée sur la carte (zone détaillée sur la page Zone).</p>
+<p>Jusqu’à 30 km par l’itinéraire routier le plus court sans autoroute, en aller simple depuis le centre de Malafretaz. Bourg-en-Bresse se situe à environ 16 km ; pour Mâcon, la gratuité dépend de l’adresse réelle, confirmée sur la carte (zone détaillée sur la page Zone).</p>
 <p>Au-delà de 30 km, consultez le barème ci-dessous. Un seul déplacement est compté par visite. Le montant est confirmé par écrit avant accord.</p>
 <div class="actions"><a class="btn" href="{ZONE_URL}">Voir la zone</a></div>
 </aside>
@@ -249,12 +248,12 @@ def main() -> None:
 <h2>Comment le prix est établi</h2>
 <ul>
 <li>L’établissement du devis est gratuit.</li>
-<li>Les prix affichés sont des prix nets de main-d’œuvre ; les fournitures éventuelles sont chiffrées à part, sauf pour la recharge véhicule électrique où la prise ou la borne est comprise dans la ligne.</li>
-<li>Prix nets : TVA non applicable — article 293 B du CGI (franchise en base). Aucune taxe n’est ajoutée au devis : le montant affiché est le prix payé.</li>
+<li>Les prix affichés sont des prix nets, de main-d’œuvre seule sauf mention explicite de fournitures incluses ; les fournitures éventuelles sont chiffrées à part, sauf pour les lignes qui précisent explicitement fourni-posé ; la pose seule de borne exclut l’appareil fourni par le client.</li>
+<li>Prix nets : TVA non applicable — article L. 233-3 du CIBS (franchise en base). Aucune taxe n’est ajoutée au devis : le montant affiché est le prix payé.</li>
 <li>En petit bricolage et multiservices, le minimum d’intervention est de 95 €, déplacement inclus, pour une visite à une adresse donnée. En électricité, il n’y a pas de minimum : seuls les forfaits et taux affichés s’appliquent. Un seul déplacement est compté par visite.</li>
 <li>Remplacement standard d’un appareil sur point existant en pose seule, hors fournitures : 95 € pour le premier point, puis 55 € par point standard supplémentaire dans la même visite et à la même adresse. Hors création ou modification de circuit, réparation imprévue ou accès complexe : sur devis.</li>
 <li>Fourni-posé standard (appareillage Legrand) sur point existant : dès 110 € par point, sans dégressivité.</li>
-<li>Le forfait de recherche de panne électrique est de 135 € jusqu’à 2 h. Au-delà, chaque heure supplémentaire entamée est facturée 70 €, après votre accord.</li>
+<li>Le forfait de recherche de panne électrique est de 135 € jusqu’à 2 h. Au-delà, le temps supplémentaire est facturé au prorata à 70 €/h, après votre accord.</li>
 <li>Pour les interventions au taux horaire (électricité 70 €/h, petit bricolage 50 €/h), le temps passé sur place est facturé au prorata, sans arrondi à l’heure supérieure.</li>
 <li>Si l’accès, le support ou le câblage impose des travaux supplémentaires, leur coût est précisé dans le devis avant intervention.</li>
 <li>Tout supplément est soumis à votre accord écrit préalable.</li>
@@ -268,7 +267,7 @@ def main() -> None:
 {lignes_dep}
 </tbody>
 </table></div>
-<p class="note">Distance par la route, en aller simple. Les frais hors zone sont détaillés par écrit avant votre accord.</p>
+<p class="note">Distance par l’itinéraire routier le plus court sans autoroute, en aller simple depuis le centre de Malafretaz. Le montant couvre l’aller-retour. Les frais hors zone sont détaillés par écrit avant votre accord.</p>
 </div>
 </div>
 </section>
@@ -279,7 +278,7 @@ def main() -> None:
 <div class="grid">
 <article class="card"><span class="rule"></span><h3>Devis gratuit</h3><p>Main-d’œuvre, fournitures et déplacement éventuel sont détaillés avant tout engagement.</p></article>
 <article class="card"><span class="rule"></span><h3>Validité du devis</h3><p>30 jours à compter de son émission.</p></article>
-<article class="card"><span class="rule"></span><h3>TVA non applicable</h3><p>TVA non applicable — article 293 B du CGI (franchise en base) : les montants sont des prix nets, aucune TVA ne s’ajoute au devis.</p></article>
+<article class="card"><span class="rule"></span><h3>TVA non applicable</h3><p>TVA non applicable — article L. 233-3 du CIBS (franchise en base) : les montants sont des prix nets, aucune TVA ne s’ajoute au devis.</p></article>
 <article class="card"><span class="rule"></span><h3>Fournitures</h3><p>Matériel professionnel ou fourni par vous, chiffré au devis.</p></article>
 <article class="card"><span class="rule"></span><h3>Petites interventions</h3><p>Une prestation seule est possible : indiquez la commune et le besoin.</p></article>
 <article class="card"><span class="rule"></span><h3>Travaux regroupés</h3><p>Listez plusieurs petits travaux dans la même demande pour un seul passage.</p></article>

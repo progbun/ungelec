@@ -8,13 +8,13 @@ Règles VALIDÉES uniquement :
     (hors création/modification de circuit, réparation imprévue ou accès complexe : sur devis)
   - fourni-posé standard (appareillage Legrand) sur point existant ................................. dès 110 EUR / point,
     AUCUNE dégressivité fourni-posé validée : le prix unitaire ne baisse jamais avec la quantité
-  - minimum d'intervention 95 EUR, déplacement inclus ; un seul déplacement par visite
+  - minimum 95 EUR uniquement pour une visite comprenant du petit bricolage, déplacement inclus ; un déplacement par visite
   - déplacement routier aller simple depuis Malafretaz :
       <= 30 km : offert | > 30 et <= 40 km : 25 EUR | > 40 et <= 50 km : 45 EUR | > 50 km : sur devis (non chiffré)
   - électricité 70 EUR / h, bricolage 50 EUR / h, au prorata, sans arrondi à l'heure supérieure
-  - recherche de panne : 135 EUR jusqu'à 2 h, puis 70 EUR par heure supplémentaire entamée, après accord
+  - recherche de panne : 135 EUR jusqu'à 2 h, puis 70 EUR/h au prorata du temps supplémentaire, après accord
   - devis gratuit
-  - prix nets : « TVA non applicable — article 293 B du CGI » ; ni TTC ni taux de TVA affiché
+  - prix nets : « TVA non applicable — article L. 233-3 du CIBS » ; ni TTC ni taux de TVA affiché
 
 Tout ce qui n'est pas validé reste sur devis (ligne « à confirmer », total partiel) ou bloque le calcul :
 aucun montant n'est inventé ni extrapolé.
@@ -29,7 +29,7 @@ from datetime import date
 import json
 
 TVA_TAUX = Decimal("0")
-MENTION_TVA = "TVA non applicable — article 293 B du CGI"
+MENTION_TVA = "TVA non applicable — article L. 233-3 du CIBS"
 
 IDENTITE = {
     "nom": "UNGÉLEC — Bunly Ung, entrepreneur individuel",
@@ -57,20 +57,20 @@ BAREME = {
 }
 
 # Borne de recharge et prise renforcée (grille validée le 31/12/2026).
-# Prix affichés hors longueur : câble jusqu'à 5 m compris, puis 12 EUR/m en cheminement simple.
+# Prix affichés hors longueur : câble jusqu'à 5 m compris ; 12 EUR/m en cheminement simple uniquement pour la pose seule de borne.
 RECHARGE = {
     "recharge_prise_renforcee": (
-        "Prise renforcée fournie et posée — 16 A, recharge jusqu’à 3,7 kW, protection "
+        "Prise renforcée fournie et posée — 16 A nominal, recharge selon matériel compatible jusqu’à 3,7 kW, protection "
         "différentielle dédiée et câble jusqu’à 5 m",
         Decimal("699.00"),
     ),
     "recharge_pose_seule_borne": (
-        "Pose seule — borne réglable fournie par vos soins, livrée réglée et verrouillée "
-        "à 16 A (3,7 kW), circuit prévu pour 32 A, protection différentielle dédiée et câble jusqu’à 5 m",
+        "Pose seule — borne réglable fournie par vos soins, compatible, réglée et verrouillée "
+        "à 16 A (3,7 kW), circuit dimensionné après étude, protection différentielle dédiée et câble jusqu’à 5 m",
         Decimal("650.00"),
     ),
     "recharge_borne_fournie": (
-        "Borne fournie et posée — borne réglable réglée et verrouillée à 16 A (3,7 kW), "
+        "Borne fournie et posée — borne réglée et verrouillée à 16 A (3,7 kW), "
         "câble jusqu’à 5 m",
         None,
     ),
@@ -85,7 +85,7 @@ POINT_SUPPLEMENTAIRE_LIBELLE = (
 )
 HEURE_SUPPLEMENTAIRE_PANNE = Decimal("70.00")
 HEURE_SUPPLEMENTAIRE_LIBELLE = (
-    "Recherche de panne — heure supplémentaire entamée au-delà de 2 h (après accord)"
+    "Recherche de panne — temps supplémentaire au prorata au-delà de 2 h (après accord)"
 )
 
 MINIMUM_INTERVENTION = Decimal("95.00")
@@ -426,11 +426,11 @@ def calculer_visite(visite, index=1):
             _libelle, pu, unite = BAREME[typ]
             lignes.append(_ligne_prix(BAREME[typ][0], typ, 1, unite, pu))
             if duree > DUREE_FORFAIT_PANNE:
-                heures_sup = (duree - DUREE_FORFAIT_PANNE).to_integral_value(rounding="ROUND_CEILING")
+                heures_sup = duree - DUREE_FORFAIT_PANNE
                 if p.get("accord_heure_sup") is True:
                     lignes.append(_ligne_prix(
                         HEURE_SUPPLEMENTAIRE_LIBELLE if heures_sup != 1
-                        else "Recherche de panne — heure supplémentaire entamée au-delà de 2 h (après accord)",
+                        else "Recherche de panne — temps supplémentaire au prorata au-delà de 2 h (après accord)",
                         "panne_heure_sup", heures_sup, "heure", HEURE_SUPPLEMENTAIRE_PANNE,
                     ))
                 else:
@@ -501,7 +501,7 @@ def calculer_visite(visite, index=1):
 
     # 4) Minimum d'intervention 95 EUR, déplacement inclus, par visite.
     ajustement = Decimal("0.00")
-    if sous_total > 0 and (sous_total + dep_net) < MINIMUM_INTERVENTION:
+    if any(p.get("type") == "bricolage" for p in prestations) and sous_total > 0 and (sous_total + dep_net) < MINIMUM_INTERVENTION:
         ajustement = _euros(MINIMUM_INTERVENTION - (sous_total + dep_net))
         lignes.append({
             "designation": "Complément pour atteindre le minimum d’intervention de 95 € (déplacement inclus)",

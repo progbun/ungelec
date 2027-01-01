@@ -94,7 +94,7 @@ class TestHoneypotMarkup(unittest.TestCase):
         # confirmation utilisateur ; la garde honeypot s'applique toujours AVANT.
         guard = self.html.find("data.get('site_web')")
         confirm = self.html.find("confirmSent.addEventListener")
-        insert = self.html.find("preparedRequest.lead && window.ungelecLead")
+        insert = self.html.find("request.lead && window.ungelecLead")
         self.assertGreater(guard, 0, "garde honeypot absente du script")
         self.assertGreater(confirm, 0, "gestionnaire de confirmation absent")
         self.assertGreater(insert, 0, "appel Supabase differ� introuvable")

@@ -20,7 +20,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 
 import devis_moteur as dm  # noqa: E402
 
-MENTION_TVA = "TVA non applicable — article 293 B du CGI"
+MENTION_TVA = "TVA non applicable — article L. 233-3 du CIBS"
 PAGES_TARIFEES = [
     "index.html", "tarifs.html", "electricite.html", "depannage-electrique.html",
     "multiservices.html", "faq.html", "zone.html", "services.html",
@@ -122,11 +122,11 @@ class GrilleDansLesPages(unittest.TestCase):
         self.assertIn("Plus de 40 km et jusqu’à 50 km", t)
         self.assertIn("Au-delà de 50 km", t)
 
-    def test_panne_heure_supplementaire_entamee(self):
-        self.assertIn("heure supplémentaire entamée", texte("tarifs.html"))
-        self.assertIn("heure supplémentaire entamée", texte("index.html"))
-        self.assertIn("heure supplémentaire entamée", texte("depannage-electrique.html"))
-        self.assertIn("heure supplémentaire entamée", texte("faq.html"))
+    def test_panne_temps_supplementaire_prorata(self):
+        self.assertIn("au prorata", texte("tarifs.html"))
+        self.assertIn("au prorata", texte("index.html"))
+        self.assertIn("au prorata", texte("depannage-electrique.html"))
+        self.assertIn("au prorata", texte("faq.html"))
 
     def test_taux_horaires_inchanges(self):
         self.assertIn("70 € / h", texte("tarifs.html"))
@@ -225,7 +225,7 @@ class DonneesStructurees(unittest.TestCase):
                 cat = noeud.get("hasOfferCatalog") if isinstance(noeud, dict) else None
                 if cat:
                     offres.extend(cat["itemListElement"])
-        prix = {o.get("price") for o in offres if o.get("price")}
+        prix = {o.get("price") or o.get("priceSpecification", {}).get("minPrice") for o in offres}
         for attendu in ("95.00", "55.00", "110.00", "70.00", "50.00", "135.00"):
             with self.subTest(prix=attendu):
                 self.assertIn(attendu, prix)
@@ -240,7 +240,7 @@ class DonneesStructurees(unittest.TestCase):
                     faq = [q["name"] for q in n["mainEntity"]]
         offres = [o for n in noeuds if n.get("hasOfferCatalog")
                   for o in n["hasOfferCatalog"]["itemListElement"]]
-        prix = {o.get("price") for o in offres}
+        prix = {o.get("price") or o.get("priceSpecification", {}).get("minPrice") for o in offres}
         self.assertTrue({"95.00", "55.00", "110.00", "70.00", "50.00", "135.00"}.issubset(prix))
         self.assertTrue(any("plusieurs prises" in q.lower() for q in faq))
         self.assertTrue(any("nets de tva" in q.lower() for q in faq))
@@ -300,7 +300,7 @@ class CoherenceAvecLeMoteur(unittest.TestCase):
 class MaconJamaisDeclareInclusSansNuance(unittest.TestCase):
     """Aucune page publique ne doit affirmer Mâcon inclus dans la zone gratuite sans nuance.
 
-    Le centre de Mâcon est à environ 27 km de Malafretaz : la gratuité dépend de l'adresse
+    Le centre de Mâcon est à environ 30 km de Malafretaz : la gratuité dépend de l'adresse
     réelle. Une phrase qui nomme Mâcon et une gratuité (inclus, compris, offert, gratuit,
     sans supplément, zone offerte) doit donc porter une nuance (« adresse », « dépend »,
     « page Zone ») ou être une question. Adapté aux formulations réellement publiées.
@@ -445,7 +445,7 @@ class IdempotenceDesGenerateurs(unittest.TestCase):
         self._rejouer("gen_llms.py", "llms-full.txt")
 
     def test_gen_tarifs_preserve_aria_current(self):
-        self.assertIn('<a href="/#tarifs" aria-current="page">Tarifs</a>', lire("tarifs.html"))
+        self.assertIn('<a href="/tarifs.html" aria-current="page">Tarifs</a>', lire("tarifs.html"))
         self.assertRegex(lire("tarifs.html"), r'aria-current="page">Tarifs</a>')
 
 

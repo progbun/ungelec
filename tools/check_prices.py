@@ -48,7 +48,8 @@ def fnum(s):
 
 
 # montants publies qui ne sont pas des tarifs (seuil commercial, mention legale)
-NOT_TARIFF = {120: "seuil de consommation pour la prime, mention commerciale"}
+NOT_TARIFF = {120: "seuil légal de conservation de contrat"}
+HISTORICAL_AID = {"conseil-budget-borne-recharge.html": {500.0, 1000.0, 1660.0, 12500.0}}
 
 
 def money_set(html):
@@ -97,12 +98,12 @@ GRILLE_VALIDEE = [
      {"visites": [_v(12, {"type": "pose_seule", "quantite": 1}),
                   _v(28, {"type": "pose_seule", "quantite": 1})]}, 190.0, False),
     ("pose seule 1 point a 40 km (95 + 25)", {"visites": [_v(40, {"type": "pose_seule", "quantite": 1})]}, 120.0, False),
-    # Panne : 135 EUR jusqu'a 2 h, puis 70 EUR par heure entamee apres accord.
+    # Panne : 135 EUR jusqu'a 2 h, puis 70 EUR/h au prorata du temps supplémentaire apres accord.
     ("panne jusqu'a 2 h + pose 1 point a 35 km (135 + 95 + 25)",
      {"visites": [_v(35, {"type": "panne", "quantite": 1, "duree_h": 2},
                       {"type": "pose_seule", "quantite": 1})]}, 255.0, False),
-    ("panne 2 h 30 a 10 km avec accord heure supplementaire (135 + 70)",
-     {"visites": [_v(10, {"type": "panne", "quantite": 1, "duree_h": 2.5, "accord_heure_sup": True})]}, 205.0, False),
+    ("panne 2 h 30 a 10 km avec accord heure supplementaire (135 + 35)",
+     {"visites": [_v(10, {"type": "panne", "quantite": 1, "duree_h": 2.5, "accord_heure_sup": True})]}, 170.0, False),
     ("panne 2 h 30 a 10 km sans accord : heures sup non facturees, total partiel",
      {"visites": [_v(10, {"type": "panne", "quantite": 1, "duree_h": 2.5})]}, 135.0, True),
     # Taux horaires au prorata : aucun minimum en électricité.
@@ -138,7 +139,7 @@ GRILLE_PUBLIEE = {
     "tarifs.html": [
         "95 €", "55 € / point", "dès 110 € / point, sans dégressivité",
         "70 € / h", "50 € / h",
-        "135 € forfait jusqu’à 2 h, puis 70 € par heure supplémentaire entamée après accord",
+        "135 € forfait jusqu’à 2 h, puis 70 €/h au prorata du temps supplémentaire après accord",
         "Minimum d’intervention en petit bricolage et multiservices (déplacement inclus, un seul déplacement par visite)",
         "1 point 95 €, 2 points 150 €, 3 points 205 €, 5 points 315 €",
         "Jusqu’à 30 km par la route", "Plus de 30 km et jusqu’à 40 km", "25 €",
@@ -254,7 +255,12 @@ def main() -> int:
     for page in glob.glob(a.pages):
         if os.path.abspath(page) == os.path.abspath(a.source):
             continue
-        for v in money_set(open(page, encoding="utf-8", errors="ignore").read()):
+        raw = open(page, encoding="utf-8", errors="ignore").read()
+        if os.path.basename(page).endswith("-preview.html") and "noindex" in raw[:2000].lower():
+            continue
+        for v in money_set(raw):
+            if v in HISTORICAL_AID.get(os.path.basename(page), set()):
+                continue
             if round(v, 2) not in {round(x, 2) for x in src_set} and int(v) not in NOT_TARIFF:
                 manquants.setdefault(v, set()).add(os.path.basename(page))
     checks += 1

@@ -149,7 +149,7 @@
       "description": "Électricien et multi-services à Malafretaz (01340) : éclairage, prises et interrupteurs, recherche de panne, tableau électrique sur devis, borne de recharge et prise renforcée jusqu'à 3,7 kW, domotique, caméras et interphonie, débouchage de fourreau télécom, petit bricolage et aide informatique.",
       "hasOfferCatalog": {
         "@type": "OfferCatalog",
-        "name": "Services à domicile — prix nets, TVA non applicable — article 293 B du CGI",
+        "name": "Services à domicile — prix nets, TVA non applicable — article L. 233-3 du CIBS",
         "itemListElement": [
           {
             "@type": "Offer",
@@ -237,7 +237,11 @@
           {
             "@type": "Offer",
             "name": "Fourniture et pose d’un appareillage standard (Legrand) sur point existant",
-            "price": "110.00",
+            "priceSpecification": {
+              "@type": "PriceSpecification",
+              "minPrice": "110.00",
+              "priceCurrency": "EUR"
+            },
             "priceCurrency": "EUR",
             "itemOffered": {
               "@type": "Service",
@@ -296,7 +300,31 @@
           "name": "Puis-je demander une petite intervention seule ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Oui. Indiquez la prestation et la commune. Le montant correspondant vous est précisé avant accord."
+            "text": "Oui. Indiquez la prestation et la commune. Le montant correspondant vous est précisé avant accord. En petit bricolage et multiservices, le minimum d’intervention est de 95 €, déplacement inclus, pour une visite à une adresse donnée. En électricité, il n’y a pas de minimum : seuls les forfaits et taux affichés s’appliquent."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Plusieurs prises ou interrupteurs à remplacer lors de la même visite ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Le remplacement standard en pose seule est à 95 € pour le premier point, puis 55 € par point standard supplémentaire dans la même visite et à la même adresse, hors fournitures. Hors création ou modification de circuit, réparation imprévue ou accès complexe : sur devis. Le fourni-posé standard est à partir de 110 € par point, sans dégressivité."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quel est le prix d’une heure de main-d’œuvre ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Électricité 70 €/h, petit bricolage 50 €/h, au prorata du temps passé sans arrondi à l’heure supérieure. La recherche de panne est un forfait de 135 € jusqu’à 2 h, puis 70 €/h au prorata du temps supplémentaire après accord."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Les prix affichés sont-ils nets de TVA ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oui. Les montants sont des prix nets : TVA non applicable — article L. 233-3 du CIBS. Aucune taxe n’est ajoutée : le prix annoncé est le prix payé. L’établissement du devis est gratuit."
           }
         },
         {
@@ -304,7 +332,7 @@
           "name": "Puis-je regrouper plusieurs petits travaux ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Oui. Listez-les lors de votre demande pour que je puisse prévoir le temps et le matériel."
+            "text": "Oui. Listez-les lors de votre demande pour permettre de préparer le temps et le matériel."
           }
         },
         {
@@ -320,7 +348,7 @@
           "name": "Quelles photos envoyer ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Une vue d'ensemble et un détail de l'élément concerné suffisent souvent. Vous pouvez les joindre à votre message une fois votre messagerie ouverte."
+            "text": "Une vue d’ensemble et un détail de l’élément visible suffisent souvent. Ne démontez aucun équipement pour prendre une photo et ne transmettez pas d’informations privées."
           }
         },
         {
@@ -328,7 +356,47 @@
           "name": "Quand le rendez-vous est-il confirmé ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Après examen de votre demande et accord sur l'intervention, je vous confirme le créneau."
+            "text": "Après examen de votre demande et accord sur l’intervention, le créneau est confirmé."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Le devis est-il gratuit ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oui, la demande de devis est gratuite. Le prix et les conditions sont précisés avant accord."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Comment sont calculés les frais de déplacement ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "La distance routière aller simple depuis Malafretaz détermine le barème : offert jusqu’à 30 km, 25 € de plus de 30 à 40 km, 45 € de plus de 40 à 50 km, sur devis au-delà de 50 km. Un seul déplacement est compté par visite. Bourg-en-Bresse est à environ 16 km ; pour Mâcon, le déplacement gratuit dépend de l’adresse réelle (zone détaillée sur la page Zone). Consultez la carte pour confirmer votre adresse."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Comment demander une recherche de panne ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Décrivez les symptômes, les équipements concernés et le contexte. Ne manipulez pas une installation dangereuse."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Puis-je demander une intervention pour un fourreau fibre bloqué ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oui, une recherche sur un fourreau privatif accessible peut être étudiée, avec accord du propriétaire. Consultez les conditions et tarifs de la prestation."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Comment transmettre ma demande ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Le formulaire prépare un courriel ou un message WhatsApp. Il faut terminer l’envoi dans la messagerie ; l’ouverture de celle-ci ne confirme pas la réception."
           }
         },
         {
@@ -336,7 +404,7 @@
           "name": "Mon assurance peut-elle demander une expertise après un sinistre électrique ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Une installation électrique en bon état contribue à la sécurité de votre logement. En cas de sinistre d'origine électrique, votre assurance peut demander une expertise afin de déterminer la cause des dommages. La prise en charge dépend ensuite des circonstances du sinistre et des garanties prévues dans votre contrat."
+            "text": "Une installation électrique en bon état contribue à la sécurité de votre logement. En cas de sinistre d’origine électrique, votre assurance peut demander une expertise afin de déterminer la cause des dommages. La prise en charge dépend ensuite des circonstances du sinistre et des garanties prévues dans votre contrat."
           }
         }
       ]
@@ -552,7 +620,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 </head>
 <body>
 <a class="skip" href="#principal">Aller au contenu</a>
-<header class="bar"><div class="wrap"><a class="brand" href="#accueil" aria-label="UNGÉLEC, accueil"><img class="brand-mark" src="logo.svg" width="36" height="40" alt="">UNGÉLEC</a><button type="button" class="btn outline nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button><nav class="nav" id="main-nav" aria-label="Navigation principale"><a href="#accueil">Accueil</a><a href="#services">Services</a><a href="#tarifs">Tarifs</a><a href="#contact">Contact</a><a href="#zone">Zone d’intervention</a><a href="#realisations">Réalisations</a><a href="#faq">FAQ</a><a href="pro-partenariats.html">Espace Pro</a></nav><a class="btn dark header-quote" href="#contact">Demander un devis</a></div></header>
+<header class="bar"><div class="wrap"><a class="brand" href="#accueil" aria-label="UNGÉLEC, accueil"><img class="brand-mark" src="logo.svg" width="36" height="40" alt="">UNGÉLEC</a><button type="button" class="btn outline nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button><nav class="nav" id="main-nav" aria-label="Navigation principale"><a href="#accueil">Accueil</a><a href="/services.html">Services</a><a href="/tarifs.html">Tarifs</a><a href="/contact.html">Contact</a><a href="/zone.html">Zone d’intervention</a><a href="/realisations.html">Réalisations</a><a href="/faq.html">FAQ</a><a href="pro-partenariats.html">Espace Pro</a></nav><a class="btn dark header-quote" href="#contact">Demander un devis</a></div></header>
 <main id="principal" tabindex="-1">
 <noscript><div class="wrap section"><p>Pour demander un devis lorsque JavaScript est désactivé, <a href="mailto:contact@ungelec.fr">écrivez à UNGÉLEC</a> ou <a href="tel:+33681924029">appelez le 06 81 92 40 29</a>.</p></div></noscript>
 <section class="page" id="accueil" data-page data-title="Accueil" aria-labelledby="titre-accueil">
@@ -576,13 +644,13 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 </div>
 </div></div>
 <div class="wrap section"><div class="section-title"><h2>Comment puis-je vous aider ?</h2><a href="services.html">Toutes les prestations</a></div><div class="grid home-services">
-<article class="card"><span class="rule"></span><h3>Électricité</h3><p>Luminaire, prise ou interrupteur à poser, panne à rechercher, tableau à sécuriser.</p><p class="price-note">Pose seule 95 € puis 55 €/point · fourni-posé dès 110 € · 70 €/h</p><a href="#services/electricite">Voir l’électricité</a><p class="service-related"><a href="depannage-electrique.html">Dépannage</a> · <a href="tableau-electrique.html">Tableau</a> · <a href="renovation-electrique.html">Rénovation</a></p><details class="service-why"><summary>Ce que je vérifie avant de poser</summary><div class="service-why-body"><p>Je vérifie d’abord ce qui alimente la prise : la section du conducteur, la protection au tableau, la qualité de la terre. Une pose sans ces vérifications n’est ni fiable ni durable : une connexion sous-dimensionnée s’échauffe et dégrade l’installation.</p><p><strong>Assurance :</strong> Les garanties dépendent du contrat et des circonstances du sinistre ; l’état de l’installation peut être examiné lors d’une expertise.</p></div></details></article>
-<article class="card"><span class="rule"></span><h3>Borne de recharge et prise renforcée</h3><p>Prise renforcée fournie et posée dès 699&nbsp;€, pose seule d’une borne réglable verrouillée à 16&nbsp;A dès 650&nbsp;€, borne fournie et posée sur devis. Câble jusqu’à 5&nbsp;m compris, puis 12&nbsp;€ par mètre.</p><p class="price-note">Dès 699&nbsp;€</p><a href="#services/irve">Voir la recharge</a><p class="service-related"><a href="recharge-electrique.html">Temps de charge</a> · <a href="carte/index.html">Vérifier ma commune</a></p><details class="service-why"><summary>Une ligne dédiée, dimensionnée pour la durée</summary><div class="service-why-body"><p>Une recharge sollicite la ligne plusieurs heures d’affilée. Je pose une ligne dédiée, avec sa protection, dimensionnée pour votre voiture et votre compteur. Une prise ordinaire n’est pas conçue pour ce régime de fonctionnement.</p><p><strong>Assurance :</strong> Les garanties dépendent du contrat et des circonstances du sinistre ; l’état de l’installation peut être examiné lors d’une expertise.</p></div></details></article>
-<article class="card"><span class="rule"></span><h3>Domotique et maison connectée</h3><p>Ampoules, prises, capteurs, scénarios et applications, reprise après changement de box.</p><p class="price-note">Sur devis</p><a href="#services/domotique">Voir la domotique</a><p class="service-related"><a href="domotique.html">Maison connectée</a></p><details class="service-why"><summary>Un réglage adapté à vos usages</summary><div class="service-why-body"><p>Je configure ce qui vous sert au quotidien : la lumière du hall d’entrée, la coupure de veille des prises, la programmation des volets. Le reste est ajouté selon vos besoins réels, sans équipement superflu.</p></div></details></article>
-<article class="card"><span class="rule"></span><h3>Caméras, interphones et capteurs</h3><p>Pose et configuration d’une caméra ou d’un détecteur, remplacement d’un interphone ou visiophone existant.</p><p class="price-note">Sur devis</p><a href="#services/cameras">Voir les caméras</a><p class="service-related"><a href="interphone-visiophone.html">Interphonie</a></p><details class="service-why"><summary>Des alertes utiles, pas du bruit</summary><div class="service-why-body"><p>Je pose, je règle, je vous montre le résultat sur votre téléphone. Les alertes sont filtrées pour ne signaler que les mouvements utiles : vous consultez le flux au moment opportun.</p></div></details></article>
-<article class="card"><span class="rule"></span><h3>Fourreau télécom bloqué</h3><p>Repérage du point de blocage et débouchage simple, au même passage.</p><p class="price-note">169 € repérage · 249 € débouchage</p><a href="#services/fourreau-telecom">Voir le fourreau</a><details class="service-why"><summary>Le diagnostic précède l’intervention</summary><div class="service-why-body"><p>Je repère l’endroit exact où le câble est bloqué, puis je débouche au même passage. Si le fourreau est écrasé sous une maçonnerie, je vous l’indique avant tout travaux : cela évite des heures d’intervention sans résultat.</p></div></details></article>
-<article class="card"><span class="rule"></span><h3>Aide informatique</h3><p>Ordinateur à prendre en main, imprimante à connecter, box et Wi-Fi à configurer, sauvegardes.</p><p class="price-note">Sur devis · déplacement offert 30 km</p><a href="#services/informatique">Voir l’aide informatique</a><details class="service-why"><summary>Intervention et prise en main</summary><div class="service-why-body"><p>Je répare l’appareil et je vous accompagne pour son utilisation : sauvegarde des données, impression, couverture Wi-Fi. L’objectif est que chaque intervention se déroule en une seule visite, les points d’usage étant transmis à la fin.</p></div></details></article>
-<article class="card"><span class="rule"></span><h3>Petit bricolage</h3><p>Meubles en kit, suspension de TV, miroirs, poignées et serrures, joints de silicone, moustiquaires, siphons, électroménager encastrable.</p><p class="price-note">Dès 45 € · 50 €/h</p><a href="#services/bricolage">Voir le petit bricolage</a><details class="service-why"><summary>Les petits travaux reportés</summary><div class="service-why-body"><p>Porte à régler, meuble en kit à monter, télévision à fixer : j’interviens avec la visserie et les fixations adaptées au support, et le travail est vérifié avant le départ. Les travaux sont regroupés sur un même passage, pour un seul déplacement.</p></div></details></article>
+<article class="card"><span class="rule"></span><h3>Électricité</h3><p>Luminaire, prise ou interrupteur à poser, panne à rechercher, tableau à sécuriser.</p><p class="price-note">Pose seule 95 € puis 55 €/point · fourni-posé dès 110 € · 70 €/h</p><a href="electricite.html">Voir l’électricité</a><p class="service-related"><a href="depannage-electrique.html">Dépannage</a> · <a href="tableau-electrique.html">Tableau</a> · <a href="renovation-electrique.html">Rénovation</a></p><details class="service-why"><summary>Ce que je vérifie avant de poser</summary><div class="service-why-body"><p>Je vérifie d’abord ce qui alimente la prise : la section du conducteur, la protection au tableau, la qualité de la terre. Une pose sans ces vérifications n’est ni fiable ni durable : une connexion sous-dimensionnée s’échauffe et dégrade l’installation.</p><p><strong>Assurance :</strong> Les garanties dépendent du contrat et des circonstances du sinistre ; l’état de l’installation peut être examiné lors d’une expertise.</p></div></details></article>
+<article class="card"><span class="rule"></span><h3>Borne de recharge et prise renforcée</h3><p>Prise renforcée fournie et posée dès 699&nbsp;€, pose seule d’une borne réglable verrouillée à 16&nbsp;A dès 650&nbsp;€, borne fournie et posée sur devis. Pour la pose seule de borne : 5&nbsp;m de câble compris, puis 12&nbsp;€/m en cheminement simple. Pour la prise renforcée au-delà de 5&nbsp;m et la borne fournie-posée : sur devis.</p><p class="price-note">Pose seule de borne dès 650&nbsp;€ · prise renforcée fournie-posée dès 699&nbsp;€</p><a href="recharge-electrique.html">Voir la recharge</a><p class="service-related"><a href="recharge-electrique.html">Temps de charge</a> · <a href="zone.html">Vérifier ma commune</a></p><details class="service-why"><summary>Une ligne dédiée, dimensionnée pour la durée</summary><div class="service-why-body"><p>Une recharge sollicite la ligne plusieurs heures d’affilée. Je pose une ligne dédiée, avec sa protection, dimensionnée pour votre voiture et votre compteur. Une prise ordinaire n’est pas conçue pour ce régime de fonctionnement.</p><p><strong>Assurance :</strong> Les garanties dépendent du contrat et des circonstances du sinistre ; l’état de l’installation peut être examiné lors d’une expertise.</p></div></details></article>
+<article class="card"><span class="rule"></span><h3>Domotique et maison connectée</h3><p>Ampoules, prises, capteurs, scénarios et applications, reprise après changement de box.</p><p class="price-note">Sur devis</p><a href="domotique.html">Voir la domotique</a><p class="service-related"><a href="domotique.html">Maison connectée</a></p><details class="service-why"><summary>Un réglage adapté à vos usages</summary><div class="service-why-body"><p>Je configure ce qui vous sert au quotidien : la lumière du hall d’entrée, la coupure de veille des prises, la programmation des volets. Le reste est ajouté selon vos besoins réels, sans équipement superflu.</p></div></details></article>
+<article class="card"><span class="rule"></span><h3>Caméras, interphones et capteurs</h3><p>Pose et configuration d’une caméra ou d’un détecteur, remplacement d’un interphone ou visiophone existant.</p><p class="price-note">Sur devis</p><a href="interphone-visiophone.html">Voir les caméras</a><p class="service-related"><a href="interphone-visiophone.html">Interphonie</a></p><details class="service-why"><summary>Des alertes utiles, pas du bruit</summary><div class="service-why-body"><p>Je pose, je règle, je vous montre le résultat sur votre téléphone. Les alertes sont filtrées pour ne signaler que les mouvements utiles : vous consultez le flux au moment opportun.</p></div></details></article>
+<article class="card"><span class="rule"></span><h3>Fourreau télécom bloqué</h3><p>Repérage du point de blocage et débouchage simple, au même passage.</p><p class="price-note">169 € repérage · 249 € au total si débouchage réalisable</p><a href="fourreau-telecom.html">Voir le fourreau</a><details class="service-why"><summary>Le diagnostic précède l’intervention</summary><div class="service-why-body"><p>Je repère l’endroit exact où le câble est bloqué, puis je débouche au même passage. Si le fourreau est écrasé sous une maçonnerie, je vous l’indique avant tout travaux : cela évite des heures d’intervention sans résultat.</p></div></details></article>
+<article class="card"><span class="rule"></span><h3>Aide informatique</h3><p>Ordinateur à prendre en main, imprimante à connecter, box et Wi-Fi à configurer, sauvegardes.</p><p class="price-note">Sur devis · déplacement offert 30 km</p><a href="assistance-informatique.html">Voir l’aide informatique</a><details class="service-why"><summary>Intervention et prise en main</summary><div class="service-why-body"><p>Je répare l’appareil et je vous accompagne pour son utilisation : sauvegarde des données, impression, couverture Wi-Fi. L’objectif est que chaque intervention se déroule en une seule visite, les points d’usage étant transmis à la fin.</p></div></details></article>
+<article class="card"><span class="rule"></span><h3>Petit bricolage</h3><p>Meubles en kit, suspension de TV, miroirs, poignées et serrures, joints de silicone, moustiquaires, siphons, électroménager encastrable.</p><p class="price-note">50 €/h · minimum visite 95 €</p><a href="multiservices.html">Voir le petit bricolage</a><details class="service-why"><summary>Les petits travaux reportés</summary><div class="service-why-body"><p>Porte à régler, meuble en kit à monter, télévision à fixer : j’interviens avec la visserie et les fixations adaptées au support, et le travail est vérifié avant le départ. Les travaux sont regroupés sur un même passage, pour un seul déplacement.</p></div></details></article>
 </div></div>
 <div class="wrap section"><div class="card stack"><h2>Préparer votre demande en quelques clics</h2><p>Choisissez le besoin principal. Le formulaire s’ouvre avec la prestation déjà sélectionnée ; vous pouvez la modifier ou regrouper plusieurs travaux.</p><div class="actions"><a class="btn outline" href="#contact" data-quote-service="Électricité">Électricité</a><a class="btn outline" href="#contact" data-quote-service="Fourreau télécom bloqué">Raccordement fibre bloqué</a><a class="btn outline" href="#contact" data-quote-service="Plusieurs travaux">Plusieurs travaux</a><a class="btn dark" href="zone.html">Vérifier mon déplacement</a></div></div></div>
 <div class="section tint"><div class="wrap split"><div class="stack"><h2>Un devis clair avant d’intervenir</h2><p>Je suis Bunly, installé à Malafretaz. Vous pouvez me décrire plusieurs petits travaux dans la même demande pour les regrouper lors d’un passage.</p><a class="btn dark" href="#realisations">Voir mes réalisations</a></div><ol class="process"><li><strong>Décrivez le besoin</strong><span>Précisez la commune et prévoyez quelques photos si elles aident à comprendre.</span></li><li><strong>Recevez le prix avant accord</strong><span>Le devis précise la main-d’œuvre, les fournitures et le déplacement éventuel.</span></li><li><strong>Choisissons un créneau</strong><span>Je vous confirme la disponibilité selon la prestation et l’adresse.</span></li></ol></div></div>
@@ -594,8 +662,8 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 <details class="more">
 <summary class="svc-head svc-electricite"><h2>Électricité</h2></summary>
 <p>Interventions sur installation existante, en logement occupé : un point à remplacer, un luminaire à poser, une panne à localiser. La reprise générale et le tableau passent par un examen du chantier.</p>
-<ul><li><strong>Dépannage électrique :</strong> recherche de panne 135&nbsp;€ le forfait jusqu’à 2&nbsp;h, puis 70&nbsp;€ par heure supplémentaire entamée <span class="nw">après votre accord.</span> <a href="depannage-electrique.html">Détail</a> · <a href="tel:+33681924029">06 81 92 40 29</a></li><li><strong>Éclairage intérieur :</strong> spots, plafonniers, appliques, remplacement de luminaires en hauteur.</li><li><strong>Remplacement standard d’une prise ou d’un interrupteur sur point existant, pose seule :</strong> 95&nbsp;€ le premier point, puis 55&nbsp;€ par point standard supplémentaire dans la même visite et à la même adresse, hors fournitures.</li><li><strong>Hors création ou modification de circuit, réparation imprévue ou accès complexe :</strong> sur devis.</li><li><strong>Prise ou interrupteur fourni et posé (appareillage standard) sur point existant :</strong> dès 110&nbsp;€ par point, sans dégressivité.</li><li><strong>Tableau électrique, mise en sécurité, rénovation ou circuit spécialisé :</strong> sur devis, après examen du chantier.</li></ul>
-<p>Taux horaire hors forfait : 70&nbsp;€/h, temps facturé au prorata sur place. En électricité, il n’y a pas de minimum d’intervention : seuls les forfaits et taux affichés s’appliquent. Un seul déplacement est compté par visite. Prix nets : TVA non applicable — article 293 B du CGI.</p>
+<ul><li><strong>Dépannage électrique :</strong> recherche de panne 135&nbsp;€ le forfait jusqu’à 2&nbsp;h, puis 70&nbsp;€/h au prorata du temps supplémentaire <span class="nw">après votre accord.</span> <a href="depannage-electrique.html">Détail</a> · <a href="tel:+33681924029">06 81 92 40 29</a></li><li><strong>Éclairage intérieur :</strong> spots, plafonniers, appliques, remplacement de luminaires en hauteur.</li><li><strong>Remplacement standard d’une prise ou d’un interrupteur sur point existant, pose seule :</strong> 95&nbsp;€ le premier point, puis 55&nbsp;€ par point standard supplémentaire dans la même visite et à la même adresse, hors fournitures.</li><li><strong>Hors création ou modification de circuit, réparation imprévue ou accès complexe :</strong> sur devis.</li><li><strong>Prise ou interrupteur fourni et posé (appareillage standard) sur point existant :</strong> dès 110&nbsp;€ par point, sans dégressivité.</li><li><strong>Tableau électrique, mise en sécurité, rénovation ou circuit spécialisé :</strong> sur devis, après examen du chantier.</li></ul>
+<p>Taux horaire hors forfait : 70&nbsp;€/h, temps facturé au prorata sur place. En électricité, il n’y a pas de minimum d’intervention : seuls les forfaits et taux affichés s’appliquent. Un seul déplacement est compté par visite. Prix nets : TVA non applicable — article L. 233-3 du CIBS.</p>
 <a href="electricite.html">Prestations, sécurité et périmètre détaillé</a><br>
 <a href="#contact" data-quote-service="Électricité">Décrire mes travaux électriques</a>
   </details></article>
@@ -673,9 +741,9 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 <tr class="cat"><th colspan="2">Électricité</th></tr>
 <tr><td>Taux horaire</td><td>70 € / h</td></tr><tr><td>Remplacement standard d’une prise ou d’un interrupteur sur point existant, pose seule (hors fournitures) — premier point</td><td>95&nbsp;€</td></tr>
 <tr><td>Point standard supplémentaire en pose seule, même visite et même adresse</td><td>55&nbsp;€ / point</td></tr>
-<tr><td>Interrupteur ou prise, fourni et posé (appareillage standard Legrand) sur point existant</td><td>Dès 110&nbsp;€ / point, sans dégressivité</td></tr><tr><td>Recherche de panne électrique</td><td>135&nbsp;€ forfait jusqu’à <span class="duration">2&nbsp;h</span>, puis 70&nbsp;€ par heure supplémentaire entamée après accord</td></tr><tr><td>Création ou modification de circuit, réparation imprévue, accès complexe</td><td>Sur devis</td></tr><tr><td>Tableau, mise en sécurité, rénovation, circuit spécialisé</td><td>Sur devis</td></tr>
+<tr><td>Interrupteur ou prise, fourni et posé (appareillage standard Legrand) sur point existant</td><td>Dès 110&nbsp;€ / point, sans dégressivité</td></tr><tr><td>Recherche de panne électrique</td><td>135&nbsp;€ forfait jusqu’à <span class="duration">2&nbsp;h</span>, puis 70&nbsp;€/h au prorata du temps supplémentaire après accord</td></tr><tr><td>Création ou modification de circuit, réparation imprévue, accès complexe</td><td>Sur devis</td></tr><tr><td>Tableau, mise en sécurité, rénovation, circuit spécialisé</td><td>Sur devis</td></tr>
 <tr class="cat"><th colspan="2">Borne de recharge et prise renforcée</th></tr>
-<tr><td>Prise renforcée fournie et posée — 16&nbsp;A, recharge jusqu’à 3,7&nbsp;kW, protection différentielle dédiée (NF C 15-100-7-722) et câble de liaison jusqu’à 5&nbsp;m compris, tableau accessible et tracé simple. Au-delà de 5&nbsp;m ou reprise du tableau&nbsp;: devis gratuit avant accord</td><td>dès 699&nbsp;€</td></tr><tr><td>Pose seule — borne réglable fournie par vos soins, livrée réglée et verrouillée à 16&nbsp;A (3,7&nbsp;kW), circuit prévu pour 32&nbsp;A, protection différentielle dédiée (NF C 15-100-7-722) et câble jusqu’à 5&nbsp;m compris. Au-delà de 5&nbsp;m&nbsp;: 12&nbsp;€ par mètre en cheminement simple. Reprise du tableau, tranchée, différentiel type&nbsp;B&nbsp;: sur devis</td><td>dès 650&nbsp;€</td></tr><tr><td>Borne fournie et posée — borne réglable réglée et verrouillée à 16&nbsp;A (3,7&nbsp;kW), protections NF C 15-100-7-722 et câble jusqu’à 5&nbsp;m compris, puis 12&nbsp;€ par mètre. Prix selon le modèle, après visite technique et devis gratuit</td><td>Sur devis</td></tr>
+<tr><td>Prise renforcée fournie et posée — 16&nbsp;A, recharge jusqu’à 3,7&nbsp;kW, protection différentielle dédiée (NF C 15-100-7-722) et câble de liaison jusqu’à 5&nbsp;m compris, tableau accessible et tracé simple. Au-delà de 5&nbsp;m ou reprise du tableau&nbsp;: devis gratuit avant accord</td><td>dès 699&nbsp;€</td></tr><tr><td>Pose seule — borne réglable fournie par vos soins, compatible, réglée et verrouillée à 16&nbsp;A (3,7&nbsp;kW), circuit dimensionné après étude, protection différentielle dédiée (NF C 15-100-7-722) et câble jusqu’à 5&nbsp;m compris. Au-delà de 5&nbsp;m&nbsp;: 12&nbsp;€ par mètre en cheminement simple. Reprise du tableau, tranchée, différentiel type&nbsp;B&nbsp;: sur devis</td><td>dès 650&nbsp;€</td></tr><tr><td>Borne fournie et posée — borne réglée et verrouillée à 16&nbsp;A (3,7&nbsp;kW), protections NF C 15-100-7-722 et câble et longueur selon le devis. Prix selon le modèle, après visite technique et devis gratuit</td><td>Sur devis</td></tr>
 <tr class="cat"><th colspan="2">Domotique, caméras, interphones et capteurs</th></tr>
 <tr><td>Association, scénarios, pose et configuration d’équipements connectés</td><td>Sur devis</td></tr>
 <tr class="cat"><th colspan="2">Fourreau télécom privatif</th></tr>
@@ -685,8 +753,8 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 <tr><td>Ordinateur, imprimante, box et Wi-Fi, sauvegardes</td><td>Sur devis</td></tr>
 <tr class="cat"><th colspan="2">Petit bricolage</th></tr>
 <tr><td>Taux horaire</td><td>50 € / h</td></tr><tr><td>Minimum d’intervention en petit bricolage et multiservices (déplacement inclus, un seul déplacement par visite)</td><td>95&nbsp;€</td></tr><tr><td>Montage de mobiliers, fixations, joints de silicone, petite serrurerie</td><td>dès 45&nbsp;€</td></tr>
-</tbody></table><p class="note">Les tarifs unitaires inférieurs à 95 € ne constituent pas le prix d’une intervention isolée : le minimum applicable au petit bricolage et aux multiservices reste de 95 €, déplacement inclus.</p></div><p class="muted">L’établissement du devis est gratuit. Les prix affichés concernent la main-d’œuvre et correspondent aux montants à payer pour ces prestations, hors frais et fournitures précisés ci-dessous. Les montants affichés sont des prix nets : TVA non applicable — article 293 B du CGI. En petit bricolage et multiservices, le minimum d’intervention est de 95 €, déplacement inclus, pour une visite à une adresse donnée. En électricité, il n’y a pas de minimum : seuls les forfaits et taux affichés s’appliquent. Le forfait de recherche de panne électrique est de 135 € jusqu’à 2 h. Au-delà de 2 h de recherche de panne, chaque heure supplémentaire entamée est facturée 70 €, après votre accord. La réparation éventuelle et les fournitures sont chiffrées séparément. Le déplacement est offert jusqu’à 30 km par la route en aller simple depuis Malafretaz ; Bourg-en-Bresse est à environ 16 km et, pour Mâcon, la gratuité dépend de l’adresse réelle. Un seul déplacement est compté par visite. Les fournitures éventuelles et les frais hors zone sont détaillés par écrit avant votre accord. Tout supplément est soumis à votre accord écrit préalable. Pour les interventions au taux horaire, le temps passé sur place est facturé au prorata, sans arrondi à l’heure supérieure. Le remplacement standard d’un appareil sur point existant en pose seule (hors fournitures) est à 95 € pour le premier point, puis 55 € par point standard supplémentaire dans la même visite et à la même adresse ; hors création ou modification de circuit, réparation imprévue ou accès complexe, chiffré sur devis. L’option fourni-posé à hauteur de 110 € par point avec appareillage standard, sans dégressivité, est détaillée dans le tableau. Si l’accès, le support ou le câblage impose des travaux supplémentaires, leur coût est précisé dans le devis avant intervention. Pour la recharge&nbsp;: puissance maximale 3,7&nbsp;kW, cheminement de câble inclus 5&nbsp;m maximum, longueur supplémentaire et travaux complémentaires sur devis.</p></div>
-<aside class="callout"><h2>Déplacement offert</h2><p>Jusqu’à 30 km par la route en aller simple depuis Malafretaz.</p><p>Au-delà de 30 km, <a href="#zone/bareme-deplacement">consultez le barème de déplacement</a>. Le montant est confirmé par écrit avant accord.</p><div class="actions"><a class="btn" href="#contact">Demander un prix</a><a class="btn outline" href="#zone/map-tarifs">Voir la carte</a></div></aside>
+</tbody></table><p class="note">Les tarifs unitaires inférieurs à 95 € ne constituent pas le prix d’une intervention isolée : le minimum applicable au petit bricolage et aux multiservices reste de 95 €, déplacement inclus.</p></div><p class="muted">L’établissement du devis est gratuit. Les prix affichés concernent la main-d’œuvre et correspondent aux montants à payer pour ces prestations, hors frais et fournitures précisés ci-dessous. Les montants affichés sont des prix nets : TVA non applicable — article L. 233-3 du CIBS. En petit bricolage et multiservices, le minimum d’intervention est de 95 €, déplacement inclus, pour une visite à une adresse donnée. En électricité, il n’y a pas de minimum : seuls les forfaits et taux affichés s’appliquent. Le forfait de recherche de panne électrique est de 135 € jusqu’à 2 h. Au-delà de 2 h de recherche de panne, le temps supplémentaire est facturé au prorata à 70 €/h, après votre accord. La réparation éventuelle et les fournitures sont chiffrées séparément. Le déplacement est offert jusqu’à 30 km par l’itinéraire routier le plus court sans autoroute, en aller simple depuis le centre de Malafretaz ; Bourg-en-Bresse est à environ 16 km et, pour Mâcon, la gratuité dépend de l’adresse réelle. Un seul déplacement est compté par visite. Les fournitures éventuelles et les frais hors zone sont détaillés par écrit avant votre accord. Tout supplément est soumis à votre accord écrit préalable. Pour les interventions au taux horaire, le temps passé sur place est facturé au prorata, sans arrondi à l’heure supérieure. Le remplacement standard d’un appareil sur point existant en pose seule (hors fournitures) est à 95 € pour le premier point, puis 55 € par point standard supplémentaire dans la même visite et à la même adresse ; hors création ou modification de circuit, réparation imprévue ou accès complexe, chiffré sur devis. L’option fourni-posé à hauteur de 110 € par point avec appareillage standard, sans dégressivité, est détaillée dans le tableau. Si l’accès, le support ou le câblage impose des travaux supplémentaires, leur coût est précisé dans le devis avant intervention. Pour la recharge&nbsp;: puissance maximale 3,7&nbsp;kW, cheminement de câble inclus 5&nbsp;m maximum, longueur supplémentaire et travaux complémentaires sur devis.</p></div>
+<aside class="callout"><h2>Déplacement offert</h2><p>Jusqu’à 30 km par l’itinéraire routier le plus court sans autoroute, en aller simple depuis le centre de Malafretaz.</p><p>Au-delà de 30 km, <a href="#zone/bareme-deplacement">consultez le barème de déplacement</a>. Le montant est confirmé par écrit avant accord.</p><div class="actions"><a class="btn" href="#contact">Demander un prix</a><a class="btn outline" href="#zone/map-tarifs">Voir la carte</a></div></aside>
 </div>
 </section>
 <section class="page" id="zone" data-page data-title="Zone d’intervention" aria-labelledby="titre-zone" hidden>
@@ -723,7 +791,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 </section>
 <div class="wrap section stack">
 <h2 id="bareme-deplacement" tabindex="-1">Tarifs de déplacement</h2>
-<p>La zone est déterminée par la distance par la route en aller simple depuis Malafretaz. Le tarif couvre l’aller-retour pour un déplacement.</p>
+<p>La zone est déterminée par la distance par l’itinéraire routier le plus court sans autoroute, en aller simple depuis le centre de Malafretaz. Le tarif couvre l’aller-retour pour un déplacement.</p>
 <div class="table-frame"><table><thead><tr><th scope="col">Zone d’intervention</th><th scope="col">Prix du déplacement</th></tr></thead><tbody>
 <tr><td>Jusqu’à 30 km</td><td>Offert</td></tr>
 <tr><td>Plus de 30 km et jusqu’à 40 km</td><td>25 €</td></tr>
@@ -746,11 +814,19 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 <section class="page" id="faq" data-page data-title="Questions fréquentes" aria-labelledby="titre-faq" hidden>
 <div class="intro"><div class="wrap"><h2 id="titre-faq">Questions fréquentes</h2></div></div>
 <div class="wrap section faq">
-<details><summary>Puis-je demander une petite intervention seule ?</summary><p>Oui. Indiquez la prestation et la commune. Le montant correspondant vous est précisé avant accord.</p></details>
-<details><summary>Puis-je regrouper plusieurs petits travaux ?</summary><p>Oui. Listez-les lors de votre demande pour que je puisse prévoir le temps et le matériel.</p></details>
+<details><summary>Puis-je demander une petite intervention seule ?</summary><p>Oui. Indiquez la prestation et la commune. Le montant correspondant vous est précisé avant accord. En petit bricolage et multiservices, le minimum d’intervention est de 95 €, déplacement inclus, pour une visite à une adresse donnée. En électricité, il n’y a pas de minimum : seuls les forfaits et taux affichés s’appliquent.</p></details>
+<details><summary>Plusieurs prises ou interrupteurs à remplacer lors de la même visite ?</summary><p>Le remplacement standard en pose seule est à 95 € pour le premier point, puis 55 € par point standard supplémentaire dans la même visite et à la même adresse, hors fournitures. Hors création ou modification de circuit, réparation imprévue ou accès complexe : sur devis. Le fourni-posé standard est à partir de 110 € par point, sans dégressivité.</p></details>
+<details><summary>Quel est le prix d’une heure de main-d’œuvre ?</summary><p>Électricité 70 €/h, petit bricolage 50 €/h, au prorata du temps passé sans arrondi à l’heure supérieure. La recherche de panne est un forfait de 135 € jusqu’à 2 h, puis 70 €/h au prorata du temps supplémentaire après accord.</p></details>
+<details><summary>Les prix affichés sont-ils nets de TVA ?</summary><p>Oui. Les montants sont des prix nets : TVA non applicable — article L. 233-3 du CIBS. Aucune taxe n’est ajoutée : le prix annoncé est le prix payé. L’établissement du devis est gratuit.</p></details>
+<details><summary>Puis-je regrouper plusieurs petits travaux ?</summary><p>Oui. Listez-les lors de votre demande pour permettre de préparer le temps et le matériel.</p></details>
 <details><summary>Fournissez-vous le matériel ?</summary><p>Les fournitures éventuelles sont chiffrées à part. Si vous avez déjà du matériel, indiquez les références pour vérifier sa compatibilité.</p></details>
-<details><summary>Quelles photos envoyer ?</summary><p>Une vue d’ensemble et un détail de l’élément concerné suffisent souvent. Vous pouvez les joindre à votre message une fois votre messagerie ouverte.</p></details>
-<details><summary>Quand le rendez-vous est-il confirmé ?</summary><p>Après examen de votre demande et accord sur l’intervention, je vous confirme le créneau.</p></details>
+<details><summary>Quelles photos envoyer ?</summary><p>Une vue d’ensemble et un détail de l’élément visible suffisent souvent. Ne démontez aucun équipement pour prendre une photo et ne transmettez pas d’informations privées.</p></details>
+<details><summary>Quand le rendez-vous est-il confirmé ?</summary><p>Après examen de votre demande et accord sur l’intervention, le créneau est confirmé.</p></details>
+<details><summary>Le devis est-il gratuit ?</summary><p>Oui, la demande de devis est gratuite. Le prix et les conditions sont précisés avant accord.</p></details>
+<details><summary>Comment sont calculés les frais de déplacement ?</summary><p>La distance routière aller simple depuis Malafretaz détermine le barème : offert jusqu’à 30 km, 25 € de plus de 30 à 40 km, 45 € de plus de 40 à 50 km, sur devis au-delà de 50 km. Un seul déplacement est compté par visite. Bourg-en-Bresse est à environ 16 km ; pour Mâcon, le déplacement gratuit dépend de l’adresse réelle (zone détaillée sur la page Zone). Consultez la carte pour confirmer votre adresse.</p></details>
+<details><summary>Comment demander une recherche de panne ?</summary><p>Décrivez les symptômes, les équipements concernés et le contexte. Ne manipulez pas une installation dangereuse.</p></details>
+<details><summary>Puis-je demander une intervention pour un fourreau fibre bloqué ?</summary><p>Oui, une recherche sur un fourreau privatif accessible peut être étudiée, avec accord du propriétaire. Consultez les conditions et tarifs de la prestation.</p></details>
+<details><summary>Comment transmettre ma demande ?</summary><p>Le formulaire prépare un courriel ou un message WhatsApp. Il faut terminer l’envoi dans la messagerie ; l’ouverture de celle-ci ne confirme pas la réception.</p></details>
 <details><summary>Mon assurance peut-elle demander une expertise après un sinistre électrique ?</summary><p>Une installation électrique en bon état contribue à la sécurité de votre logement. En cas de sinistre d’origine électrique, votre assurance peut demander une expertise afin de déterminer la cause des dommages. La prise en charge dépend ensuite des circonstances du sinistre et des garanties prévues dans votre contrat.</p></details>
 </div></section>
 <section class="page" id="contact" data-page data-title="Contact et devis" aria-labelledby="titre-contact" hidden>
@@ -768,7 +844,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 <label>Prestation (obligatoire) <select name="prestation" required><option value="">Choisir une prestation</option><option>Électricité</option><option>Domotique</option><option>Borne de recharge</option><option>Prise renforcée 16 A</option><option>Caméras, interphones et capteurs</option><option>Fourreau télécom bloqué</option><option>Petit bricolage</option><option>Aide informatique</option><option>Plusieurs travaux</option><option>Autre demande</option></select></label>
 <label>Marque, modèle ou référence (facultatif) <input name="materiel" maxlength="240" placeholder="Par exemple : Schneider Electric Odace, finition blanche, ou lien produit"></label>
 <label>Votre besoin (obligatoire) <textarea name="besoin" rows="5" required maxlength="1500" placeholder="Par exemple : remplacer deux prises sur des points existants."></textarea></label>
-<label>Comment avez-vous connu UNGÉLEC ? (facultatif) <select name="origine"><option value="">Ne pas préciser</option><option>Google / Maps</option><option>Bing</option><option>Apple Plans</option><option>PagesJaunes</option><option>Facebook</option><option>Recommandation</option><option>Carte de visite / flyer</option><option>Autre</option></select></label>
+<label>Comment avez-vous connu UNGÉLEC ? (facultatif, transmis uniquement dans votre message) <select name="origine"><option value="">Ne pas préciser</option><option>Google / Maps</option><option>Bing</option><option>Apple Plans</option><option>PagesJaunes</option><option>Facebook</option><option>Recommandation</option><option>Carte de visite / flyer</option><option>Autre</option></select></label>
 <label>Créneau souhaité <input name="creneau" maxlength="120" placeholder="Par exemple : en semaine après 16 h."></label>
 <label>Pièces jointes (facultatif) <input type="file" name="pieces" multiple aria-describedby="pieces-aide"></label>
 <p id="pieces-aide">Vous pouvez sélectionner plusieurs fichiers, par exemple des photos, un plan ou un PDF.</p>
@@ -805,7 +881,8 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 <p>Adresse de domiciliation : 370 route du Costal, 01340 Malafretaz, France.<br>
 <a href="mailto:contact@ungelec.fr">contact@ungelec.fr</a> · <a href="tel:+33681924029">06 81 92 40 29</a></p>
 <p>Immatriculation au Registre national des entreprises (RNE) · SIREN 824 533 103 · SIRET 824 533 103 00027.<br>Activité principale : travaux d’installation électrique (code APE 43.21A).</p>
-<p>Responsable de la publication : Bunly Ung.<br>TVA non applicable — article 293 B du CGI</p></article>
+<p>Responsable de la publication : Bunly Ung.<br>TVA non applicable — article L. 233-3 du CIBS</p></article>
+<article><h2>Assurance professionnelle</h2><p>Les travaux ne sont acceptés que dans le périmètre des prestations autorisées et effectivement couvertes. Les justificatifs d’assurance applicables sont à vérifier et à communiquer avant engagement pour les travaux concernés.</p></article>
 <article><h2>Hébergement</h2><p>Hébergeur du site : OVH SAS (OVHcloud), 2 rue Kellermann, 59100 Roubaix, France. Téléphone : <a href="tel:1007">1007</a> depuis la France ou <a href="tel:+33972101007">+33 9 72 10 10 07</a> depuis l’étranger.</p></article>
 <article><h2>Réclamations et médiation de la consommation</h2>
 <p>Adressez d’abord votre réclamation écrite à UNGÉLEC, par e-mail à <a href="mailto:contact@ungelec.fr">contact@ungelec.fr</a> ou à l’adresse de domiciliation indiquée ci-dessus. Si le litige persiste, vous pouvez saisir gratuitement le médiateur de la consommation dont relève UNGÉLEC.</p>
@@ -820,7 +897,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 <section class="page" id="confidentialite" data-page data-title="Confidentialité" aria-labelledby="titre-confidentialite" hidden>
 <div class="intro"><div class="wrap"><h2 id="titre-confidentialite">Confidentialité</h2></div></div><div class="wrap section legal">
 <article><h2>Responsable et finalité du traitement</h2><p>Bunly Ung, EI (UNGÉLEC), traite les coordonnées et informations que vous lui communiquez pour répondre à votre demande, établir un devis à votre initiative et, le cas échéant, suivre la prestation. Ces opérations relèvent des démarches précontractuelles demandées par le client ou de l’exécution du contrat.</p></article>
-<article><h2>Formulaire et destinataires</h2><p>Le formulaire prépare le message dans votre navigateur. Le numéro de téléphone, l’adresse e-mail, la commune ou le code postal, le type de prestation et la description sont nécessaires pour préparer la demande. Les autres champs et les pièces jointes sont facultatifs. Les fichiers sélectionnés restent dans votre navigateur pendant la préparation du message.</p><p>Les messages envoyés à contact@ungelec.fr sont redirigés vers la boîte Hotmail d’UNGÉLEC, fournie par Microsoft. Si vous ouvrez le bouton WhatsApp après avoir préparé une demande, le texte prérempli est communiqué à WhatsApp à l’ouverture du lien. Les fichiers restent dans votre navigateur jusqu’à ce que vous les joigniez et les envoyiez depuis votre messagerie. Pour les envois sans JavaScript, le formulaire est transmis à l’hébergement OVH, qui envoie le message et garde une copie de secours de votre demande et de ses pièces jointes dans un dossier non servi au public ; ces copies et un journal technique mentionnant votre demande sont effacés au bout de 12 mois. Une fiche de votre demande est aussi enregistrée dans la base Supabase (Supabase Inc., États-Unis), dont l’accès public est limité à l’écriture ; elle est effacée au bout de 12 mois. La recherche d’adresse sur la carte envoie l’adresse ou la commune saisie à l’IGN. Le calcul du trajet lui transmet les coordonnées de la destination choisie. Si vous choisissez « Utiliser ma position », le navigateur demande votre autorisation. La position obtenue sert uniquement à estimer le déplacement depuis Malafretaz. Les services de messagerie peuvent traiter des données en dehors de l’Espace économique européen selon les conditions et garanties décrites dans les politiques de <a href="https://www.microsoft.com/fr-fr/privacy/privacystatement">Microsoft</a> et de <a href="https://www.whatsapp.com/legal/privacy-policy-eea">WhatsApp</a>.</p></article>
+<article><h2>Formulaire et destinataires</h2><p>Le formulaire prépare le message dans votre navigateur. Le numéro de téléphone, l’adresse e-mail, la commune ou le code postal et la description sont requis ; la prestation est demandée lorsque le formulaire l’exige. Les autres champs et les pièces jointes sont facultatifs. Les fichiers sélectionnés restent dans votre navigateur pendant la préparation du message.</p><p>Les messages envoyés à contact@ungelec.fr sont redirigés vers la boîte Hotmail d’UNGÉLEC, fournie par Microsoft. Si vous ouvrez le bouton WhatsApp après avoir préparé une demande, le texte prérempli est communiqué à WhatsApp à l’ouverture du lien. Les fichiers restent dans votre navigateur jusqu’à ce que vous les joigniez et les envoyiez depuis votre messagerie. Pour les envois sans JavaScript, le formulaire est transmis à l’hébergement OVH, qui envoie le message et garde une copie de secours de votre demande et de ses pièces jointes dans un dossier non servi au public ; ces copies et un journal technique mentionnant votre demande sont effacés au bout de 12 mois. Lorsque vous cliquez sur « J’ai envoyé mon message », le site tente d’enregistrer une fiche de votre demande (sans pièces jointes ni provenance marketing) dans la base Supabase (Supabase Inc., États-Unis), dont l’accès public est limité à l’écriture ; la conservation prévue est de 12 mois après le dernier échange ; sa purge fait l’objet d’un contrôle régulier. La recherche d’adresse sur la carte envoie l’adresse ou la commune saisie à l’IGN. Le calcul du trajet lui transmet les coordonnées de la destination choisie. Si vous choisissez « Utiliser ma position », le navigateur demande votre autorisation. La position obtenue sert à estimer le déplacement depuis Malafretaz ; les coordonnées nécessaires au calcul d’itinéraire sont transmises à l’IGN. La position n’est pas inscrite dans le formulaire. Les prestataires, notamment Supabase et les services de messagerie, peuvent traiter des données en dehors de l’Espace économique européen selon les conditions et garanties décrites dans les politiques de <a href="https://www.microsoft.com/fr-fr/privacy/privacystatement">Microsoft</a> et de <a href="https://www.whatsapp.com/legal/privacy-policy-eea">WhatsApp</a>, ainsi que de <a href="https://supabase.com/privacy">Supabase</a>. Les garanties applicables aux transferts sont à vérifier auprès d’UNGÉLEC. Les demandes professionnelles sont transmises via l’hébergement et la messagerie et ne déclenchent pas de prospection automatique.</p></article>
 <article><h2>Conservation</h2><p>Les demandes sans suite et leurs pièces jointes sont conservées 12 mois après le dernier échange. Les devis acceptés et les échanges contractuels sont conservés 5 ans, sauf délai légal spécifique. Les contrats conclus par voie électronique avec un consommateur pour un montant d’au moins 120 € sont conservés selon les règles d’archivage applicables, notamment pendant 10 ans à compter de l’exécution de la prestation. Les factures et les autres pièces comptables sont conservées 10 ans à compter de la clôture de l’exercice.</p></article>
 <article><h2>Cookies et liens externes</h2><p>Cette version du site ne dépose aucun cookie publicitaire ou traceur d’audience. Les sites externes accessibles depuis un lien appliquent leurs propres règles de confidentialité.</p></article>
 <article><h2>Vos droits</h2><p>Vous pouvez demander l’accès à vos données, leur rectification, leur effacement, la limitation de leur traitement et, lorsque les conditions sont réunies, leur portabilité. Écrivez à <a href="mailto:contact@ungelec.fr">contact@ungelec.fr</a>. Vous pouvez également <a href="https://www.cnil.fr/fr/adresser-une-plainte">adresser une réclamation à la CNIL</a>.</p></article>
@@ -1085,11 +1162,18 @@ compose.addEventListener('close', hidePreparedRequest);
 openChannel.addEventListener('click', () => {
   confirmSent.hidden = false;
 });
-confirmSent.addEventListener('click', () => {
+confirmSent.addEventListener('click', async () => {
   if (!preparedRequest) return;
-  if (preparedRequest.lead && window.ungelecLead) window.ungelecLead(preparedRequest.lead);
-  composeTitle.textContent = 'Déclaration d’envoi enregistrée';
-  composeInstructions.textContent = 'Vous avez indiqué avoir envoyé votre demande. Le site ne peut pas vérifier sa réception par UNGÉLEC.';
+  const request = preparedRequest;
+  confirmSent.disabled = true;
+  let stored = false;
+  try {
+    if (request.lead && window.ungelecLead) stored = await window.ungelecLead(request.lead);
+  } catch (_) { /* La messagerie reste indépendante du stockage de suivi. */ }
+  confirmSent.disabled = false;
+  if (preparedRequest !== request) return;
+  composeTitle.textContent = stored ? 'Déclaration d’envoi enregistrée' : 'Déclaration d’envoi non enregistrée';
+  composeInstructions.textContent = 'Vous avez indiqué avoir envoyé votre demande. Le site ne peut pas vérifier sa réception par UNGÉLEC.' + (stored ? '' : ' La fiche de suivi n’a pas pu être enregistrée ; vérifiez votre message dans votre messagerie ou contactez UNGÉLEC.');
   composePending.hidden = true;
   confirmSent.hidden = true;
   composeTitle.focus();
@@ -1126,7 +1210,7 @@ form.addEventListener('submit', event => {
   // Il est envoyé uniquement quand l'utilisateur confirme avoir envoyé.
   // user_agent et referer ne sont plus collectés (minimisation).
   const lead = window.ungelecLead
-    ? Object.fromEntries(fields.map(([, name]) => [name, String(data.get(name) ?? '')]))
+    ? Object.fromEntries(fields.filter(([, name]) => name !== "origine").map(([, name]) => [name, String(data.get(name) ?? '')]))
     : null;
   const message = 'Bonjour UNGÉLEC,\n\n' + lines.map(([label, value]) => label + ' : ' + value).join('\n') + '\n\nMerci.';
   const files = Array.from(form.elements.pieces.files);

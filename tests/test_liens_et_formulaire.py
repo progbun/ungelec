@@ -63,7 +63,7 @@ class TestLiensIndex(unittest.TestCase):
 
     def test_autres_liens_intacts(self):
         # Les cibles hors accueil ne doivent pas avoir ete touchees.
-        self.assertIn('href="carte/index.html"', read("index.html"))
+        self.assertIn('href="zone.html">Vérifier ma commune', read("index.html"))
         self.assertIn('href="tarifs.html"', read("index.html"))
         self.assertIn('href="https://wa.me/33681924029"', read("index.html"))
 
@@ -110,7 +110,7 @@ class TestFormulaireAccueil(unittest.TestCase):
         self.assertNotIn("window.ungelecLead(", submit_zone, "lead envoye a la preparation (abandon possible)")
         # La confirmation utilisateur declenche l'envoi du lead differ�.
         confirm = self.html[self.html.find("confirmSent.addEventListener"):]
-        self.assertIn("preparedRequest.lead && window.ungelecLead", confirm)
+        self.assertIn("request.lead && window.ungelecLead", confirm)
         self.assertNotIn("lead.user_agent", self.html)
         self.assertNotIn("lead.referer", self.html)
         self.assertNotIn("navigator.userAgent", submit_zone + confirm)

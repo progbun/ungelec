@@ -36,7 +36,7 @@ HEADER = (
     '<a href="{realisations}">Réalisations</a><a href="{faq}">FAQ</a>'
     '<a href="pro-partenariats.html">Espace Pro</a>'
     '</nav>'
-    '<a class="btn dark header-quote" href="{contact}">Demander un devis</a>'
+    '<a class="btn dark header-quote" href="{quote}">Demander un devis</a>'
     '</div></header>'
 )
 
@@ -94,9 +94,9 @@ ACTIF = {
 
 # Variantes "page secondaire" (hors accueil) : utilisees par scripts/partials.py.
 HEADER_SECONDAIRE = HEADER.format(
-    home="/#accueil", services="/#services", tarifs="/#tarifs",
-    contact="/#contact", zone="/#zone",
-    realisations="/#realisations", faq="/#faq")
+    home="/#accueil", services="/services.html", tarifs="/tarifs.html",
+    contact="/contact.html", zone="/zone.html",
+    realisations="/realisations.html", faq="/faq.html", quote="/#contact")
 FOOTER_SECONDAIRE = FOOTER.format(home="/#accueil")
 
 
@@ -112,6 +112,8 @@ def header_pour(page: str) -> str:
         liens = {"home": liens["accueil"], "services": liens["services"], "tarifs": liens["tarifs"],
                  "contact": liens["contact"], "zone": liens["zone"],
                  "realisations": liens["realisations"], "faq": liens["faq"]}
+    liens.update({k: "/" + k + ".html" for k in ("services", "tarifs", "contact", "zone", "realisations", "faq")})
+    liens["quote"] = "#contact" if page == "index.html" else "/#contact"
     html = HEADER.format(**liens)
     actif = ACTIF.get(page)
     if actif:

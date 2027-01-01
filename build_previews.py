@@ -246,7 +246,7 @@ def build(page):
     h1 = re.search(r"<h1>(.*?)</h1>", hero, re.S).group(1).strip()
     lead = re.search(r'<p class="lead">(.*?)</p>', hero, re.S).group(1).strip()
     devis = re.search(r'<a class="btn" href="([^"]+)"', hero)
-    devis_href = devis.group(1) if devis else "index.html#contact"
+    devis_href = devis.group(1) if devis else "/#contact"
     tel = re.search(r'<a href="(tel:[^"]*)">([^<]+)</a>', src)   # lien du pied de page
     tel_href, tel_text = (tel.group(1), tel.group(2).strip()) if tel else ("tel:", "06 00 00 00 00")
 
@@ -263,7 +263,7 @@ def build(page):
 
     body = []
     body.append(shell)
-    body.append(f'''<div class="wrap return-nav"><a class="return-home" href="index.html#accueil">← Retour à l’accueil</a><a href="services.html">Toutes les prestations</a></div>
+    body.append(f'''<div class="wrap return-nav"><a class="return-home" href="/#accueil">← Retour à l’accueil</a><a href="services.html">Toutes les prestations</a></div>
 <section class="svc-hero svc-hero--split">
 <div class="wrap svc-hero__inner">
   <div class="svc-hero__copy">

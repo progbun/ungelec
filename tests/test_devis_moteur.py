@@ -89,7 +89,7 @@ class RecetteHorairesEtPanne(unittest.TestCase):
     def test_panne_2h30_a_10_km(self):
         d = dm.calculer({"visites": [visite(10, {
             "type": "panne", "quantite": 1, "duree_h": 2.5, "accord_heure_sup": True})]})
-        self.assertEqual(d["prix_net_total"], 205)
+        self.assertEqual(d["prix_net_total"], 170)
         self.assertFalse(d["prix_net_total_partiel"])
 
     def test_panne_jusqua_2h_plus_pose_a_35_km(self):
@@ -105,20 +105,18 @@ class RecetteHorairesEtPanne(unittest.TestCase):
         self.assertEqual(total([visite(10, {"type": "electricite", "duree_h": 1.75})]), 122.5)
         self.assertEqual(total([visite(10, {"type": "bricolage", "duree_h": 3.2})]), 160)
 
-    def test_prorata_sous_le_minimum_ramene_a_95(self):
-        # 1 h 15 d'électricité = 87,50 EUR -> minimum d'intervention 95 EUR déplacement inclus.
+    def test_prorata_electricite_sans_minimum(self):
+        # 1 h 15 : 87,50 EUR, sans minimum électrique.
         d = devis([visite(10, {"type": "electricite", "duree_h": 1.25})])
-        self.assertEqual(d["prix_net_total"], 95)
-        compl = [l for l in d["lignes"] if l["type"] == "minimum_intervention"]
-        self.assertEqual(len(compl), 1)
-        self.assertEqual(compl[0]["montant_net"], 7.5)
+        self.assertEqual(d["prix_net_total"], 87.5)
+        self.assertFalse(any(l["type"] == "minimum_intervention" for l in d["lignes"]))
 
-    def test_panne_heure_supplementaire_entamee(self):
-        # 2 h 01 -> 1 heure supplémentaire entamée = 70 EUR.
+    def test_panne_temps_supplementaire_prorata(self):
+        # 2,01 h : 0,01 h supplémentaire, soit 0,70 EUR.
         d = dm.calculer({"visites": [visite(10, {
             "type": "panne", "quantite": 1, "duree_h": 2.01, "accord_heure_sup": True})]})
-        self.assertEqual(d["prix_net_total"], 205)
-        # 4 h -> 2 heures supplémentaires entamées = 140 EUR.
+        self.assertEqual(d["prix_net_total"], 135.7)
+        # 4 h -> 2 heures supplémentaires au prorata = 140 EUR.
         d = dm.calculer({"visites": [visite(10, {
             "type": "panne", "quantite": 1, "duree_h": 4, "accord_heure_sup": True})]})
         self.assertEqual(d["prix_net_total"], 275)
@@ -261,7 +259,7 @@ class CasNonStandardEtInvalides(unittest.TestCase):
 class MentionsEtDeterminisme(unittest.TestCase):
     def test_mention_tva_obligatoire_et_aucun_ttc(self):
         d = devis([visite(10, {"type": "pose_seule", "quantite": 1})])
-        self.assertEqual(d["mention_tva"], "TVA non applicable — article 293 B du CGI")
+        self.assertEqual(d["mention_tva"], "TVA non applicable — article L. 233-3 du CIBS")
         self.assertEqual(d["tva"], d["mention_tva"])
         texte = dm.rendre_texte(d).lower()
         self.assertNotIn("ttc", texte)

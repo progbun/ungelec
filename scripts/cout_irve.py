@@ -2,7 +2,7 @@
 """Chiffrage de revient IRVE (monophasé 3,7 kW) — entreprise en franchise de TVA.
 
 Micro-entreprise non assujettie : les achats sont des coûts TTC, aucune TVA
-récupérable, aucun taux à ajouter au prix de vente (art. 293 B du CGI).
+récupérable, aucun taux à ajouter au prix de vente (art. L. 233-3 du CIBS).
 
 Taux horaire de référence : 70 €/h (grille tarifs de la station).
 Prix publiques relevés en décembre 2026 chez les distributeurs (TTC).
