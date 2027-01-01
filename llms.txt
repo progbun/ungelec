@@ -47,7 +47,7 @@
 - [Mentions légales](https://ungelec.fr/mentions-legales.html)
 - [Politique de confidentialité](https://ungelec.fr/politique-confidentialite.html)
 
-## Tarifs (prix nets — TVA non applicable — article 293 B du CGI)
+## Tarifs (prix nets — TVA non applicable — article L. 233-3 du CIBS)
 - Devis gratuit. En petit bricolage et multiservices ainsi qu’en assistance informatique à domicile, le minimum d’intervention est de 95 €, déplacement inclus. En électricité, il n’y a pas de minimum d’intervention : seuls les forfaits et taux affichés s’appliquent. Un seul déplacement est compté par visite.
 - Remplacement standard prise ou interrupteur sur point existant, pose seule : 95 € le premier point, puis 55 € par point standard supplémentaire dans la même visite et à la même adresse (hors fournitures). Hors création ou modification de circuit, réparation imprévue ou accès complexe : sur devis.
 - Fourni-posé standard (appareillage Legrand) sur point existant : dès 110 € par point, sans dégressivité.

@@ -14,7 +14,7 @@ Règles VALIDÉES uniquement :
   - électricité 70 EUR / h, bricolage 50 EUR / h, au prorata, sans arrondi à l'heure supérieure
   - recherche de panne : 135 EUR jusqu'à 2 h, puis 70 EUR /h au prorata, après accord
   - devis gratuit
-  - prix nets : « TVA non applicable — article 293 B du CGI » ; ni TTC ni taux de TVA affiché
+  - prix nets : « TVA non applicable — article L. 233-3 du CIBS » ; ni TTC ni taux de TVA affiché
 
 Tout ce qui n'est pas validé reste sur devis (ligne « à confirmer », total partiel) ou bloque le calcul :
 aucun montant n'est inventé ni extrapolé.
@@ -27,9 +27,13 @@ from __future__ import annotations
 from decimal import Decimal, ROUND_HALF_UP
 from datetime import date
 import json
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+from commercial import TARIFS as T, TVA
 
 TVA_TAUX = Decimal("0")
-MENTION_TVA = "TVA non applicable — article 293 B du CGI"
+MENTION_TVA = f"TVA non applicable — {TVA}"
 
 IDENTITE = {
     "nom": "UNGÉLEC — Bunly Ung, entrepreneur individuel",
@@ -43,19 +47,19 @@ IDENTITE = {
 BAREME = {
     "pose_seule": (
         "Remplacement standard d’une prise ou d’un interrupteur sur point existant — pose seule, hors fournitures",
-        Decimal("95.00"),
+        Decimal(str(T["pose_premier_point"])),
         "point",
     ),
     "fourni_posee_standard": (
         "Fourniture et pose d’un appareillage standard (Legrand) sur point existant",
-        Decimal("110.00"),
+        Decimal(str(T["fourni_pose"])),
         "point",
     ),
-    "electricite": ("Main-d’œuvre électricité au temps passé", Decimal("70.00"), "heure"),
-    "bricolage": ("Main-d’œuvre petit bricolage au temps passé", Decimal("50.00"), "heure"),
-    "informatique_domicile": ("Assistance informatique à domicile", Decimal("50.00"), "heure"),
-    "informatique_distance": ("Assistance informatique à distance", Decimal("50.00"), "heure"),
-    "panne": ("Recherche de panne — forfait jusqu’à 2 h", Decimal("135.00"), "forfait"),
+    "electricite": ("Main-d’œuvre électricité au temps passé", Decimal(str(T["electricite_h"])), "heure"),
+    "bricolage": ("Main-d’œuvre petit bricolage au temps passé", Decimal(str(T["bricolage_h"])), "heure"),
+    "informatique_domicile": ("Assistance informatique à domicile", Decimal(str(T["bricolage_h"])), "heure"),
+    "informatique_distance": ("Assistance informatique à distance", Decimal(str(T["bricolage_h"])), "heure"),
+    "panne": ("Recherche de panne — forfait jusqu’à 2 h", Decimal(str(T["panne"])), "forfait"),
 }
 
 # Borne de recharge et prise renforcée (grille validée le 31/12/2026).
@@ -64,40 +68,40 @@ RECHARGE = {
     "recharge_prise_renforcee": (
         "Prise renforcée fournie et posée — 16 A, recharge jusqu’à 3,7 kW, protection "
         "différentielle dédiée et câble jusqu’à 5 m",
-        Decimal("699.00"),
+        Decimal(str(T["prise_renforcee"])),
     ),
     "recharge_pose_seule_borne": (
         "Pose seule — borne réglable fournie par vos soins, livrée réglée et verrouillée "
         "à 16 A (3,7 kW), circuit dimensionné selon la notice et l’installation, protection différentielle dédiée et câble jusqu’à 5 m",
-        Decimal("650.00"),
+        Decimal(str(T["pose_borne"])),
     ),
     "recharge_borne_fournie": (
-        "Borne fournie et posée — borne réglable réglée et verrouillée à 16 A (3,7 kW), "
+        "Borne fournie et posée — borne réglable et verrouillée à 16 A (3,7 kW), "
         "câble jusqu’à 5 m",
         None,
     ),
 }
-RECHARGE_METRES_INCLUS = Decimal("5")
-RECHARGE_PRIX_METRE = Decimal("12.00")
+RECHARGE_METRES_INCLUS = Decimal(str(T["cable_inclus_m"]))
+RECHARGE_PRIX_METRE = Decimal(str(T["cable_borne_m"]))
 CONFORMITE_ISO_15118_20_A_PARTIR_DE = date(2027, 1, 1)
 
-POINT_SUPPLEMENTAIRE = Decimal("55.00")
+POINT_SUPPLEMENTAIRE = Decimal(str(T["pose_point_suivant"]))
 POINT_SUPPLEMENTAIRE_LIBELLE = (
     "Point standard supplémentaire en pose seule — même visite et même adresse"
 )
-HEURE_SUPPLEMENTAIRE_PANNE = Decimal("70.00")
+HEURE_SUPPLEMENTAIRE_PANNE = Decimal(str(T["electricite_h"]))
 HEURE_SUPPLEMENTAIRE_LIBELLE = (
     "Recherche de panne — temps supplémentaire au prorata au-delà de 2 h (après accord)"
 )
 
-MINIMUM_INTERVENTION = Decimal("95.00")
-DUREE_FORFAIT_PANNE = Decimal("2")
+MINIMUM_INTERVENTION = Decimal(str(T["minimum_domicile"]))
+DUREE_FORFAIT_PANNE = Decimal(str(T["panne_heures"]))
 
 # Déplacement routier aller simple depuis Malafretaz : (plafond km inclus, montant).
 DEPLACEMENT = [
-    (Decimal("30"), Decimal("0")),
-    (Decimal("40"), Decimal("25")),
-    (Decimal("50"), Decimal("45")),
+    (Decimal(str(T["distance_gratuite"])), Decimal("0")),
+    (Decimal(str(T["distance_intermediaire"])), Decimal(str(T["deplacement_1"]))),
+    (Decimal(str(T["distance_max"])), Decimal(str(T["deplacement_2"]))),
 ]
 
 # Prestations explicitement hors grille validée : jamais chiffrées, toujours « sur devis ».

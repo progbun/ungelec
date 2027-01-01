@@ -35,6 +35,9 @@ jobs:
       - name: Bloc de redirections a jour
         run: python scripts/gen_redirects.py --check
 
+      - name: Cohérence commerciale
+        run: python scripts/check_commercial.py
+
       - name: Envoi FTP vers OVH
         env:
           OVH_FTP_HOST: ${{ secrets.OVH_FTP_HOST }}
@@ -61,6 +64,9 @@ jobs:
             echo "/$slug -> $out"
             test "$code" = "301"
           done
+
+      - name: Identité des 38 pages déployées
+        run: python scripts/check_commercial.py --live
 
       - name: Resoumission IndexNow
         run: |
