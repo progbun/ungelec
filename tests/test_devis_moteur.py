@@ -270,7 +270,7 @@ class CasNonStandardEtInvalides(unittest.TestCase):
 class MentionsEtDeterminisme(unittest.TestCase):
     def test_mention_tva_obligatoire_et_aucun_ttc(self):
         d = devis([visite(10, {"type": "pose_seule", "quantite": 1})])
-        self.assertEqual(d["mention_tva"], "TVA non applicable — article L. 233-3 du CIBS")
+        self.assertEqual(d["mention_tva"], "TVA non applicable — article 293 B du CGI")
         self.assertEqual(d["tva"], d["mention_tva"])
         texte = dm.rendre_texte(d).lower()
         self.assertNotIn("ttc", texte)

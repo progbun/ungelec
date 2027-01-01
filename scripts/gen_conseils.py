@@ -99,10 +99,10 @@ GUIDES = [
     },
     {
         "fichier": "conseil-budget-borne-recharge.html",
-        "titre": "Budget d'une borne de recharge : aides 2027",
+        "titre": "Borne de recharge : budget et aides",
         "nav": "Budget borne de recharge",
         "h1": "Budget d'une borne de recharge à domicile : ce qui reste à votre charge",
-        "resume": "Postes de dépense, crédit d'impôt supprimé depuis 2026, prime "
+        "resume": "Postes de dépense, crédit d'impôt supprimé pour les dépenses 2026, prime "
                   "Advenir en immeuble collectif et montants de départ publiés.",
     },
 ]
@@ -208,7 +208,7 @@ MAIN_PRIX = f"""
 <li>la somme globale à payer hors taxes et toutes taxes comprises, avec le taux de TVA&nbsp;;</li>
 <li>la durée de validité de l’offre et l’indication du caractère payant ou gratuit du devis.</li>
 </ul>
-<p class="note">Franchise en base de TVA&nbsp;: un professionnel qui en relève porte la mention «&nbsp;TVA non applicable, article L. 233-3 du CIBS&nbsp;». Aucune TVA ne s’ajoute alors au montant. C’est le cas d’UNGÉLEC&nbsp;: les montants publiés sont des prix nets, montant final à payer.</p>
+<p class="note">Franchise en base de TVA&nbsp;: un professionnel qui en relève porte la mention «&nbsp;TVA non applicable, article 293 B du CGI&nbsp;». Aucune TVA ne s’ajoute alors au montant. C’est le cas d’UNGÉLEC&nbsp;: les montants publiés sont des prix nets, montant final à payer.</p>
 <h2>Comparer quatre postes suffit souvent</h2>
 <ol class="list">
 <li><strong>Le déplacement.</strong> Est-il compté une seule fois par visite, ou à chaque passage&nbsp;? Quel est le montant au-delà de la zone incluse&nbsp;?</li>
@@ -328,15 +328,15 @@ MAIN_BORNE = f"""
 <li><strong>L’abonnement&nbsp;:</strong> à vérifier auprès de votre fournisseur d’électricité. Une borne capable de délester la recharge permet parfois de rester sur la puissance souscrite.</li>
 <li><strong>La main-d’œuvre&nbsp;:</strong> pose, passage de gaine, perçage et essais.</li>
 </ul>
-<h2>Aides&nbsp;: ce qui s’applique en 2027</h2>
-<p><strong>Crédit d’impôt borne de recharge.</strong> La fiche Service-Public F35578, vérifiée le 15 avril 2026, indique que le crédit d’impôt est supprimé pour les dépenses payées à partir du 1er janvier 2026. Pour les dépenses payées en 2025, il était égal à 75&nbsp;% du montant, limité à 500&nbsp;€ par système de charge pilotable, dans la limite d’un système par logement pour une personne seule et deux pour un couple soumis à imposition commune. Autrement dit&nbsp;: pour une installation payée en 2027, ne l’inscrivez pas en déduction dans votre budget.</p>
-<p><strong>Prime Advenir.</strong> Des aides existent pour les immeubles collectifs ; consultez les conditions et montants applicables sur le site Advenir. La copropriété reste hors périmètre UNGÉLEC.</p>
+<h2>Aides&nbsp;: ce qui s’applique en 2026</h2>
+<p><strong>Crédit d’impôt borne de recharge.</strong> La fiche Service-Public F35578, vérifiée le 15 avril 2026, indique que le crédit d’impôt est supprimé pour les dépenses payées à partir du 1er janvier 2026. Pour les dépenses payées en 2025, il était égal à 75&nbsp;% du montant, limité à 500&nbsp;€ par système de charge pilotable, dans la limite d’un système par logement pour une personne seule et deux pour un couple soumis à imposition commune. Autrement dit&nbsp;: pour une installation payée en 2026, ne l’inscrivez pas en déduction dans votre budget.</p>
+<p><strong>Prime Advenir.</strong> Le programme Advenir cible les immeubles collectifs, les entreprises, les parkings ouverts au public et la voirie&nbsp;; les montants publiés le 21 décembre 2026 sur la page «&nbsp;Immeuble collectif&nbsp;» sont de 50&nbsp;% du coût HT, avec un plafond de 1&nbsp;000&nbsp;€ par point de recharge en solution individuelle et de 1&nbsp;660&nbsp;€ par point en solution partagée, et une prime à partir de 12&nbsp;500&nbsp;€ par copropriété pour une infrastructure collective. Ces primes ne concernent pas la maison individuelle et supposent un dossier monté par le demandeur éligible.</p>
 <p><strong>Aides locales.</strong> Certaines communes ou intercommunalités proposent leurs propres aides&nbsp;: vérifiez auprès de la mairie ou de votre intercommunalité avant de signer le devis.</p>
 <h2>Les montants de départ publiés par UNGÉLEC</h2>
-<p>Sur la page <a href="recharge-electrique.html">Recharge de véhicule électrique à domicile</a>, les montants de départ sont publiés&nbsp;: prise renforcée fournie et posée, protection différentielle dédiée et câble de liaison jusqu’à 5&nbsp;m compris, à partir de 699&nbsp;€, pose seule d’une borne que vous fournissez à partir de 650&nbsp;€, borne fournie et posée sur devis après visite technique. Pour une borne, 12 € par mètre supplémentaire en cheminement simple ; pour une prise renforcée ou les travaux complexes, supplément sur devis. Le déplacement est offert jusqu’à 30&nbsp;km par la route et les prix sont nets, TVA non applicable (article L. 233-3 du CIBS).</p>
+<p>Sur la page <a href="recharge-electrique.html">Recharge de véhicule électrique à domicile</a>, les montants de départ sont publiés&nbsp;: prise renforcée fournie et posée, protection différentielle dédiée et câble de liaison jusqu’à 5&nbsp;m compris, à partir de 699&nbsp;€, pose seule d’un appareil que vous fournissez à partir de 650&nbsp;€, borne fournie et posée sur devis après visite technique. Un tableau à reprendre ou un tracé long est chiffré sur devis après une visite gratuite. Le déplacement est offert jusqu’à 30&nbsp;km par la route et les prix sont nets, TVA non applicable (article 293&nbsp;B du CGI).</p>
 <h2>Trois questions avant de choisir</h2>
 <ul class="list">
-<li><strong>Quelle puissance votre véhicule accepte-t-il&nbsp;?</strong> En monophasé, 3,7&nbsp;kW couvre la plupart des trajets quotidiens&nbsp;; au-delà de 3,7&nbsp;kW, l’installation change de nature et UNGÉLEC n’intervient pas.</li>
+<li><strong>Quelle puissance votre véhicule accepte-t-il&nbsp;?</strong> En monophasé, 3,7&nbsp;kW couvre la plupart des trajets quotidiens&nbsp;; les projets dépassant le périmètre réglementaire de l’offre ne sont pas proposés.</li>
 <li><strong>Quelles sont les qualifications de l’installateur&nbsp;?</strong> Demandez les références de qualification ou habilitation pour la recharge de véhicules électriques et son assurance.</li>
 <li><strong>Le devis détaille-t-il tout&nbsp;?</strong> Matériel, protections, longueur de câble, main-d’œuvre, déplacement&nbsp;: c’est ce que prévoit la réglementation sur le devis pour ce type de prestation (fiche F2533).</li>
 </ul>
@@ -394,7 +394,7 @@ DESCS = {
     "conseil-prix-electricien-ain.html": "Déplacement, main-d'œuvre, fournitures, validité : ce qu'un devis d'électricien dans l'Ain doit indiquer et les questions à poser avant de signer.",
     "conseil-fourreau-bouche-fibre.html": "Fourreau bouché après un échec de raccordement fibre : attestation d'échec, responsabilité des infrastructures privées, aide de l'État jusqu'au 31 janvier 2027.",
     "conseil-mise-aux-normes-electrique.html": "Mise aux normes électrique d'un logement ancien : diagnostic électricité obligatoire à la vente et à la location après 15 ans, validité et points contrôlés.",
-    "conseil-budget-borne-recharge.html": "Budget d'une borne de recharge à domicile : postes de dépense, crédit d'impôt supprimé depuis 2026, prime Advenir en immeuble collectif.",
+    "conseil-budget-borne-recharge.html": "Budget d'une borne de recharge à domicile : postes de dépense, crédit d'impôt supprimé pour les dépenses 2026, prime Advenir en immeuble collectif.",
 }
 
 MAINS = {

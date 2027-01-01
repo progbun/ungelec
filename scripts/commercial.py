@@ -11,6 +11,6 @@ TARIFS = {
     "distance_intermediaire": 40, "distance_max": 50,
     "deplacement_1": 25, "deplacement_2": 45,
 }
-TVA = "article L. 233-3 du CIBS"
+TVA = "article 293 B du CGI"
 CIRCUIT_BORNE = ("Circuit de borne préparé pour une évolution à 32 A, avec protection 40 A "
     "et différentiel dédié si la notice et l’installation le permettent ; borne verrouillée à 16 A (3,7 kW).")
