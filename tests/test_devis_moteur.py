@@ -277,10 +277,11 @@ class MentionsEtDeterminisme(unittest.TestCase):
 class RechargeBorne16A(unittest.TestCase):
     """Grille recharge : prise renforcée 699 EUR, pose seule borne 16 A 650 EUR, 12 EUR/m au-delà de 5 m."""
 
-    OK = {"maison_individuelle": True, "monophase": True}
+    OK = {"maison_individuelle": True, "monophase": True, "cheminement_simple": True,
+          "eligibilite_reglementaire_confirmee": True, "puissance_nominale_kw": 3.7}
 
     def _devis(self, presta, date="2026-12-31"):
-        return dm.calculer({"date": date, "visites": [visite(10, presta)]})
+        return dm.calculer({"date": date, "date_pose": date, "visites": [visite(10, presta)]})
 
     def test_prise_renforcee_5m(self):
         d = self._devis({"type": "recharge_prise_renforcee", "longueur_m": 5, **self.OK})
@@ -338,6 +339,38 @@ class RechargeBorne16A(unittest.TestCase):
         self.assertTrue(d["prix_net_total_partiel"])
         # La veille, la même prestation passe sans justification.
         self.assertTrue(self._devis(presta, date="2026-12-31")["prix_net_total_partiel"])
+
+    def test_borne_sans_date_pose_exige_iso(self):
+        presta = {"type": "recharge_pose_seule_borne", "longueur_m": 5,
+                  "verrouillage_16a": "cle", "detection_6ma_dc": True, **self.OK}
+        with self.assertRaises(dm.BlocageDevis) as cm:
+            dm.calculer({"date": "2026-12-31", "visites": [visite(10, presta)]})
+        self.assertEqual(cm.exception.code, "conformite_iso_a_prouver")
+
+    def test_puissance_nominale_superieure_refusee(self):
+        presta = {"type": "recharge_pose_seule_borne", "longueur_m": 5,
+                  "verrouillage_16a": "cle", "detection_6ma_dc": True, **self.OK}
+        presta["puissance_nominale_kw"] = 7.4
+        with self.assertRaises(dm.BlocageDevis) as cm:
+            self._devis(presta)
+        self.assertEqual(cm.exception.code, "puissance_borne_hors_perimetre")
+
+    def test_recharge_cheminement_complexe_sur_devis(self):
+        presta = {"type": "recharge_pose_seule_borne", "longueur_m": 8,
+                  "verrouillage_16a": "cle", "detection_6ma_dc": True, **self.OK}
+        presta["cheminement_simple"] = False
+        d = self._devis(presta)
+        self.assertTrue(d["prix_net_total_partiel"])
+        self.assertEqual(d["prix_net_total"], 0)
+
+    def test_eligibilite_documentee_requise(self):
+        presta = {"type": "recharge_pose_seule_borne", "longueur_m": 5,
+                  "verrouillage_16a": "cle", "detection_6ma_dc": True, **self.OK}
+        presta["eligibilite_reglementaire_confirmee"] = False
+        with self.assertRaises(dm.BlocageDevis) as cm:
+            self._devis(presta)
+        self.assertEqual(cm.exception.code, "eligibilite_irve_a_confirmer")
+
 
 
 if __name__ == "__main__":

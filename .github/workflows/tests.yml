@@ -39,6 +39,12 @@ jobs:
       - name: Recette du validateur de demandes de devis
         run: python -m unittest discover -s tests -p "test_*.py" -v
 
+      - name: Référentiel tarifaire et doublons
+        run: |
+          python tools/check_prices.py
+          python scripts/gen_sync_content.py --check
+          node tests/test-lead-status.cjs
+
       - name: Tests Playwright (SEO, accessibilité)
         run: npx playwright test
 
