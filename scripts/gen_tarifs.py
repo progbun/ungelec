@@ -149,11 +149,11 @@ FAQ = [
     ),
     (
         "Plusieurs prises ou interrupteurs à remplacer lors de la même visite ?",
-        "Le premier point standard est à 95 € en pose seule, hors fournitures. Chaque point standard supplémentaire, dans la même visite et à la même adresse, est à 55 €. Hors création ou modification de circuit, réparation imprévue ou accès complexe : sur devis. Le fourni-posé standard reste dès 110 € par point, sans dégressivité.",
+        "Le premier point standard est à 95 € en pose seule, hors fournitures. Chaque point standard supplémentaire, dans la même visite et à la même adresse, est à 55 €. Hors création ou modification de circuit, réparation imprévue ou accès complexe : sur devis. Le fourni-posé standard est proposé dès 110 € par point, sans dégressivité.",
     ),
     (
         "Comment est facturé le déplacement ?",
-        "Il est offert jusqu’à 30 km par la route en aller simple depuis Malafretaz. Bourg-en-Bresse se situe à environ 16 km. Pour Mâcon, la gratuité dépend de l’adresse réelle (environ 27 km jusqu’au centre) : elle est confirmée sur la carte, zone détaillée sur la page Zone. De plus de 30 à 40 km, le déplacement est de 25 € ; de plus de 40 à 50 km, de 45 € ; au-delà de 50 km, il est chiffré sur devis. Un seul déplacement est compté par visite. En petit bricolage et multiservices, le minimum d’intervention de 95 € le comprend ; en électricité, il n’y a pas de minimum.",
+        "Il est offert jusqu’à 30 km par la route en aller simple depuis Malafretaz. Bourg-en-Bresse se situe à environ 16 km. Pour Mâcon, la gratuité dépend de l’adresse réelle (environ 30 km jusqu’au centre) : elle est confirmée sur la carte, zone détaillée sur la page Zone. De plus de 30 à 40 km, le déplacement est de 25 € ; de plus de 40 à 50 km, de 45 € ; au-delà de 50 km, il est chiffré sur devis. Un seul déplacement est compté par visite. En petit bricolage et multiservices, le minimum d’intervention de 95 € le comprend ; en électricité, il n’y a pas de minimum.",
     ),
     (
         "Comment est facturé le temps passé ?",
