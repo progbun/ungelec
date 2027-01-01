@@ -14,6 +14,17 @@ VALUES = {"tva": TVA, "circuit": CIRCUIT_BORNE,
 MARK = re.compile(r"<!-- commercial:(\w+) -->(.*?)<!-- /commercial:\1 -->", re.S)
 def render(s):
     return MARK.sub(lambda m: f"<!-- commercial:{m[1]} -->{VALUES[m[1]]}<!-- /commercial:{m[1]} -->",s)
+def mark(s):
+    """Marque les fragments des générateurs avant leur enregistrement."""
+    body=s.find("<body")
+    if body<0: return s
+    prefix,tail=s[:body],s[body:]
+    chunks=re.split(r'(<script\b[^>]*>.*?</script>|<style\b[^>]*>.*?</style>|<!--.*?-->|<[^>]+>)',tail,flags=re.S|re.I)
+    for i in range(0,len(chunks),2):
+        for key,val in VALUES.items():
+            chunks[i]=chunks[i].replace(val,f"<!-- commercial:{key} -->{val}<!-- /commercial:{key} -->")
+    return prefix+"".join(chunks)
+
 def paths():
     return sorted(ROOT.glob("*.html")) + [ROOT/"carte/index.html"]
 def main():

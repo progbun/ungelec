@@ -13,6 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from gen_layout import HEADER_SECONDAIRE, header_pour
 from partials import MAIL, TEL, TEL_AFFICHE, WHATSAPP, shell
 from jsonld_business import business
+from sync_commercial import mark
 
 ROOT = Path(__file__).resolve().parent.parent
 BASE = "https://ungelec.fr/"
@@ -33,8 +34,8 @@ CATEGORIES = [
         ("Prise renforcée fournie et posée&nbsp;— 16&nbsp;A, recharge jusqu’à 3,7&nbsp;kW, protection différentielle dédiée (NF C 15-100-7-722) et câble de liaison jusqu’à 5&nbsp;m compris, tableau accessible et tracé simple. Au-delà de 5&nbsp;m ou reprise du tableau&nbsp;: devis gratuit avant accord", "dès 699&nbsp;€"),
         ("Pose seule — borne réglable fournie par vos soins, livrée réglée et verrouillée à 16&nbsp;A (3,7&nbsp;kW), circuit et protections adaptés, câble jusqu’à 5&nbsp;m compris. Au-delà de 5&nbsp;m&nbsp;: 12&nbsp;€ par mètre en cheminement simple. Reprise du tableau, tranchée, différentiel type&nbsp;B&nbsp;: sur devis", "dès 650&nbsp;€"),
         ("Borne fournie et posée — borne réglable et verrouillée à 16&nbsp;A (3,7&nbsp;kW), protections NF C 15-100-7-722 et câble jusqu’à 5&nbsp;m compris, puis 12&nbsp;€ par mètre. Prix selon le modèle, après visite technique et devis gratuit", "Sur devis"),
-    ], '<p class="note">Déplacement offert jusqu’à 30&nbsp;km. Prix nets, TVA non applicable — article 293&nbsp;B du CGI. <a href="recharge-electrique.html">Temps de charge et périmètre détaillé</a>. <a href="recharge-electrique.html#reglementation-2027">Nouvelles exigences de recharge au 1er janvier 2027</a>.</p>'
-    '<p class="note">Circuit de borne préparé pour une évolution à 32 A, avec protection 40 A et différentiel dédié si la notice et l’installation le permettent ; borne verrouillée à 16 A (3,7 kW). <strong>Normes :</strong> installation selon NF C 15-100-7-722. Depuis le 1er janvier 2027, les nouveaux points de recharge privés ou rénovés en mode 3 doivent respecter EN ISO 15118-20:2022 (règlement délégué UE 2025/656). La puissance totale ne dépasse pas 3,7 kW ; Une borne nominale de 7,4 kW peut être étudiée uniquement si le fabricant documente un verrouillage à 16 A (3,7 kW) conforme aux exigences applicables. Aucun passage à 7,4 kW n’est compris. Une borne déjà posée reste utilisable ; une prise renforcée n’est pas concernée par cette exigence de communication. Le matériel proposé est choisi conforme à la date de la pose.</p>'),
+    ], '<p class="note">Déplacement offert jusqu’à 30&nbsp;km. Prix nets, TVA non applicable — article L. 233-3 du CIBS. <a href="recharge-electrique.html">Temps de charge et périmètre détaillé</a>. <a href="recharge-electrique.html#reglementation-2027">Nouvelles exigences de recharge au 1er janvier 2027</a>.</p>'
+    '<p class="note">Circuit de borne préparé pour une évolution à 32 A, avec protection 40 A et différentiel dédié si la notice et l’installation le permettent ; borne verrouillée à 16 A (3,7 kW). <strong>Normes :</strong> installation selon NF C 15-100-7-722. Depuis le 1er janvier 2027, les nouveaux points de recharge privés ou rénovés en mode 3 doivent respecter EN ISO 15118-20:2022 (règlement délégué UE 2025/656). La puissance totale ne dépasse pas 3,7 kW. Une borne nominale de 7,4 kW peut être étudiée uniquement si le fabricant documente un verrouillage à 16 A (3,7 kW) conforme aux exigences réglementaires applicables. Aucun passage à 7,4 kW n’est compris. Une borne déjà posée reste utilisable ; une prise renforcée n’est pas concernée par cette exigence de communication. Le matériel proposé est choisi conforme à la date de la pose.</p>'),
     ("tarifs-domotique", "Domotique et maison connectée", [
         ("Ampoules, prises, capteurs, scénarios et applications associés", "Sur devis"),
         ("Intégration multi-équipements ou reprise complète après changement de box", "Sur devis"),
@@ -328,6 +329,7 @@ def main() -> None:
     # l'ancre active « Tarifs » du header commun porte aria-current="page".
     # Sans cela, rejouer ce générateur supprimait l'attribut et cassait l'idempotence.
     html = html.replace(HEADER_SECONDAIRE, header_pour("tarifs.html"))
+    html = mark(html)
     (ROOT / "tarifs.html").write_text(html, encoding="utf-8", newline="\r\n")
     print(f"tarifs.html : {len(html)} caractères")
 
