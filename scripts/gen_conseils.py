@@ -99,7 +99,7 @@ GUIDES = [
     },
     {
         "fichier": "conseil-budget-borne-recharge.html",
-        "titre": "Budget d'une borne de recharge : aides 2026",
+        "titre": "Borne de recharge : budget et aides",
         "nav": "Budget borne de recharge",
         "h1": "Budget d'une borne de recharge à domicile : ce qui reste à votre charge",
         "resume": "Postes de dépense, crédit d'impôt supprimé pour les dépenses 2026, prime "
@@ -208,7 +208,7 @@ MAIN_PRIX = f"""
 <li>la somme globale à payer hors taxes et toutes taxes comprises, avec le taux de TVA&nbsp;;</li>
 <li>la durée de validité de l’offre et l’indication du caractère payant ou gratuit du devis.</li>
 </ul>
-<p class="note">Franchise en base de TVA&nbsp;: un professionnel qui en relève porte la mention «&nbsp;TVA non applicable, article 293 B du CGI&nbsp;». Aucune TVA ne s’ajoute alors au montant. C’est le cas d’UNGÉLEC&nbsp;: les montants publiés sont des prix nets, montant final à payer.</p>
+<p class="note">Franchise en base de TVA&nbsp;: un professionnel qui en relève porte la mention «&nbsp;TVA non applicable, art. L. 233-3 du CIBS&nbsp;». Aucune TVA ne s’ajoute alors au montant. C’est le cas d’UNGÉLEC&nbsp;: les montants publiés sont des prix nets, montant final à payer.</p>
 <h2>Comparer quatre postes suffit souvent</h2>
 <ol class="list">
 <li><strong>Le déplacement.</strong> Est-il compté une seule fois par visite, ou à chaque passage&nbsp;? Quel est le montant au-delà de la zone incluse&nbsp;?</li>
@@ -336,7 +336,7 @@ MAIN_BORNE = f"""
 <p>Sur la page <a href="recharge-electrique.html">Recharge de véhicule électrique à domicile</a>, les montants de départ sont publiés&nbsp;: prise renforcée fournie et posée, protection différentielle dédiée et câble de liaison jusqu’à 5&nbsp;m compris, à partir de 699&nbsp;€, pose seule d’un appareil que vous fournissez à partir de 650&nbsp;€, borne fournie et posée sur devis après visite technique. Un tableau à reprendre ou un tracé long est chiffré sur devis après une visite gratuite. Le déplacement est offert jusqu’à 30&nbsp;km par la route et les prix sont nets, TVA non applicable (article 293&nbsp;B du CGI).</p>
 <h2>Trois questions avant de choisir</h2>
 <ul class="list">
-<li><strong>Quelle puissance votre véhicule accepte-t-il&nbsp;?</strong> En monophasé, 3,7&nbsp;kW couvre la plupart des trajets quotidiens&nbsp;; au-delà de 3,7&nbsp;kW, l’installation change de nature et UNGÉLEC n’intervient pas.</li>
+<li><strong>Quelle puissance votre véhicule accepte-t-il&nbsp;?</strong> En monophasé, 3,7&nbsp;kW couvre la plupart des trajets quotidiens&nbsp;; les projets dépassant le périmètre réglementaire de l’offre ne sont pas proposés.</li>
 <li><strong>Quelles sont les qualifications de l’installateur&nbsp;?</strong> Demandez les références de qualification ou habilitation pour la recharge de véhicules électriques et son assurance.</li>
 <li><strong>Le devis détaille-t-il tout&nbsp;?</strong> Matériel, protections, longueur de câble, main-d’œuvre, déplacement&nbsp;: c’est ce que prévoit la réglementation sur le devis pour ce type de prestation (fiche F2533).</li>
 </ul>
