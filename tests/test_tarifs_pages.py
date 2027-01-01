@@ -122,11 +122,26 @@ class GrilleDansLesPages(unittest.TestCase):
         self.assertIn("Plus de 40 km et jusqu’à 50 km", t)
         self.assertIn("Au-delà de 50 km", t)
 
-    def test_panne_heure_supplementaire_entamee(self):
-        self.assertIn("heure supplémentaire entamée", texte("tarifs.html"))
-        self.assertIn("heure supplémentaire entamée", texte("index.html"))
-        self.assertIn("heure supplémentaire entamée", texte("depannage-electrique.html"))
-        self.assertIn("heure supplémentaire entamée", texte("faq.html"))
+    def test_informatique_tarification_confirmee(self):
+        for nom in ("index.html", "tarifs.html", "assistance-informatique.html", "services.html"):
+            t = texte(nom).lower()
+            self.assertRegex(t, r"50\s*€\s*/\s*h", nom)
+            self.assertIn("sans minimum", t, nom)
+            self.assertIn("95 €", t, nom)
+
+    def test_irve_borne_nominale_conditionnelle(self):
+        for nom in ("index.html", "tarifs.html", "recharge-electrique.html"):
+            t = texte(nom).lower()
+            self.assertIn("7,4 kw", t, nom)
+            self.assertIn("3,7 kw", t, nom)
+            self.assertIn("verrouill", t, nom)
+            self.assertIn("réglementaire", t, nom)
+
+    def test_panne_heure_supplementaire_prorata(self):
+        self.assertIn("au prorata", texte("tarifs.html"))
+        self.assertIn("au prorata", texte("index.html"))
+        self.assertIn("au prorata", texte("depannage-electrique.html"))
+        self.assertIn("au prorata", texte("faq.html"))
 
     def test_taux_horaires_inchanges(self):
         self.assertIn("70 € / h", texte("tarifs.html"))
