@@ -89,8 +89,18 @@ class RecetteHorairesEtPanne(unittest.TestCase):
     def test_panne_2h30_a_10_km(self):
         d = dm.calculer({"visites": [visite(10, {
             "type": "panne", "quantite": 1, "duree_h": 2.5, "accord_heure_sup": True})]})
-        self.assertEqual(d["prix_net_total"], 205)
+        self.assertEqual(d["prix_net_total"], 170)
         self.assertFalse(d["prix_net_total_partiel"])
+
+    def test_informatique_domicile_minimum_et_deplacement(self):
+        for km in (10, 35, 45):
+            self.assertEqual(total([visite(km, {"type": "informatique_domicile", "duree_h": 1})]), 95)
+        self.assertEqual(total([visite(35, {"type": "informatique_domicile", "duree_h": 2})]), 125)
+
+    def test_informatique_distance_sans_minimum_ni_deplacement(self):
+        d = devis([{"prestations": [{"type": "informatique_distance", "duree_h": 0.5}]}])
+        self.assertEqual(d["prix_net_total"], 25)
+        self.assertFalse([l for l in d["lignes"] if l["type"] in ("deplacement", "minimum_intervention")])
 
     def test_panne_jusqua_2h_plus_pose_a_35_km(self):
         self.assertEqual(total([visite(35,
@@ -105,19 +115,18 @@ class RecetteHorairesEtPanne(unittest.TestCase):
         self.assertEqual(total([visite(10, {"type": "electricite", "duree_h": 1.75})]), 122.5)
         self.assertEqual(total([visite(10, {"type": "bricolage", "duree_h": 3.2})]), 160)
 
-    def test_prorata_sous_le_minimum_ramene_a_95(self):
-        # 1 h 15 d'électricité = 87,50 EUR -> minimum d'intervention 95 EUR déplacement inclus.
+    def test_prorata_electricite_sans_minimum(self):
+        # 1 h 15 d’électricité = 87,50 EUR, sans minimum.
         d = devis([visite(10, {"type": "electricite", "duree_h": 1.25})])
-        self.assertEqual(d["prix_net_total"], 95)
+        self.assertEqual(d["prix_net_total"], 87.5)
         compl = [l for l in d["lignes"] if l["type"] == "minimum_intervention"]
-        self.assertEqual(len(compl), 1)
-        self.assertEqual(compl[0]["montant_net"], 7.5)
+        self.assertEqual(len(compl), 0)
 
-    def test_panne_heure_supplementaire_entamee(self):
-        # 2 h 01 -> 1 heure supplémentaire entamée = 70 EUR.
+    def test_panne_heure_supplementaire_prorata(self):
+        # 2,01 h -> 0,01 h supplémentaire = 0,70 EUR.
         d = dm.calculer({"visites": [visite(10, {
             "type": "panne", "quantite": 1, "duree_h": 2.01, "accord_heure_sup": True})]})
-        self.assertEqual(d["prix_net_total"], 205)
+        self.assertEqual(d["prix_net_total"], 135.7)
         # 4 h -> 2 heures supplémentaires entamées = 140 EUR.
         d = dm.calculer({"visites": [visite(10, {
             "type": "panne", "quantite": 1, "duree_h": 4, "accord_heure_sup": True})]})
@@ -279,7 +288,7 @@ class MentionsEtDeterminisme(unittest.TestCase):
 class RechargeBorne16A(unittest.TestCase):
     """Grille recharge : prise renforcée 699 EUR, pose seule borne 16 A 650 EUR, 12 EUR/m au-delà de 5 m."""
 
-    OK = {"maison_individuelle": True, "monophase": True}
+    OK = {"maison_individuelle": True, "monophase": True, "puissance_nominale_kw": 3.7, "eligibilite_reglementaire_confirmee": True}
 
     def _devis(self, presta, date="2026-12-31"):
         return dm.calculer({"date": date, "visites": [visite(10, presta)]})
@@ -322,6 +331,18 @@ class RechargeBorne16A(unittest.TestCase):
             with self.subTest(champ=champ):
                 with self.assertRaises(dm.BlocageDevis):
                     self._devis(base)
+
+    def test_borne_74_conditionnelle(self):
+        base = {"type": "recharge_pose_seule_borne", "longueur_m": 5,
+                "verrouillage_16a": "outil", "detection_6ma_dc": True, **self.OK,
+                "puissance_nominale_kw": 7.4}
+        with self.assertRaises(dm.BlocageDevis) as cm:
+            self._devis(base)
+        self.assertEqual(cm.exception.code, "bridage_a_confirmer")
+        self.assertEqual(self._devis(dict(base, bridage_constructeur_documente=True))["prix_net_total"], 650)
+        for kwargs in ({"puissance_nominale_kw": 11}, {"eligibilite_reglementaire_confirmee": False}):
+            with self.assertRaises(dm.BlocageDevis):
+                self._devis(dict(base, **kwargs))
 
     def test_longueur_absente_ou_fractionnaire_bloque(self):
         for valeur, code in ((None, "longueur_manquante"), (5.5, "longueur_invalide")):

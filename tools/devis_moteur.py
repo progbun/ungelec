@@ -8,11 +8,11 @@ Règles VALIDÉES uniquement :
     (hors création/modification de circuit, réparation imprévue ou accès complexe : sur devis)
   - fourni-posé standard (appareillage Legrand) sur point existant ................................. dès 110 EUR / point,
     AUCUNE dégressivité fourni-posé validée : le prix unitaire ne baisse jamais avec la quantité
-  - minimum d'intervention 95 EUR, déplacement inclus ; un seul déplacement par visite
+  - minimum 95 EUR uniquement en bricolage et informatique à domicile, déplacement inclus ; un seul déplacement par visite
   - déplacement routier aller simple depuis Malafretaz :
       <= 30 km : offert | > 30 et <= 40 km : 25 EUR | > 40 et <= 50 km : 45 EUR | > 50 km : sur devis (non chiffré)
   - électricité 70 EUR / h, bricolage 50 EUR / h, au prorata, sans arrondi à l'heure supérieure
-  - recherche de panne : 135 EUR jusqu'à 2 h, puis 70 EUR par heure supplémentaire entamée, après accord
+  - recherche de panne : 135 EUR jusqu'à 2 h, puis 70 EUR /h au prorata, après accord
   - devis gratuit
   - prix nets : « TVA non applicable — article 293 B du CGI » ; ni TTC ni taux de TVA affiché
 
@@ -53,6 +53,8 @@ BAREME = {
     ),
     "electricite": ("Main-d’œuvre électricité au temps passé", Decimal("70.00"), "heure"),
     "bricolage": ("Main-d’œuvre petit bricolage au temps passé", Decimal("50.00"), "heure"),
+    "informatique_domicile": ("Assistance informatique à domicile", Decimal("50.00"), "heure"),
+    "informatique_distance": ("Assistance informatique à distance", Decimal("50.00"), "heure"),
     "panne": ("Recherche de panne — forfait jusqu’à 2 h", Decimal("135.00"), "forfait"),
 }
 
@@ -66,7 +68,7 @@ RECHARGE = {
     ),
     "recharge_pose_seule_borne": (
         "Pose seule — borne réglable fournie par vos soins, livrée réglée et verrouillée "
-        "à 16 A (3,7 kW), circuit prévu pour 32 A, protection différentielle dédiée et câble jusqu’à 5 m",
+        "à 16 A (3,7 kW), circuit dimensionné selon la notice et l’installation, protection différentielle dédiée et câble jusqu’à 5 m",
         Decimal("650.00"),
     ),
     "recharge_borne_fournie": (
@@ -85,7 +87,7 @@ POINT_SUPPLEMENTAIRE_LIBELLE = (
 )
 HEURE_SUPPLEMENTAIRE_PANNE = Decimal("70.00")
 HEURE_SUPPLEMENTAIRE_LIBELLE = (
-    "Recherche de panne — heure supplémentaire entamée au-delà de 2 h (après accord)"
+    "Recherche de panne — temps supplémentaire au prorata au-delà de 2 h (après accord)"
 )
 
 MINIMUM_INTERVENTION = Decimal("95.00")
@@ -275,6 +277,15 @@ def _verifier_conditions_recharge(p, i, typ):
             {"ligne": i, "type": typ},
         )
     if typ in ("recharge_pose_seule_borne", "recharge_borne_fournie"):
+        if p.get("puissance_nominale_kw") is None:
+            raise BlocageDevis("puissance_nominale_manquante", "Puissance nominale de la borne à confirmer.")
+        puissance = _d(p["puissance_nominale_kw"])
+        if puissance not in (Decimal("3.7"), Decimal("7.4")):
+            raise BlocageDevis("hors_perimetre_recharge", "Seules les bornes nominales de 3,7 ou 7,4 kW sont étudiées.")
+        if p.get("eligibilite_reglementaire_confirmee") is not True:
+            raise BlocageDevis("eligibilite_a_confirmer", "Éligibilité réglementaire et puissance totale de l’infrastructure à vérifier avant devis.")
+        if puissance == Decimal("7.4") and p.get("bridage_constructeur_documente") is not True:
+            raise BlocageDevis("bridage_a_confirmer", "Limitation verrouillée à 3,7 kW à documenter selon la notice constructeur.")
         if p.get("verrouillage_16a") not in ("cle", "outil"):
             raise BlocageDevis(
                 "verrouillage_a_confirmer",
@@ -361,7 +372,13 @@ def calculer_visite(visite, index=1):
             "prestations_manquantes", f"Visite {index} : aucune ligne de prestation fournie.",
             {"visite": index},
         )
-    if visite.get("distance_km") is None:
+    types = {p.get("type") for p in prestations if isinstance(p, dict)}
+    distant = "informatique_distance" in types
+    if distant and types != {"informatique_distance"}:
+        raise BlocageDevis("visite_mixte_distance", "L’assistance à distance doit être une visite distincte.")
+    if distant and visite.get("distance_km") is not None and _d(visite["distance_km"]) != 0:
+        raise BlocageDevis("distance_invalide", "Aucun déplacement pour une assistance à distance.")
+    if not distant and visite.get("distance_km") is None:
         raise BlocageDevis(
             "distance_manquante",
             f"Visite {index} : distance (km) non fournie, déplacement non chiffrable.",
@@ -406,7 +423,7 @@ def calculer_visite(visite, index=1):
             ))
             continue
 
-        if typ in ("electricite", "bricolage"):
+        if typ in ("electricite", "bricolage", "informatique_domicile", "informatique_distance"):
             duree = _duree_heures(p, i, typ)
             _libelle, pu, unite = BAREME[typ]
             lignes.append(_ligne_prix(
@@ -426,11 +443,11 @@ def calculer_visite(visite, index=1):
             _libelle, pu, unite = BAREME[typ]
             lignes.append(_ligne_prix(BAREME[typ][0], typ, 1, unite, pu))
             if duree > DUREE_FORFAIT_PANNE:
-                heures_sup = (duree - DUREE_FORFAIT_PANNE).to_integral_value(rounding="ROUND_CEILING")
+                heures_sup = duree - DUREE_FORFAIT_PANNE
                 if p.get("accord_heure_sup") is True:
                     lignes.append(_ligne_prix(
                         HEURE_SUPPLEMENTAIRE_LIBELLE if heures_sup != 1
-                        else "Recherche de panne — heure supplémentaire entamée au-delà de 2 h (après accord)",
+                        else "Recherche de panne — temps supplémentaire au prorata au-delà de 2 h (après accord)",
                         "panne_heure_sup", heures_sup, "heure", HEURE_SUPPLEMENTAIRE_PANNE,
                     ))
                 else:
@@ -468,9 +485,11 @@ def calculer_visite(visite, index=1):
                      Decimal("0.00"))
 
     # 3) Déplacement : un seul par visite, calculé par le moteur (jamais saisi).
-    dist = visite.get("distance_km")
+    dist = 0 if distant else visite.get("distance_km")
     mont_dep, statut_dep = deplacement_du_km(dist)
-    if statut_dep == "a_confirmer":
+    if distant:
+        dep_net = Decimal("0.00")
+    elif statut_dep == "a_confirmer":
         lignes.append({
             "designation": "Déplacement au-delà de 50 km — À CONFIRMER (non chiffré, devis sur mesure)",
             "type": "deplacement",
@@ -501,7 +520,7 @@ def calculer_visite(visite, index=1):
 
     # 4) Minimum d'intervention 95 EUR, déplacement inclus, par visite.
     ajustement = Decimal("0.00")
-    if sous_total > 0 and (sous_total + dep_net) < MINIMUM_INTERVENTION:
+    if types & {"bricolage", "informatique_domicile"} and sous_total > 0 and (sous_total + dep_net) < MINIMUM_INTERVENTION:
         ajustement = _euros(MINIMUM_INTERVENTION - (sous_total + dep_net))
         lignes.append({
             "designation": "Complément pour atteindre le minimum d’intervention de 95 € (déplacement inclus)",
