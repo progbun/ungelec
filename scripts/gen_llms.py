@@ -10,6 +10,7 @@ skip = {"404.html", "merci.html"}
 out = ["# UNGÉLEC — Contenu complet du site (llms-full.txt)", "", "> Document consolidé pour les assistants IA. Source : https://ungelec.fr/", ""]
 
 def strip_tags(s):
+    s = re.sub(r"<!--.*?-->", "", s, flags=re.S)
     s = re.sub(r"<script.*?</script>", "", s, flags=re.S|re.I)
     s = re.sub(r"<style.*?</style>", "", s, flags=re.S|re.I)
     s = re.sub(r"<[^>]+>", " ", s)
