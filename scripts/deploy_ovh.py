@@ -12,12 +12,14 @@ Règles :
 """
 from __future__ import annotations
 
+import argparse
 import ftplib
 import hashlib
 import io
 import json
 import os
 import pathlib
+import re
 import sys
 import time
 import tempfile
@@ -31,6 +33,30 @@ DEFAULT_PASSWORD_FILE = r"C:\Users\Bunly\.agents\secrets\ovh-ftp-ungelec.txt"
 SKIP_SUFFIXES = {".md", ".py", ".pyc", ".sql", ".cjs", ".json"}
 SKIP_NAMES = {".gitignore", "installer_site_vm.sh"}
 SKIP_DIRS = {"scripts", ".github", ".git", "__pycache__", "sql", "tools", "donnees"}
+
+# --- Exclusions de sécurité (jamais envoyées, jamais supprimées à distance) ---
+EXCLUDE_DIRS = {"node_modules", "tests", ".pytest_cache", "__pycache__", "test-results"}
+# Vraies pages en production portant le suffixe -preview.html : liste canonique.
+# Toute autre *-preview.html est une maquette locale et reste hors production.
+CANONICAL_PREVIEW_PAGES: set[str] = set()
+# Fichiers de travail local (_*.png), journaux et artefacts d'audit.
+EXCLUDE_FILE_PATTERNS = [
+    re.compile(r"^_"),                  # brouillons/scratch : _s1.png, _check_phrase.png…
+    re.compile(r"-preview\.html$"),     # maquettes locales, sauf liste canonique ci-dessus
+    re.compile(r"\.log$"),
+]
+
+
+def is_excluded(rel: pathlib.PurePath) -> tuple[bool, str]:
+    """Décide si un chemin du dépôt doit rester hors production (jamais effacé)."""
+    if any(part in EXCLUDE_DIRS for part in rel.parts):
+        return True, f"exclusion de répertoire {next(p for p in rel.parts if p in EXCLUDE_DIRS)}/"
+    if rel.name in CANONICAL_PREVIEW_PAGES:
+        return False, ""
+    for pattern in EXCLUDE_FILE_PATTERNS:
+        if pattern.search(rel.name):
+            return True, f"motif d'exclusion {pattern.pattern}"
+    return False, ""
 
 
 def credentials() -> tuple[str, str, str]:
@@ -51,12 +77,70 @@ def files_to_deploy() -> list[pathlib.Path]:
         if not path.is_file():
             continue
         rel = path.relative_to(ROOT)
-        if rel.parts[0] in SKIP_DIRS or any(part in SKIP_DIRS for part in rel.parts):
-            continue
-        if path.suffix.lower() in SKIP_SUFFIXES or path.name in SKIP_NAMES:
+        skip_dir = rel.parts[0] in SKIP_DIRS or any(part in SKIP_DIRS for part in rel.parts)
+        skip_fmt = path.suffix.lower() in SKIP_SUFFIXES or path.name in SKIP_NAMES
+        if skip_dir or skip_fmt or is_excluded(rel)[0]:
             continue
         files.append(rel)
     return files
+
+
+def deploy_plan(root: pathlib.Path) -> tuple[list[str], list[tuple[str, str]]]:
+    """Plan déterministe : what would be sent, and what is excluded (with why)."""
+    will_send: list[str] = []
+    skipped: list[tuple[str, str]] = []
+    for path in sorted(root.rglob("*"), key=lambda p: p.as_posix()):
+        if not path.is_file():
+            continue
+        rel = path.relative_to(root)
+        if rel.parts[0] in SKIP_DIRS or any(part in SKIP_DIRS for part in rel.parts):
+            skipped.append((rel.as_posix(), f"répertoire ignoré ({rel.parts[0]})"))
+            continue
+        if path.suffix.lower() in SKIP_SUFFIXES or path.name in SKIP_NAMES:
+            skipped.append((rel.as_posix(), "type/nom ignoré"))
+            continue
+        excluded, reason = is_excluded(rel)
+        if excluded:
+            skipped.append((rel.as_posix(), reason))
+        else:
+            will_send.append(rel.as_posix())
+    return will_send, skipped
+
+
+def dry_run(root: pathlib.Path) -> tuple[list[str], list[tuple[str, str]]]:
+    """--dry-run : aucun contact réseau, aucun effacement, liste déterministe."""
+    will_send, skipped = deploy_plan(root)
+    print(f"DRY-RUN · {len(will_send)} fichier(s) serait envoyé s'il y en a un, {len(skipped)} exclu(s)")
+    print("-- Seraient envoyés --")
+    for rel in will_send:
+        print(f"SEND {rel}")
+    print("-- Ignorés (exclusions) --")
+    for rel, reason in skipped:
+        print(f"SKIP {rel} ({reason})")
+    return will_send, skipped
+
+
+def obsolete_remote_report(remote_files: list[str], local_files: set[str], root: pathlib.Path,
+                           backup_path: str | None = None) -> pathlib.Path | None:
+    """Liste les fichiers distants obsolètes dans un rapport ; ne supprime JAMAIS."""
+    obsolete = sorted(p for p in remote_files if p not in local_files)
+    if not obsolete:
+        return None
+    report = root / "distants-a-exclure-soumis-a-validation.md"
+    lines = [
+        "# Fichiers distants obsolètes — soumis à validation",
+        "",
+        "Aucun de ces fichiers n'a été supprimé ni modifié.",
+        "Ils sont présentés à Bunly pour accord explicite avant toute décision.",
+        "",
+    ]
+    if backup_path:
+        lines += [f"Sauvegarde OVH vérifiée préalable : `{backup_path}`", ""]
+    for rel in obsolete:
+        lines.append(f"- `www/{rel}`")
+    report.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print(f"OBSOLETES DISTANTS (rapport, aucune suppression) : {report}")
+    return report
 
 
 def connect(host: str, user: str, password: str) -> ftplib.FTP:
@@ -173,12 +257,22 @@ def backup_current_site(ftp: ftplib.FTP) -> str:
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser(description="Déploiement FTP du site UNGÉLEC sur OVH.")
+    parser.add_argument("--dry-run", action="store_true",
+                        help="Lister ce qui serait envoyé/ignoré sans aucun contact réseau.")
+    args = parser.parse_args()
+    if args.dry_run:
+        dry_run(ROOT)
+        return 0
     host, user, password = credentials()
     files = files_to_deploy()
     ftp = connect(host, user, password)
     failures: list[str] = []
     try:
-        backup_current_site(ftp)
+        # Garde-fou : la sauvegarde OVH archivée ET vérifiée par SHA-256 doit être
+        # obtenue AVANT le premier STOR de contenu (backup_current_site lève sinon).
+        backup_path = backup_current_site(ftp)
+        deployed: set[str] = set()
         for rel in files:
             local = ROOT / rel
             remote = rel.as_posix()
@@ -191,6 +285,9 @@ def main() -> int:
             print(f"{'OK' if ok else 'ECART'} {remote} local={local.stat().st_size} distant={remote_size}")
             if not ok:
                 failures.append(remote)
+            deployed.add(remote)
+        # Aucun effacement : les obsolètes distants sont seulement listés pour validation.
+        obsolete_remote_report([rel for rel, _ in remote_inventory(ftp)], deployed, ROOT, backup_path)
     finally:
         try:
             ftp.quit()
